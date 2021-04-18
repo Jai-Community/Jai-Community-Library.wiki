@@ -13,7 +13,7 @@ Currently only members of the Jai-beta have writing access.
 
 ## Structure
 
-This is still in motion, but for there are the following chapters:
+This is still in motion, but for now there are the following chapters:
 
 1. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
 2. [Simple Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Simple-Snippets)
