@@ -10,3 +10,12 @@ The [awesome-jai](https://github.com/smari/awesome-jai) repository collected res
 This Wiki will continue the effort.
 
 Currently only members of the Jai-beta have writing access.
+
+## Structure
+
+This is still in motion, but for there are the following chapters:
+
+1. Getting Started
+2. Simple Snippets
+3. Design Patterns
+4. Metaprogramming
