@@ -1,6 +1,4 @@
-# Jai Community Library
-
-## Welcome
+# Welcome
 Welcome to the Jai-Community-Library wiki!
 
 This is the place to learn advanced Jai.
@@ -11,7 +9,7 @@ This Wiki will continue the effort.
 
 Currently only members of the Jai-beta have writing access.
 
-## Structure
+# Structure
 
 This is still in motion, but for now there are the following chapters:
 
