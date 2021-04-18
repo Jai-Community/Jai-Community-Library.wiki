@@ -42,8 +42,21 @@ a := 3;       // Inferred as int.
 b := 3.1415;  // Inferred as float.
 c := "hello"; // Inferred as string.
 d : string;   // Defaults to empty string, "".
-e : *u32;     // Defaults to a null pointer to u32.
+e : *u32;     // Defaults to a null pointer to a u32.
 ```
+
+Jai comes with a number of basic types, along with some mechanisms to create custom types.
+
+The basic types are:
+ * s8, u8   - signed and unsigned 8 bit integers.
+ * s16, u16 - signed and unsigned 16 bit integers.
+ * s32, u32 - signed and unsigned 32 bit integers.
+ * s64, u64 - signed and unsigned 64 bit integers.
+ * float32  - 32 bit floating point number.
+ * float64  - 64 bit floating point number.
+ * string   - a string!
+
+Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float64`.
 
 ## Flow control
 ### `if` statements
