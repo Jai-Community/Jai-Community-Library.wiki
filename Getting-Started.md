@@ -22,6 +22,16 @@ Some basics, here:
  * The syntax is pretty C-like in many regard. Statements are terminated with `;`.
  * The function `print` comes from the `Basic` library. More on it later!
 
+By the way, comments are useful:
+```
+// Single line comment; starts at the slashes, ends at the end of line.
+/*
+ *  Multiline comment, starts at the opening /* and ends at the */ 
+ *  But hey, here's something odd! In C or C++, the closing bit ^-- here would have ended the comment. 
+ *  But in Jai, you can nest multiline comments.
+ */
+```
+
 ## Variables, types
 
 Variables are defined using the `:=` operator, specifically:
