@@ -17,3 +17,5 @@ This is still in motion, but for now there are the following chapters:
 2. [Simple Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Simple-Snippets)
 3. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
 4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
+5. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
+6. [Other guides](https://github.com/Jai-Community/Jai-Community-Library/wiki/Other-guides-and-documentation)
