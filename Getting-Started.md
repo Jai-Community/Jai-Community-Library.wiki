@@ -68,6 +68,11 @@ The basic types are:
 
 Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float32`. The type `void` also exists, but you'll probably use it less than in some other languages that have that type.
 
+## Arrays
+
+In addition to scalar variables, Jai supports both static and dynamic arrays, and array views.
+
+
 ## Flow control
 ### `if` statements
 
@@ -83,13 +88,18 @@ Unlike many other languages, the condition does not require parenthesis. Optiona
 if a == b then print("They're equal!\n"); 
 ```
 
+The comparison operators are:
+ * `==` - logical equivalence
+ * `!=` - logical inequivalence
+ * `<` - less than
+ * `>` - greater than
+ * `<=` - less than or equal
+ * `>=` - greater than or equal
 
 ### `for` loops
 
+
 ## Functions
-
-
-## Arrays
 
 
 ## Structures
