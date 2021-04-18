@@ -4,7 +4,8 @@
 
 1. Download and extract the Jai compiler to a custom directory.
 2. Set your environmental variables to the `jai`-binary (e.g. for Windows `jai.exe`).
-3. Run a Jai program via `jai main.jai`.
+3. Compile a Jai program via `jai main.jai`.
+4. Run the generated executable.
 
 ## Hello, World!
 
