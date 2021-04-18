@@ -13,7 +13,7 @@ println :: inline (msg: string, args: ..Any) {
 }
 ```
 
-### Pooling memory management
+### Pool memory
 Simple usage of `Pool` memory allocator to automatically free memory of a code block:
 ```
 #import "Basic";
