@@ -70,8 +70,21 @@ Additionally, there are `int` which defaults to `s64` and `float` which defaults
 
 ## Arrays
 
-In addition to scalar variables, Jai supports both static and dynamic arrays, and array views.
+In addition to scalar variables, Jai supports both static and dynamic arrays, and array views. 
 
+### Static arrays 
+
+```
+a : [4]u32;      // An array of 4 u32 integers.
+b : [30]float64; // An array of 30 float64's.
+```
+
+### Dynamic arrays
+
+```
+a : [..]int;   // A dynamic array of integers.
+b : [..]string;  // A dynamic array of strings.
+```
 
 ## Flow control
 ### `if` statements
