@@ -1,0 +1,6 @@
+# Outline
+
+1. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
+2. [Simple Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Simple-Snippets)
+3. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
+4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
