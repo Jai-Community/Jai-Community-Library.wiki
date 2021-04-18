@@ -7,3 +7,4 @@
 5. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
 2. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
 6. [Other Guides](https://github.com/Jai-Community/Jai-Community-Library/wiki/Other-guides-and-documentation)
+7. [Tooling](https://github.com/Jai-Community/Jai-Community-Library/wiki/Tooling)
