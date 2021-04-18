@@ -1,6 +1,6 @@
 # Outline
 
-[Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
+0. [Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
 1. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
 3. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
 4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
