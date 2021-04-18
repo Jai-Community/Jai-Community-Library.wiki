@@ -33,3 +33,12 @@ pool :: (code: Code) #expand {
     Pool.release(*_pool);
 }
 ```
+Can be used via
+```
+x: string; // define variables that need to out-live the pool outside
+pool(#code {
+    // your code here
+    x = "some allocated data";
+});
+print(x);
+```
