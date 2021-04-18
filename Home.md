@@ -14,6 +14,16 @@ Currently only members of the Jai-beta have writing access.
 This is still in motion, but for now there are the following chapters:
 
 1. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
+   1. [Running Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#running-jai)
+   2. [Hello, World!](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#hello-world)
+   3. [Variables, types](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#variables-types)
+   4. [Arrays](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#arrays)
+   5. [Flow control](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#flow-control)
+   6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
+   7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
+   8. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#polymorphism)
+   9. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#compiler-directives)
+   10. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#modules)
 2. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
 3. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
 4. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
