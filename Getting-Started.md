@@ -56,10 +56,23 @@ The basic types are:
  * `float64`  - 64 bit floating point number.
  * `string`   - a string!
 
-Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float64`.
+Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float32`. The type `void` also exists, but you'll probably use it less than in some other languages that have that type.
 
 ## Flow control
 ### `if` statements
+
+The basic conditional statement in Jai is similar to other languages:
+```
+if a == b  
+    print("They're equal!\n"); 
+else
+    print("They're not equal!\n");
+```
+Unlike many other languages, the condition does not require parenthesis. Optionally, you can put a `then` after the condition. This can be convenient for visual separation in some cases. Like so:
+```
+if a == b then print("They're equal!\n"); 
+```
+
 
 ### `for` loops
 
