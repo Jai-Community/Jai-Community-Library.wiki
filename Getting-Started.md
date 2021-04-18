@@ -24,6 +24,26 @@ Some basics, here:
 
 ## Variables, types
 
+Variables are defined using the `:=` operator, specifically:
+```
+name : type = value;
+```
+
+For example:
+```
+a : int = 3;
+b : string = "hello";
+```
+
+While `name` obviously can't be skipped, either the type or the value can be. If you skip the type, it will be inferred from the provided value. If you skip the value, it will be initialized to whatever is the zero-equivalent for the type. For example:
+
+```
+a := 3;       // Inferred as int.
+b := 3.1415;  // Inferred as float.
+c := "hello"; // Inferred as string.
+d : string;   // Defaults to empty string, "".
+e : *u32;     // Defaults to a null pointer to u32.
+```
 
 ## Flow control
 ### `if` statements
