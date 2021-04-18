@@ -1,31 +1,29 @@
-# Metaprogramming
-
-## Introduction
+# Metaprogramming introduction
 (The following is written for Jai beta 054)
 
-### Default metaprogram
+## Default metaprogram
 
 Jai comes with a default metaprogram. 
 
-### Workspaces
+## Workspaces
 
 
-### Build options
+## Build options
 
 
-### Compiler message loop
+## Compiler message loop
 
 
-### Accessing the AST
+## Accessing the AST
 
 
-## Some Metaprogramming patterns
+# Some Metaprogramming patterns
 
-### Debug and production builds
+## Debug and production builds
 
-### Running tests
+## Running tests
 
-### Enforcing house rules
+## Enforcing house rules
 
-### Rust-style borrow checking
+## Rust-style borrow checking
 
