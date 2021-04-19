@@ -155,30 +155,75 @@ The comparison operators are:
  * `<=` - less than or equal
  * `>=` - greater than or equal
 
+### Case branching
+
+The `if` statement in Jai allows you to test for specific cases, similar to a `switch` statement in C.
+```
+if species == {
+   case CAT; print("Here kitty-kitty.\n");
+   case DOG; print("It's a doggo!\n");
+   case CAPYBARA; print("Oooooooooh bliss.\n");
+   case; print("It's some other type of animal.\n");
+}
+```
+
+### `while` loops
+
+TODO.
+
 ### `for` loops
 
+If you have a type that can be iterated over, such as an array of some sort, you can use a `for` loop to iterate through it. For-loops in Jai are actually deceptively powerful, for a few reasons.
+
+TODO:
+ * Basic for-loops
+ * Range loops
+ * Reverse
+ * Loop as pointer
+ * `for_expansion`
 
 ## Functions
 
+TODO.
 
 ## Structures
 
+TODO.
 
 ## Polymorphism
 
+TODO.
+
+### Function polymorphism
+
+TODO.
+
+### Structure polymorphism
+
+TODO.
 
 ## Compiler directives
 
-
+TODO.
 
 ## Modules
 ### Included modules
 
+TODO.
+
 ### External libraries
+
+TODO.
 
 ### Rolling your own
 
+TODO.
+
 ### Binding to other languages
+
+TODO.
 
 
 ## Metaprogramming
+
+TODO.
