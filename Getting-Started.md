@@ -244,7 +244,33 @@ TODO.
 
 ## Polymorphism
 
+Polymorphism is used to define functions and `struct`s that require a at compile-time known type `$T`.
+
+The dollar-sign before the type-parameter `$T` indicates that this type has to be derived by the compiler and therefore all required type information has to be known at compile time.
+
+Let's take a look at a simple function:
+```
+foo :: (x: $T) {
+    print("%\n", x);
+}
+```
+At his point, we don't know the type of `x`, but we name it `T` and it has to be known at compile time! We can use it like this:
+```
+x := 42; // T == int
+y := "hello"; // T == string
+
+foo(x); // knows it's an int
+foo(y); // knows it's a string
+```
+
+
 TODO.
+
+ * `$T`
+ * `$$T`, `is_constant(...)`
+ * `T == [some type]`
+ * `#modify`
+
 
 ### Function polymorphism
 
