@@ -248,6 +248,8 @@ Polymorphism is used to define functions and `struct`s that require a at compile
 
 The dollar-sign before the type-parameter `$T` indicates that this type has to be derived by the compiler and therefore all required type information has to be known at compile time.
 
+### Functions
+
 Let's take a look at a simple function:
 ```
 foo :: (x: $T) {
@@ -262,6 +264,35 @@ y := "hello"; // T == string
 foo(x); // knows it's an int
 foo(y); // knows it's a string
 ```
+
+Of course, functions can have multiple polymorphic variables
+```
+foo :: (a: $A, b: $B, c: $C) {...}
+```
+If you want to use the same (polymorphic) type for multiple parameters, just use the identifier for the type:
+```
+foo :: (a: $T, b: T, c: T) {...}
+```
+
+The polymorphic type can also be used for the return parameter:
+```
+foo :: (a: $T) -> T {...}
+```
+
+
+### Structs
+
+Similar to function, polymorphic structs are also possible! In this case, you need to introduce the polymorphic type `$T` after the `struct` keyword for compile-time constants:
+```
+Foo :: struct(x: $T) {...}
+```
+This way, the type of `x` has to be known at compile time:
+```
+a : Foo(42); // ok, 42 is a constant
+x := 2;
+b : Foo(x); // ok, the type of x is also known at compile time
+```
+
 
 
 TODO.
