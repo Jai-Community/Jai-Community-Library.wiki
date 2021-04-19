@@ -293,6 +293,36 @@ x := 2;
 b : Foo(x); // ok, the type of x is also known at compile time
 ```
 
+If you want to define a struct that has a polymorphic type for it's members, you can use the type `Type` to define it during compile-time
+```
+Foo :: struct(T: Type) {
+    some_data : T;
+}
+```
+When using this struct, you have to declare the type
+```
+f : Foo(int);
+```
+
+### Arrays
+
+_As of beta 0.0.054._
+
+It is possible to use polymorphic arrays int both size `N` and element-type `T`, e.g.
+```
+foo :: (x: [$N]$T) {
+    print("%: %, %\n", type_of(N), N, T);
+}
+```
+Here, both `N` and `T` have to be known at compile time. `N` refers to the number of elements and is itself of type `int`! Using the above definition of `foo`, we'd get in this example
+```
+x := int.[1,2,3,4];
+foo(x); // prints "s64: 4, s64"
+```
+It is important to know, that arrays of different sizes are different types! So
+```
+[4]int == [5]int -> false
+```
 
 
 TODO.
