@@ -321,7 +321,7 @@ foo(x); // prints "s64: 4, s64"
 ```
 It is important to know, that arrays of different sizes are different types! So
 ```
-[4]int == [5]int -> false
+[4]int != [5]int
 ```
 
 
