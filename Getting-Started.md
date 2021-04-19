@@ -78,6 +78,18 @@ The basic types are:
 
 Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float32`. The type `void` also exists, but you'll probably use it less than in some other languages that have that type.
 
+### Assignment and arithmetic operators
+
+Although you declare variables using the `:=` format, you assign values just using the `=`-part, such as:
+```
+mynumber := 5; // Declare variable
+mynumber = 17; // Assign 17 to variable.
+```
+
+Arithmetic is performed using the regular `+`, `-`, `*`, `/` and `%` operators for addition, subtraction, multiplication, division and modulus respectively.
+
+As in many programming languages, there are convenient variations on the assignment operator available for arithmetic manipulation as needed, namely `+=`, `-=`, `*=`, `/=` and `%=`, corresponding to the appropriate arithmetic operators.
+
 ### Pointers
 Jai supports pointers, which are defined using the `*` marker; but beware, the syntax is a bit different from C or C++. 
 
