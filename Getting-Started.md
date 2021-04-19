@@ -290,7 +290,9 @@ This way, the type of `x` has to be known at compile time:
 ```
 a : Foo(42); // ok, 42 is a constant
 x := 2;
-b : Foo(x); // ok, the type of x is also known at compile time
+// b : Foo(x); // not ok, x is not a constant value!
+y :: 2;
+b : Foo(y); // ok, y is a constant value
 ```
 
 If you want to define a struct that has a polymorphic type for it's members, you can use the type `Type` to define it during compile-time
