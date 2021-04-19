@@ -326,6 +326,44 @@ It is important to know, that arrays of different sizes are different types! So
 [4]int != [5]int
 ```
 
+### Type Comparison
+
+We can compare types with the equals operator `==`:
+```
+x : float64 = 0.1;
+assert(x == float64);
+
+n := 42;
+assert(n == int);
+
+Foo :: struct {}
+f : Foo;
+assert(type_of(f) == Foo);
+```
+
+However, when using polymorphic structs, e.g.
+```
+Bar :: struct(T: Type) {
+    value: T;
+}
+```
+we can only compare specializations of said type, in this case
+```
+b : Bar(int);
+assert(type_of(b) == Bar(int));
+assert(b.T == int);
+```
+
+It is not possible to compare without specialization:
+```
+b : Bar(int);
+assert(type_of(b) == Bar); // this does not work!
+```
+even though
+```
+print("%\n", type_of(b)); // prints "Bar".
+```
+
 
 TODO.
 
