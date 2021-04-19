@@ -77,6 +77,19 @@ The basic types are:
 
 Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float32`. The type `void` also exists, but you'll probably use it less than in some other languages that have that type.
 
+### Pointers
+Jai supports pointers, which are defined using the `*` marker; but beware, the syntax is a bit different from C or C++. 
+
+```
+a : int = 42; // Just a normal integer
+b : *int;     // Here's a pointer to a integer.
+
+b = *a; // Point b at a.
+print("Value of a is %, address of a is %\n", a, *a);
+print("Value of b is %, but b points at address %\n", <<b, b);
+```
+As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
+
 ## Arrays
 
 In addition to scalar variables, Jai supports both static and dynamic arrays, and array views. 
@@ -87,12 +100,35 @@ In addition to scalar variables, Jai supports both static and dynamic arrays, an
 a : [4]u32;      // An array of 4 u32 integers.
 b : [30]float64; // An array of 30 float64's.
 ```
+You access array members similarly to in other languages, using the `[]` subscript syntax.
+
+```
+spaceship_fuel_tanks : [4]float; // Our spaceship has 4 fuel tanks
+a[0] = 10.0;
+a[1] = 20.0;
+a[2] = 1.4;  // Bob forgot to fill this one!
+a[3] = 10.0;
+
+print("Spaceship fuel: %\n", spaceship_fuel_tanks);
+```
+> **Note:** The `print` function uses `%` to indicate insertion points for variables. Unlike many other languages, you don't need to specify what kind of thing is being printed, and it handles complex types too. However, if you want any special formatting of the variable to be printed, you must handle that separately.
 
 ### Dynamic arrays
 
+Sometimes you don't know how many you will need in your list. Dynamic arrays are the most basic data structure at your disposal for arbitrary-length data. You can of course build much more powerful data structures if you need them, but you'll be surprised at how often a dynamic array is just what you need. Here's the declaration syntax:
 ```
 a : [..]int;   // A dynamic array of integers.
 b : [..]string;  // A dynamic array of strings.
+```
+A few things to note about dynamic arrays:
+ * They allocate memory TODO FIXME
+ * When you add things TODO FIXME
+
+With those caveats out of the way, here's how you work with them:
+```
+array_add(*myarray, 5); // Add 5 to the end of myarray
+array_add(*myarray, 9); // Add 9 to the end of myarray
+array_reset(*myarray); // Reset myarray
 ```
 
 ## Flow control
