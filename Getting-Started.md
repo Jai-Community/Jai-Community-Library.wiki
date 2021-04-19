@@ -67,6 +67,7 @@ e : *u32;     // Defaults to a null pointer to a u32.
 Jai comes with a number of basic types, along with some mechanisms to create custom types.
 
 The basic types are:
+ * `bool`       - a boolean, that can take values `true` or `false`.
  * `s8`, `u8`   - signed and unsigned 8 bit integers.
  * `s16`, `u16` - signed and unsigned 16 bit integers.
  * `s32`, `u32` - signed and unsigned 32 bit integers.
