@@ -188,7 +188,35 @@ TODO.
 
 ## Structures
 
+Frequently, you will need to represent something more complicated than a single number or text string, or a list of the same. Things in reality will tend to have multiple dimensions of conflicting types, such as a person who has a name, an age, a location, and a favorite animal. Using structures, we might define such a person like this:
+```
+Person :: struct {
+    name            : string;
+    age             : int;
+    location        : Vector2;
+    favorite_animal : Animal;
+}
+```
+Let's leave the definition of `Animal` for now as a bit of foreshadowing, and instead focus on what the structure represents. It is a complex data type that allows you to keep track of multiple properties. You can use this new struct as a type for variables, and use the `.` operator to reach into it for assignment and to read from it:
+```
+bob : Person;
+bob.name = "Bob";
+bob.age = 42;
+bob.location.x = 64.14;
+bob.location.y = -21.92;
+print("% is aged % and is currently at %\n", bob.name, bob.age, bob.location);
+```
+You'll notice here that location, which is of type `Vector2`, is also a structure. `Vector2` is one of Jai's many built in vector types.
+
+### SOA
+
 TODO.
+
+## Enumerations
+
+TODO.
+ * `enum`
+ * `enum_flags`
 
 ## Polymorphism
 
