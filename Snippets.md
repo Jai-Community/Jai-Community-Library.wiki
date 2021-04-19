@@ -28,7 +28,7 @@ pool :: (code: Code) #expand {
         #insert code;
     }
 
-    print("The calculation pool contains % bytes.\n", _pool.memblock_size - _pool.bytes_left);
+    print("The pool contains % bytes.\n", _pool.memblock_size - _pool.bytes_left);
     print("Releasing the pool now.\n");
     Pool.release(*_pool);
 }
