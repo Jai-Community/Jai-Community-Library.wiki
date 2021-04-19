@@ -220,6 +220,14 @@ print("% is aged % and is currently at %\n", bob.name, bob.age, bob.location);
 ```
 You'll notice here that location, which is of type `Vector2`, is also a structure. `Vector2` is one of Jai's many built in vector types.
 
+It's worth noting that unlike C/C++, when you have a pointer to a structure, you don't need special syntax to dereference properties. The same `.` notation just works:
+```
+move_person :: (person: *Person, newlocation: Vector2) {
+    person.location = newlocation;
+}
+```
+As you can see there, assignment of entire structures also works; it will copy the values.
+
 ### SOA
 
 TODO.
