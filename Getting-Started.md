@@ -16,7 +16,7 @@ If you want to get in at the deep end, there are excellent and far more detailed
 
 ## Hello, World!
 
-This horrific cliché of a initial program does nothing to express the actual power of any language, but it does serve as a convenient [crib](https://en.wikipedia.org/wiki/Known-plaintext_attack) to get an idea of what the language will look like and its baseline semantics.
+This horrific cliché of an initial program does nothing to express the actual power of any language, but it does serve as a convenient [crib](https://en.wikipedia.org/wiki/Known-plaintext_attack) to get an idea of what the language will look like and its baseline semantics.
 
 ```
 #import "Basic";
