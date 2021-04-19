@@ -331,10 +331,10 @@ It is important to know, that arrays of different sizes are different types! So
 We can compare types with the equals operator `==`:
 ```
 x : float64 = 0.1;
-assert(x == float64);
+assert(type_of(x) == float64);
 
 n := 42;
-assert(n == int);
+assert(type_of(n) == int);
 
 Foo :: struct {}
 f : Foo;
