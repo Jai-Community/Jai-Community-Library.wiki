@@ -3,8 +3,11 @@
 ## Running Jai
 
 1. Download and extract the Jai compiler to a custom directory.
-2. Set your environmental variables to the `jai`-binary (e.g. for Windows `jai.exe`).
-3. Compile a Jai program via `jai main.jai`.
+   * On Linux, you might consider `/opt/jai`
+2. Set your environment to know how to find the `jai`-binary
+   * for Windows, add the path to `jai.exe` to your `%PATH`.
+   * On Linux, a symbolic link like `ln -s /path/to/jai/bin/jai /usr/bin/jai` will get you there.
+3. Compile a Jai program via `jai main.jai`, given that there's a `main.jai` file in your current path.
 4. Run the generated executable.
 
 ## Hello, World!
@@ -18,6 +21,8 @@ main :: () {
     print("Hello, World!\n");
 }
 ```
+
+Save this to `hello.jai` and compile it with `jai hello.jai`. Then you should be able to run: `./hello` or `hello.exe` (depending on your OS).
 
 Some basics, here:
  * `#import` imports a module, in this case the bundled module `Basic`.
