@@ -110,6 +110,23 @@ main :: () {
 ```
 
 
+
+### Adding Import Path to Compiler
+
+If you want to import custom modules in another directory than the compiler modules:
+
+```
+options := Compiler.get_build_options();
+import_path: [..] string;
+Basic.array_add(*import_path, ..options.import_path);
+Basic.array_add(*import_path, "/my/own/path/modules");
+options.import_path = import_path;
+Compiler.set_build_options(options, workspace);
+```
+
+
+
+
 ## More advanced snippets
 
 ### Go style channels
