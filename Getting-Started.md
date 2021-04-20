@@ -367,9 +367,8 @@ print("%\n", type_of(b)); // prints "Bar".
 
 TODO.
 
- * `$T`
- * `$$T`, `is_constant(...)`
- * `T == [some type]`
+ * `$T/SomeType`
+ * `$T/interface SomeType`
  * `#modify`
 
 
