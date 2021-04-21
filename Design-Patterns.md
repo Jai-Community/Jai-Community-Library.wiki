@@ -6,7 +6,7 @@
 
 When you find you must perform the same loop logic in various places in your program, you may use a one-off `for_expansion` to abstract the pattern.
 
-For example, let's sat we have `players`, a buffer array of `Player` structs, and as players join over the network this array gets populated while `player_count` is incremented.  You will want to loop over the connected players in various places in your code, and each time you do you must use the same loop logic, which will be one of these:
+For example, let's say we have `players`, a buffer array of `Player` structs, and as players join over the network this array gets populated while `player_count` is incremented.  You will want to loop over the connected players in various places in your code, and each time you do you must use the same loop logic, which will be one of these:
 
 ```jai
 // option (a)
