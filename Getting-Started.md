@@ -132,11 +132,11 @@ In this case, by default, you'll get a runtime error:
 ```
 Cast bounds check failed.  Number must be in [0, 65535]; it was 16000000.  Site is example.jai:8.
 ```
-This is to say, you cannot just throw away information without being explicit about your intent. This may seem annoying, but it's actually going to save you in a lot of cases. Now, you have a couple of options:
- * Use `trunc` to truncate the bits you don't care about. In this case, if you do `b = cast,trunc(u16) a;`, the new value of `b` is 9216.
- * Use `no_check` to simply do the assignment without checking. This will speed up your code, so it can be good if you have a way to be certain that you'll not exceed the bounds. Here, by doing `b = cast,no_check(u16) a;`, the new value of `b` is also 9216, but there's no bounds checking going on in the runtime, so something strange might happen.
+This is to say, you cannot just throw away information without being explicit about your intent. This may seem annoying, but it's actually going to save you in a lot of cases. If you do decide to throw away unwanted information, you can do so in two ways - but note that they are actually identical: `trunc` and `no_check`. They both exist so that you can document your intent ─ are you trying to explicitly throw away information (`trunc`), or are you just trying to make it run fast by skipping runtime boundary checks (`no_check`)?
 
-It's worth noting that you can turn off bounds checking at compile time if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
+Either way, if you do `b = cast,trunc(u16) a;` or `b = cast,no_check(u16) a;`, the new value of `b` is 9216, thereby truncating the bits you don't care about. This will speed up your code, so it can be good if you have a way to be certain that you'll not exceed the bounds, but if you're not careful something strange might happen.
+
+It's worth noting that you can turn off bounds checking at compile time (TODO: How?) if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
 
 In many cases, you want to just cast but you don't really care what the receiving type is. For these situations there is an autocast operator, `xx`, which you can use to cast while glossing over the details:
 ```
