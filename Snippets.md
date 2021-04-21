@@ -120,9 +120,10 @@ input :: () -> string {
 
 main :: () {
     stdin = GetStdHandle( STD_INPUT_HANDLE );
+    str := input();
 }
 ```
-
+Don't forget to remove the CR at the end of lines.
 
 
 ### Adding Import Path to Compiler
