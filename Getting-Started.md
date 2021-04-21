@@ -92,7 +92,29 @@ mynumber = 17; // Assign 17 to variable.
 
 Arithmetic is performed using the regular `+`, `-`, `*`, `/` and `%` operators for addition, subtraction, multiplication, division and modulus respectively.
 
-As in many programming languages, there are convenient variations on the assignment operator available for arithmetic manipulation as needed, namely `+=`, `-=`, `*=`, `/=` and `%=`, corresponding to the appropriate arithmetic operators.
+As in many programming languages, there are convenient variations on the assignment operator available for arithmetic manipulation as needed, namely `+=`, `-=`, `*=`, `/=` and `%=`, corresponding to the appropriate arithmetic operators. Note that unlike some other languages, there are no increment or decrement operators.
+
+### Boolean and bitwise operators
+
+In addition to a normal range of arithmetic operators, Jai has a number of boolean operators, namely:
+
+ * `!` - boolean NOT
+ * `||` - boolean OR
+ * `&&` - boolean AND
+ * TODO: Some are missing?
+
+Additionally, it has a number of bitwise operators:
+
+ * `|` - bitwise OR
+ * `&` - bitwise AND
+ * `^` - bitwise XOR
+ * `<<` - shift left
+ * `<<<` - rotate left
+ * `>>` - shift right
+ * `>>>` - rotate right
+ * TODO: Some are missing!
+
+TODO: Needs examples!
 
 ### Casting
 
