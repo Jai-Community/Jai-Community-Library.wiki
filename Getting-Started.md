@@ -45,9 +45,9 @@ By the way, comments are useful:
  */
 ```
 
-## Variables, types
+## Variables, constants, and types
 
-Variables are defined using the `:=` operator, specifically:
+Variables are defined using the `:=` operator, which allows you to specify a type and a value for your new variable. Specifically:
 ```
 name : type = value;
 ```
@@ -58,6 +58,8 @@ a : int = 3;
 b : string = "hello";
 ```
 
+We'll get into the details of the available types in a bit, but first, a bit more about this declaration syntax.
+
 While `name` obviously can't be skipped, either the type or the value can be. If you skip the type, it will be inferred from the provided value. If you skip the value, it will be initialized to whatever is the zero-equivalent for the type. For example:
 
 ```
@@ -67,6 +69,15 @@ c := "hello"; // Inferred as string.
 d : string;   // Defaults to empty string, "".
 e : *u32;     // Defaults to a null pointer to a u32.
 ```
+
+Earlier, we mentioned the `::` syntax, which is used instead of `:=` when defining constants. But much like `:=`, you can separate the two colons to specify the type if you want to be precise. For example:
+```
+PI :: 3.141592;
+my_word : u16 : 65535;
+```
+You'll notice later that we typically define functions, structs and various other things as constants most of the time.
+
+### Types
 
 Jai comes with a number of basic types, along with some mechanisms to create custom types.
 
@@ -115,6 +126,20 @@ Additionally, it has a number of bitwise operators:
  * TODO: Some are missing!
 
 TODO: Needs examples!
+
+### Number literals
+
+You can write number literals in a number of ways. First off, you have typical decimal format, but additionally there are prefixes for hexadecima and binary numbers. Unlike many languages, there is no special format for octal literals. You can optionally use an underscore to separate digit groups as desired. For example:
+
+```
+A :: 10;   // here's a 10
+C :: 0b10; // this is 2
+B :: 0x10; // and this is 16
+D :: 0b1010_0010_0101_1111;
+E :: 0xFFFF_FF_FF;      // This is inconsistent and weird, but legal.
+F :: 16_777_216;
+```
+
 
 ### Casting
 
@@ -229,24 +254,59 @@ The comparison operators are:
 The `if` statement in Jai allows you to test for specific cases, similar to a `switch` statement in C.
 ```
 if species == {
-   case CAT; print("Here kitty-kitty.\n");
-   case DOG; print("It's a doggo!\n");
-   case CAPYBARA; print("Oooooooooh bliss.\n");
-   case; print("It's some other type of animal.\n");
+    case CAT; print("Here kitty-kitty.\n");
+    case DOG; print("It's a doggo!\n");
+    case CAPYBARA; print("Oooooooooh bliss.\n");
+    case; print("It's some other type of animal.\n");
 }
 ```
 
 ### `while` loops
 
-TODO.
+While loops simply loop until the loop condition is met. Their syntax is `while condition action;`, where `condition` is some expression that can be evaluated as true or false, and action is a statement or a block of statements. For instance:
+
+```
+n := 0;
+while n < 10 {
+    n += 1;
+}
+```
+
 
 ### `for` loops
 
 If you have a type that can be iterated over, such as an array of some sort, you can use a `for` loop to iterate through it. For-loops in Jai are actually deceptively powerful, for a few reasons.
 
+The simple format for for loops is `for set action`, where the `set` is something that supports iteration and `action` is a statement or a block.
+
+To iterate over a sequence of numbers, say from 1 to 10, simply do:
+```
+for number:1..10 print("Number %\n", number);
+```
+Here, `number` is the iterator variable name, but Jai allows you to skip it, in which case it will be called `it` by default:
+```
+for 1..10 print("Number %\n", it);
+```
+It's worth noting that this will iterate from 1 to 10 _inclusive_, or, as mathematicians might put it, _[1, 10]_.
+
+Often, rather than iterating over a sequence of numbers, you'll want to iterate over an array. Then you simply state the array name as the set. For instance:
+```
+my_array := .[5, 10, 15, 20, 25, 30];
+for my_array {
+    print("We got a %\n", it);
+}
+```
+In addition to `it`, Jai also defines `it_index` by default, which contains the index of the item.
+```
+foods := .["Burek", "Pho", "Khachapuri", "Empanadas", "Jjajangmyeon"];
+print("Top five dishes:\n");
+for foods {
+    print(" %. %\n", it_index, it);
+}
+```
+
+
 TODO:
- * Basic for-loops
- * Range loops
  * Reverse
  * Loop as pointer
  * `for_expansion`
