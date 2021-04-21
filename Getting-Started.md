@@ -197,6 +197,10 @@ array_add(*myarray, 9); // Add 9 to the end of myarray
 array_reset(*myarray); // Reset myarray
 ```
 
+### Array views
+
+TODO
+
 ## Flow control
 ### `if` statements
 
