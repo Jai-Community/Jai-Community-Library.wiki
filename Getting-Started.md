@@ -94,6 +94,33 @@ Arithmetic is performed using the regular `+`, `-`, `*`, `/` and `%` operators f
 
 As in many programming languages, there are convenient variations on the assignment operator available for arithmetic manipulation as needed, namely `+=`, `-=`, `*=`, `/=` and `%=`, corresponding to the appropriate arithmetic operators.
 
+### Casting
+
+The type system in Jai is fairly strict. Types, though similar, may need explicit casting if there is any risk of loss of information. Therefore, you can cast a `u16` to a `u32` implicitly, but you can't cast a `u32` to a `u16` without being explicit about it, and the compiler will give you an error if you attempt to.
+
+Instead, you can use `cast()`, like so:
+```
+a : u32 = 50000;
+b : u16;
+
+b = cast(u16) a;
+```
+Now, in this case the value of `a` in this case fit into a `u16`, so this was no problem. But what happens if you had a bigger value, such as `a = 16000000;`?
+In this case, by default, you'll get a runtime error:
+```
+Cast bounds check failed.  Number must be in [0, 65535]; it was 16000000.  Site is example.jai:8.
+```
+This is to say, you cannot just throw away information without being explicit about your intent. This may seem annoying, but it's actually going to save you in a lot of cases. Now, you have a couple of options:
+ * Use `trunc` to truncate the bits you don't care about. In this case, if you do `b = cast,trunc(u16) a;`, the new value of `b` is 9216.
+ * Use `no_check` to simply do the assignment without checking. This will speed up your code, so it can be good if you have a way to be certain that you'll not exceed the bounds. Here, by doing `b = cast,no_check(u16) a;`, the new value of `b` is also 9216, but there's no bounds checking going on in the runtime, so something strange might happen.
+
+It's worth noting that you can turn off bounds checking at compile time if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
+
+In many cases, you want to just cast but you don't really care what the receiving type is. For these situations there is an autocast operator, `xx`, which you can use to cast while glossing over the details:
+```
+b = xx a;
+```
+
 ### Pointers
 Jai supports pointers, which are defined using the `*` marker; but beware, the syntax is a bit different from C or C++. 
 
