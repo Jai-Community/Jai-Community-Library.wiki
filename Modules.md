@@ -11,6 +11,7 @@
  * **Networking**
    * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
+   * [GGPO](https://github.com/farzher/ggpo-jai) - Bindings for GGPO p2p rollback netcode.
  * **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis)
