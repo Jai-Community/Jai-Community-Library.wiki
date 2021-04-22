@@ -30,10 +30,10 @@ Neither of these options are especially nice; there's more noise than we'd like,
 We can use a `for_expansion` to clean this up:
 
 ```jai
-active_players :: struct {};
+active_players: struct {};
 for_expansion :: (_: *type_of(active_players), body: Code, flags: For_Flags) #expand {
     for `it, `it_index: players {
-        if `it_index >= player_count  break;
+        if it_index >= player_count  break;
         #insert body;
     }
 }
