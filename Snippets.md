@@ -38,19 +38,6 @@ println :: inline (arg: Any) {
 ```
 
 
-### `log` but quicker to type
-If you're tired of typing all those `"%", ` prefixes, add this and you can just do `log(foo, bar);`:
-```jai
-log :: (args: .. Any, loc := #caller_location, flags := Log_Flags.NONE, user_flags : u32 = 0) {
-    builder: String_Builder;
-    defer free_buffers(*builder);
-
-    for args  append(*builder, "% ");
-    log(builder_to_string(*builder, __temporary_allocator), ..args, loc, flags, user_flags);
-}
-```
-
-
 ### Pool memory
 Simple usage of `Pool` memory allocator to automatically free memory of a code block:
 ```
