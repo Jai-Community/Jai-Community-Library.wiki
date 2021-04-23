@@ -181,6 +181,9 @@ print("Value of b is %, but b points at address %\n", <<b, b);
 ```
 As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
 
+TODO: 
+ * Relative pointers.
+
 ## Arrays
 
 In addition to scalar variables, Jai supports both static and dynamic arrays, and array views. 
