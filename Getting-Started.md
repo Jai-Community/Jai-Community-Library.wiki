@@ -212,8 +212,11 @@ a : [..]int;   // A dynamic array of integers.
 b : [..]string;  // A dynamic array of strings.
 ```
 A few things to note about dynamic arrays:
- * They allocate memory TODO FIXME
- * When you add things TODO FIXME
+ * They allocate memory as needed.
+ * When you add things, memory is reallocated as needed.
+ * They will use your context's default allocator; this will be explained later.
+
+This all means, they're a bit like the C++ `std::vector`, but with the added bonus that they use your current context's allocator. Contexts are expained in a different section ─ for now, just know that this is pretty great.
 
 With those caveats out of the way, here's how you work with them:
 ```
@@ -221,6 +224,25 @@ array_add(*myarray, 5); // Add 5 to the end of myarray
 array_add(*myarray, 9); // Add 9 to the end of myarray
 array_reset(*myarray); // Reset myarray
 ```
+
+In many cases, you'll be adding a number of entries to dynamic arrays at once, and you might even know how many there are. For this situation, it's worth considering that allocating once is almost always better than allocating as needed. Here we're going to demonstrate this using a loop ─ if these are unfamiliar to you, check ahead to the chapter on `for` loops before reading on.
+
+```
+myarray : [..]int;
+N :: 50;
+for 1..N array_add(*myarray, it);
+```
+The above example works just fine, but involves 50 individual reallocations for no reason, since we already knew we were going to add 50 items. So it's better to do:
+```
+myarray : [..]int;
+N :: 50;
+array_reserve(*myarray, N); // Reserve 50 items!
+for 1..N array_add(*myarray, it);
+```
+Note that `array_reserve` wants the total number of items to reserve, not the number to additionally reserve. So you may want to use `myarray.count` or `myarray.allocated` to get the number of items currently in the array, or the number currently reserved in the array.
+
+When you're done with a dynamic array, it's good to `array_free` the array. Consider using `defer` for this!
+
 
 ### Array views
 
@@ -314,6 +336,19 @@ TODO:
 ## Functions
 
 TODO.
+
+### Deferred calls
+
+Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
+```
+print("1, ");
+defer print("5, ");
+print("2, ");
+defer print("4, ");
+print("3, ");
+```
+This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements execute in reverse. Things deferred first will be executed last.
+
 
 ## Structures
 
