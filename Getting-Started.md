@@ -340,7 +340,11 @@ for foods {
     print(" %. %\n", it_index, it);
 }
 ```
+### break statement
+The break statement terminates a loop immediately after the break statement is executed.
 
+### continue statement
+The continue statement is used to skip all the statements in a loop after the continue statement is executed.
 
 TODO:
  * Reverse
