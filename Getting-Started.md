@@ -207,6 +207,11 @@ print("Spaceship fuel: %\n", spaceship_fuel_tanks);
 ```
 > **Note:** The `print` function uses `%` to indicate insertion points for variables. Unlike many other languages, you don't need to specify what kind of thing is being printed, and it handles complex types too. However, if you want any special formatting of the variable to be printed, you must handle that separately.
 
+You can initialize arrays using the following syntax:
+```
+array : [4]float = float.[10.0, 20.0, 1.4, 10.0];
+```
+
 ### Dynamic arrays
 
 Sometimes you don't know how many you will need in your list. Dynamic arrays are the most basic data structure at your disposal for arbitrary-length data. You can of course build much more powerful data structures if you need them, but you'll be surprised at how often a dynamic array is just what you need. Here's the declaration syntax:
