@@ -211,6 +211,12 @@ You can initialize arrays using the following syntax:
 ```
 array : [4]float = float.[10.0, 20.0, 1.4, 10.0];
 ```
+### Multi-Dimensional Static arrays 
+Jai supports multi-dimensional static arrays. Multi-dimensional static arrays can be declared like this:
+```
+a: [4][4] float;    // 2D static array
+b: [4][4][4] float; // 3D static array
+```
 
 ### Dynamic arrays
 
