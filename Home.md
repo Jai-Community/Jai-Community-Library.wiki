@@ -22,6 +22,7 @@ This is still in motion, but for now there are the following chapters:
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
    8. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#polymorphism)
+   9. [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#context)
    9. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#compiler-directives)
    10. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#modules)
 2. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
