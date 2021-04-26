@@ -223,7 +223,7 @@ for_each_member :: ($T: Type, format: string) -> string
     {
         if it.flags & .CONSTANT continue;
 
-        print_to_builder(*builder, format, it.name);  // Use type_of so we don't need to reference the string name of the type.
+        print_to_builder(*builder, format, it.name);
     }
 
     return builder_to_string(*builder);
