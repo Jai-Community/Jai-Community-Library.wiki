@@ -253,7 +253,9 @@ With those caveats out of the way, here's how you work with them:
 ```
 array_add(*myarray, 5); // Add 5 to the end of myarray
 array_add(*myarray, 9); // Add 9 to the end of myarray
-array_reset(*myarray); // Reset myarray
+array_reset(*myarray);  // Reset myarray
+array_find(myarray, 5); // look for 5 in myarray
+array_copy(*anotherarray, myarray); // copy array into anotherarray
 ```
 
 In many cases, you'll be adding a number of entries to dynamic arrays at once, and you might even know how many there are. For this situation, it's worth considering that allocating once is almost always better than allocating as needed. Here we're going to demonstrate this using a loop ─ if these are unfamiliar to you, check ahead to the chapter on `for` loops before reading on.
@@ -273,7 +275,6 @@ for 1..N array_add(*myarray, it);
 Note that `array_reserve` wants the total number of items to reserve, not the number to additionally reserve. So you may want to use `myarray.count` or `myarray.allocated` to get the number of items currently in the array, or the number currently reserved in the array.
 
 When you're done with a dynamic array, it's good to `array_free` the array. Consider using `defer` for this!
-
 
 ### Array views
 
