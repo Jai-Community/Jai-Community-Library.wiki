@@ -480,6 +480,33 @@ As you can see there, assignment of entire structures also works; it will copy t
 TODO.
 
 ## Enumerations
+An enumerator is a user defined datatype to assign names to integer constants. This is how to declare an enum:
+```
+my_enum :: enum {
+  A; 
+  B;
+  C;
+  D;
+}
+```
+By default, `my_enum.A` is the value of 0, and the subsequent values for `B`, `C`, and `D` are 1, 2, 3. The default option can be changed by specifying the value.
+```
+my_enum :: enum {
+  A :: 100; 
+  B;
+  C;
+  D;
+}
+```
+By default, an enum variable is 64 bits wide. To change an enumerator value, add a specifying integer type in front of the variable.
+```
+my_enum :: enum s16 { // This enum is a signed s16
+  A;
+  B;
+  C;
+  D;
+}
+```
 
 TODO.
  * `enum`
