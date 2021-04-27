@@ -362,7 +362,7 @@ for i: 0..5 {
   }
 }
 ```
-The example above prints out (0,0), (0,1), ... (2,5), then when it reaches i==3, the break statement stops the outer loop.
+The example above prints out (0,0), (0,1), (0,2), (0,3)... (2,5), then when it reaches i==3, the break statement stops the outer loop.
 
 ### `continue` statement
 The continue statement is used to skip all the statements in the current loop after the continue statement is executed.
@@ -375,9 +375,40 @@ for i: 0..5 {  // This for loop prints out 0, 1, 2, 4, 5
 ```
 In the example above, the for loop loops six times, printing out 0, 1, 2, 4, 5. The value of 3 is not printed since the continue statement causes the program to skip the rest of the loop.
 
+The `continue` statement can also be used to skip to the outer loop through the syntax: continue `var`, continue `var` is the variable
+name in the for loop.
+
+```
+for i: 0..5 {  
+  for j: 0..5 {
+    if i == 3
+      continue i; // breaks out of the outer loop for i: 0..5
+    print("(%, %)", i, j);
+  }
+}
+```
+The example above prints out (0,0), (0,1), (0,2), (0,3)... (2,5), (4,0), (4,1), (4,2)...(5,5). The for-loop skips all the value pairs starting with a 3, since the continue skips all the instructions after the continue statement.
+
+### Reverse `for` loop
+To do a for loop in reverse, add a `<` in front of the `for` loop. The `for` loop will start at the beginning number and countdown to the ending number. In this example, the `for` loop will iterate from 5 down to 0 _inclusive_.
+```
+for < i: 5..0 { // This for loop prints out 5 4 3 2 1 0 in that order
+  print("%\n", i); 
+}
+```
+
+### `for` loop by pointer
+To iterate an array by pointer, add a `*` in front of the `for` loop.
+```
+array := int.[1, 2, 3, 4, 5];
+for * ele : array {
+  val := <<ele;
+  <<ele = val * val; // take all the values in an array and square the elements
+}
+```
+
+
 TODO:
- * Reverse
- * Loop as pointer
  * `for_expansion`
 
 ## Functions
