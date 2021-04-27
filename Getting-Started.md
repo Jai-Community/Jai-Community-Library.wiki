@@ -489,7 +489,7 @@ my_enum :: enum {
   D;
 }
 ```
-By default, `my_enum.A` is the value of 0, and the subsequent values for `B`, `C`, and `D` are 1, 2, 3. The default option can be changed by specifying the value.
+By default, `my_enum.A` is the value of 0, and the subsequent values for `B`, `C`, and `D` are 1, 2, 3 respectively. 
 ```
 my_enum :: enum {
   A :: 100; 
@@ -498,7 +498,7 @@ my_enum :: enum {
   D;
 }
 ```
-By default, an enum variable is 64 bits wide. To change an enumerator value, add a specifying integer type in front of the variable.
+By default, an enum variable is 64 bits wide. To change the default enumerator value, add a specifying integer type in front of the variable.
 ```
 my_enum :: enum s16 { // This enum is a signed s16
   A;
