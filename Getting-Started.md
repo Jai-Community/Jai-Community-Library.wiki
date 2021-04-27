@@ -123,9 +123,26 @@ Additionally, it has a number of bitwise operators:
  * `<<<` - rotate left
  * `>>` - shift right
  * `>>>` - rotate right
+ * `~` - bitwise NOT (one's complement) (unary) 
  * TODO: Some are missing!
 
 TODO: Needs examples!
+
+Bitwise AND compares the respective bits between two numbers together. If both respective bits are 1, then the output is 1. If either respective bits are 0, then the output is zero.
+```
+  11001100
+& 10001000
+----------
+= 10001000
+```
+
+Bitwise OR compares the respective bits between two numbers together. If either respective bits are 1, then the output is 1. If both respective bits are 0, then the output is zero.
+```
+  11001100
+| 10000011
+----------
+= 11001111
+```
 
 ### Number literals
 
