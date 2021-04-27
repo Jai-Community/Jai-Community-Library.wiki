@@ -340,11 +340,40 @@ for foods {
     print(" %. %\n", it_index, it);
 }
 ```
-### break statement
-The break statement terminates a loop immediately after the break statement is executed.
+### `break` statement
+The break statement terminates the current loop immediately after the break statement is executed.
+```
+for i: 0..5 {  // This for loop prints out 0, 1, 2 then breaks out of the loop
+  if i == 3
+    break;
+  print("%, ", i);
+}
+```
+In the example above, the for loop loops three times, printing out 0, 1, 2, then the break statement stops the iteration.
 
-### continue statement
-The continue statement is used to skip all the statements in a loop after the continue statement is executed.
+The `break` statement can also be used to break out of an outer loop through the syntax: break `var`, where `var` is the variable
+name in the for loop.
+```
+for i: 0..5 {  
+  for j: 0..5 {
+    if i == 3
+      break i; // breaks out of the outer loop for i: 0..5
+    print("(%, %)", i, j);
+  }
+}
+```
+The example above prints out (0,0), (0,1), ... (2,5), then when it reaches i==3, the break statement stops the outer loop.
+
+### `continue` statement
+The continue statement is used to skip all the statements in the current loop after the continue statement is executed.
+```
+for i: 0..5 {  // This for loop prints out 0, 1, 2, 4, 5
+  if i == 3
+    continue;
+  print("%, ", i);
+}
+```
+In the example above, the for loop loops six times, printing out 0, 1, 2, 4, 5. The value of 3 is not printed since the continue statement causes the program to skip the rest of the loop.
 
 TODO:
  * Reverse
