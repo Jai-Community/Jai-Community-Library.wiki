@@ -105,6 +105,8 @@ Arithmetic is performed using the regular `+`, `-`, `*`, `/` and `%` operators f
 
 As in many programming languages, there are convenient variations on the assignment operator available for arithmetic manipulation as needed, namely `+=`, `-=`, `*=`, `/=` and `%=`, corresponding to the appropriate arithmetic operators. Note that unlike some other languages, there are no increment or decrement operators.
 
+If the user does not explicitly initialize a variable, the variable is set to zero. You can have explicitly uninitialized variables by typing `a: int = ---`. Uninitialized variables have undefined behavior until a value is written to.
+
 ### Boolean and bitwise operators
 
 In addition to a normal range of arithmetic operators, Jai has a number of boolean operators, namely:
