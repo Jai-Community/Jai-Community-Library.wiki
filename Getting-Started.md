@@ -430,8 +430,22 @@ TODO:
  * `for_expansion`
 
 ## Functions
+A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all the most trivial programs can define additional functions.
 
-TODO.
+This is an example of how to declare a function with the name `function`:
+```
+function :: (arg1: int, arg2: int, arg3: int) -> int {
+  // write function code here.
+}
+```
+Functions can take multiple arguments and return multiple values.
+```
+function :: (arg1: int, arg2: int, arg3: int) -> int, int {
+  // write function code here.
+}
+```
+
+
 
 ### Deferred calls
 
