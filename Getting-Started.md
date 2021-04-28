@@ -444,8 +444,19 @@ function :: (arg1: int, arg2: int, arg3: int) -> int, int {
   // write function code here.
 }
 ```
+Functions can be overloaded with several definitions for the same function name. The functions must differ from each other by the types and/or the number of arguments passed into it.
+```
+function :: (x: int) {
+  print("function overload 1\n"); // first overloaded function
+}
+function :: (x: int, y: int) {
+  print("function overload 2\n"); // second overloaded function
+}
 
-
+function(1);    // prints "function overload 1"
+function(1, 2); // prints "function overload 2"
+```
+In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
 
 ### Deferred calls
 
