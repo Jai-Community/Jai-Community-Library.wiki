@@ -577,6 +577,47 @@ The polymorphic type can also be used for the return parameter:
 foo :: (a: $T) -> T {...}
 ```
 
+### Operator Overloading
+Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`. 
+TODO: are these all the operators that can be overloaded????
+If we have a `Vector3` datatype, an `operator +` can be defined for and used as follows:
+```
+Vector3 :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+operator + :: (a: Vector3, b: Vector3)->Vector3 {
+  c: Vector3;
+  c.x = a.x + b.x;
+  c.y = a.y + b.y;
+  c.z = a.z + b.z;
+  return c;
+}
+
+a := Vector3.{1.0, 2.0, 3.0};
+b := Vector3.{3.0, 4.0, 2.5};
+c := a + b;
+c += a;
+```
+Defining `operator +` also automatically defines `operator +=`. There is no need to define both when one would do.
+
+You can add the keyword `#symmetric` to the function so that the order of two parameters of the operator do not matter. Continuing from the `Vector3` example above, we can define `operator *` to mean scalar multiplication for a vector as follows:
+```
+operator *:: (a: Vector3, b: float)->Vector3 #symmetric {
+  b: Vector3;
+  b.x = a.x * b;
+  b.y = a.y * b;
+  b.z = a.z * b;
+  return b;
+}
+
+a := Vector3.{3.0, 4.0, 5.0};
+c := a * 3;
+c  = 3 * a;
+```
+As the example above shows, the `#symmetric` keyword allows someone to create a `Vector3` with an `operator *` that can perform both `a * 3` and `3 * a`.
 
 ### Structs
 
