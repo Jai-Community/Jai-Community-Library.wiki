@@ -476,6 +476,20 @@ function(1, 2); // prints "function overload 2"
 ```
 In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
 
+### Inlined Functions
+Functions can be inlined through adding `inline` to the function declaration. `inline` replaces the function call with the actual body of the function. Unlike C or C++, `inline` in Jai is not just a suggestion to inline a function, but forces the compiler to attempt to inline a function.
+
+A function can be inlined from the function definition as follows:
+```
+function :: inline (a: int, b: int)->int {
+   //... function body
+}
+```
+A function can also be inlined from the place the function is called:
+```
+answer := inline function(10, 20);
+```
+
 ### Deferred calls
 
 Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
