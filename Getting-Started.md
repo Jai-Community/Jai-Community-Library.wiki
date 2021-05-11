@@ -490,8 +490,8 @@ A function can also be inlined from the place the function is called:
 answer := inline function(10, 20);
 ```
 
-### Lamba Expressions
-Lamba Expressions, i.e. simple small one-line functions, can be declared as follows:
+### Lambda Expressions
+Lambda Expressions, i.e. simple small one-line functions, can be declared as follows:
 ```
 funct :: (a, b) => a + b;
 ```
