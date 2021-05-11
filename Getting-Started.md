@@ -490,6 +490,27 @@ A function can also be inlined from the place the function is called:
 answer := inline function(10, 20);
 ```
 
+### Lamba Expressions
+Lamba Expressions, i.e. simple small one-line functions, can be declared as follows:
+```
+funct :: (a, b) => a + b;
+```
+The following lambda expression takes in two parameters `a` and `b`, adds them together, and outputs `a+b`.
+
+Let's create an anonymous lambda expression to map a bunch of values from `array_a` to `array_b`. In this example, we add 100 to all the values in `array_a`, and place those values in `array_b`.
+```
+map :: (array_a: [$N] $T, f: (T)->T)-> [N]T {
+  array_b: [N] T;
+  for i: 0..N-1 {
+    array_b[i] = f(array_a[i]);
+  }
+  return array_b;
+}
+
+array_a := int.[1, 2, 3, 4, 5, 6, 7, 8];
+array_b := map(array_a, (x)=>x+100); // array_b := int.[101, 102, 103, 104, 105, 106, 107, 108];
+```
+
 ### Deferred calls
 
 Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
