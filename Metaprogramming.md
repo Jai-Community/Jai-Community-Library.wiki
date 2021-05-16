@@ -1,5 +1,21 @@
 # Metaprogramming introduction
 (The following is written for Jai beta 054)
+## `#run` directive
+The `#run` directive is used to perform compile time execution and metaprogramming. If you want to run a function at compile time, type in `#run function();` to run a function named `function` at compile time. Compile time execution runs the code in an interpreted bytecode mode.  Any snippet of code can be run at compile-time, from a video playing sound, to a metaprogram that grabs compile information from a build server then compiles to code, to just about anything limited by your imagination.
+```
+function :: () {
+  print("This is function :: ()\n");
+}
+
+#run function(); // executes function at compile time.
+```
+Values can computed at compile-time through the `#run` directive, similar to `constexpr` in C++. In this example, we compute `PI` through running `compute_pi` at compile-time execution.
+```
+PI :: #run compute_pi();
+compute_pi :: ()->float64 {
+  return 3.14;
+}
+```
 
 ## Default metaprogram
 
