@@ -476,6 +476,19 @@ function(1, 2); // prints "function overload 2"
 ```
 In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
 
+### Inner Functions
+Functions can be defined inside the scope of other functions. The function defined inside another function cannot access the local variables of the outer function.
+``` 
+function :: () {
+  inner_function();
+  inner_function();
+
+  inner_function :: () {
+    print("This is an inner function\n");
+  }
+}
+```
+
 ### Inlined Functions
 Functions can be inlined through adding `inline` to the function declaration. `inline` replaces the function call with the actual body of the function. Unlike C or C++, `inline` in Jai is not just a suggestion to inline a function, but forces the compiler to attempt to inline a function.
 
