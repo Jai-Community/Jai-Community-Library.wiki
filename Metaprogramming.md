@@ -19,8 +19,12 @@ compute_pi :: ()->float64 {
 
 ## Default metaprogram
 
-Jai comes with a default metaprogram. 
+Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
 
+This default metaprogram can be changed by adding `-meta` followed by the file name of the metaprogram to replace the default. Here is an example for how to change the default metaprogram:
+```
+jai -meta Verbose_Metaprogram my_file.jai
+```
 ## Workspaces
 A workspace can be created using `compiler_create_workspace`.
 ```
