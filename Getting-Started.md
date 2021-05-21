@@ -830,10 +830,15 @@ TODO.
 
 ## Compiler directives
 `#c_call` makes the function to use the C calling convention.
+
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
+
 `#run function();` takes the function in question and runs that function at compile time.
+
 `#insert` directive inserts a piece of compile-time generated code into a function or a struct.
+
 `#scope_file` makes the function only callable within the function scope.
+
 `#specificed` keyword requires values of an enum to explicitly be initialized to a specific value. An enum marked specified will not auto-increment, and every value of the enum must be declared explicitly.
 
 
