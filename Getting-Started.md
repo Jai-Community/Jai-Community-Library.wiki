@@ -547,7 +547,7 @@ array_b := map(array_a, (x)=>x+100); // array_b := int.[101, 102, 103, 104, 105,
 
 ```
 add :: (a,b) => a+b;
-add10 :: #bake_arguments sum(a=10); // create a sum10 function that adds 10 to a given number
+add10 :: #bake_arguments add(a=10); // create an add10 function that adds 10 to a given number
 
 b := 20;
 c := sum10(b);  // prints out 30
