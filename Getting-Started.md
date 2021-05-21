@@ -315,6 +315,14 @@ The comparison operators are:
  * `<=` - less than or equal
  * `>=` - greater than or equal
 
+### ifx Ternary Operator Statement
+Just like C++, Jai has its own ternary operator statement. `ifx` allows a programmer to condense a simple `if` statement down to a single line statement. The syntax of `ifx` is `ifx` followed by a condition statement, the value assigned if the condition is true, `else`, and finally the value assign if the condition is false.
+```
+a := 0;
+b := 100;
+c := ifx a > b 10 else 1000;
+```
+
 ### Case branching
 
 The `if` statement in Jai allows you to test for specific cases, similar to a `switch` statement in C.
