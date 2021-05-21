@@ -524,6 +524,17 @@ array_a := int.[1, 2, 3, 4, 5, 6, 7, 8];
 array_b := map(array_a, (x)=>x+100); // array_b := int.[101, 102, 103, 104, 105, 106, 107, 108];
 ```
 
+### `#bake_arguments`
+`#bake_arguments` is a directive that takes an existing function and creates a new function with the existing function's arguments partially evaluated as constants at compile-time. This has similar functionality to currying in functional programming languages, except any random function argument parameter can be evaluated rather than depending on the order the parameters come in. The `#bake_arguments` directive, unlike currying values in functional programming languages, cannot be done at runtime, and is only limited to compile-time evaluation.
+
+```
+add :: (a,b) => a+b;
+add10 :: #bake_arguments sum(a=10); // create a sum10 function that adds 10 to a given number
+
+b := 20;
+c := sum10(b);  // prints out 30
+```
+
 ### Deferred calls
 
 Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
