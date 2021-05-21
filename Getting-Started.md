@@ -596,6 +596,22 @@ move_person :: (person: *Person, newlocation: Vector2) {
 ```
 As you can see there, assignment of entire structures also works; it will copy the values.
 
+## Unions
+Unions are a data type that can only hold one of its non-static fields at a time. Unions have the same exactly functionality like in the C programming language.
+```
+T :: union { a: s64; b: float64; c: Type; }
+t: T;
+t.a = 100;
+print("t.a = %\n", t.a); // prints out 100
+t.b = 3.0;
+print("t.b = %\n", t.b); // prints out 3.0
+print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
+t.c = s64;
+print("t.c = %\n", t.c); // prints out s64
+print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
+```
+
+
 ### SOA
 
 TODO.
