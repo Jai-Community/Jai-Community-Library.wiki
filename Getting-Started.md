@@ -200,6 +200,16 @@ print("Value of b is %, but b points at address %\n", <<b, b);
 ```
 As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
 
+### Pointers to Pointers
+Just like in C++, pointers can also point to other pointers, allowing multiple indirection.
+```
+a: int = 3;
+b: *int = *a;
+c: **int = *b;
+d: ***int = *c;
+print("%\n", << << << d); // prints out the value of a, which is 3
+```
+
 TODO: 
  * Relative pointers.
 
