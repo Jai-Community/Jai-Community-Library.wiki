@@ -200,6 +200,7 @@ target_options := get_build_options(w);
 target_options.backend = .LLVM;
 target_options.optimization_level = .RELEASE;
 set_optimization_level(target_options, 2); // same as clang -O2
+set_build_options(target_options, w);
 ```
 ## Running tests
 
