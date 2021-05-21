@@ -16,6 +16,15 @@ compute_pi :: ()->float64 {
   return 3.14;
 }
 ```
+Any arbitrary set of `#run` directives may be executed, even values that depend on one another. Circular dependencies (e.g. where a depends on b and b depends on a) will result in a compiler error.
+```
+a := #run f1();
+b := #run f2(a);
+
+f1 :: () => 1000;
+f2 :: (a)=> a + 1;
+print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
+```
 
 ## Default metaprogram
 
