@@ -829,6 +829,9 @@ TODO.
 TODO.
 
 ## Compiler directives
+
+`#assert` does a compile-time assert. This is useful for debugging compile-time meta-programming bugs.
+
 `#c_call` makes the function to use the C calling convention.
 
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
