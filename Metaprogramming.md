@@ -194,7 +194,7 @@ target_options.array_bounds_check = .ON; // this is on by default
 set_build_options(target_options, w);
 ```
 ### Recommended release options
-These are some recommended options for a release build to make the compiler optimizae code to produce the best possible optimized code. An optimized build does not have debug information built into release build, and takes longer to compile.
+These are some recommended options for a release build to make the compiler optimize code to produce the best possible optimized code. An optimized build does not have debug information built into release build, and takes longer to compile.
 ```
 target_options := get_build_options(w);
 target_options.backend = .LLVM;
