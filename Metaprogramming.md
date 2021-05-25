@@ -71,7 +71,7 @@ target_options.output_type = .NO_OUTPUT;       // specifies no output for the co
 target_options.output_type = .EXECUTABLE;      // specifies executable as an output for the compiler
 target_options.output_type = .DYNAMIC_LIBRARY; // specifies output to be a dynamic library
 target_options.output_type = .STATIC_LIBRARY;  // specifies output to be a static library
-
+target_options.output_type = .OBJECT_FILE;     // specifies output to be an object file
 ```
 Optimization levels can be toggled between debug and release.
 ```
