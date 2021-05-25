@@ -838,7 +838,7 @@ function3 :: (table: $T, key: T.K, value: T.V) {
 }
 
 ```
-All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but is too generalized and could possibly lead to confusing compiler error messages due to the type being too generic. Use whatever way fits ones own programming style.
+All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but loses a lot of useful type information. Use whatever way fits ones own programming style.
 
 TODO.
 
