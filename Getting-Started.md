@@ -817,12 +817,38 @@ even though
 print("%\n", type_of(b)); // prints "Bar".
 ```
 
+### `$T/Object` syntax
+`$T/Object` indicates that the `$T` must be a parameterized struct of the type `Object`. This saves time so that one does not have to type out all the parameters of a parameterized struct. Consider the following example:
+```
+Hash_Table :: struct (K: Type, V: Type, N: int) {
+  keys: [N] K;
+  values: [N] V;
+}
+
+function1 :: (table: Hash_Table($K, $V, $N), key: K, value: V) {
+  // do stuff
+}
+
+function2 :: (table: $T/Hash_Table, key: T.K, value: T.V) {
+  // do stuff
+}
+
+function3 :: (table: $T, key: T.K, value: T.V) {
+  // do stuff
+}
+
+```
+All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but is too generalized and could possibly lead to confusing compiler error messages due to the type being too generic. Use whatever way fits ones own programming style.
 
 TODO.
 
- * `$T/SomeType`
+
  * `$T/interface SomeType`
  * `#modify`
+
+
+
+
 
 
 ### Function polymorphism
