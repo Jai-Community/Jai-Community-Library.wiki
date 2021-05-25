@@ -453,17 +453,22 @@ LinkedList :: struct {
   next: *LinkedList;
 }
 
-// NOTE: this syntax is valid on beta 0.0.059 (29 April 2021)
+// NOTE: this syntax is valid on beta 0.0.062 (29 April 2021)
 for_expansion :: (LinkedList *list, body: Code, flags: For_Flags) #expand {
   iter := list;
+  i := 0;
   while iter != null {
     `it := iter.data;
+    `it_index := i;
     #insert body;
     iter = iter.next;
+    i += 1;
   }
 }
 ```
 In the example above, we define a custom LinkedList, a very common computer science data structure. We define using the for loop over that data structure by using a `for_expansion`. `for_expansion` takes in three parameters: a pointer to the data structure one wants to use the for loop on, a `Code` datatype, and a `For_Flags` flags. The `#insert body;` inserts body of the for loop at that portion of the macro.
+
+As of beta 0.0.062, you need to backtick an `it` and `it_index` to get the `for_expansion` working. Else, this is an error.
 
 ## Functions
 A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all the most trivial programs can define additional functions.
