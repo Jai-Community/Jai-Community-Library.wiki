@@ -148,7 +148,7 @@ Bitwise OR compares the respective bits between two numbers together. If either 
 
 ### Number literals
 
-You can write number literals in a number of ways. First off, you have typical decimal format, but additionally there are prefixes for hexadecima and binary numbers. Unlike many languages, there is no special format for octal literals. You can optionally use an underscore to separate digit groups as desired. For example:
+You can write number literals in a number of ways. First off, you have typical decimal format, but additionally there are prefixes for hexadecimal and binary numbers. Unlike many languages, there is no special format for octal literals. You can optionally use an underscore to separate digit groups as desired. For example:
 
 ```
 A :: 10;   // here's a 10
@@ -619,7 +619,66 @@ print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
 
 ### SOA
 
-TODO.
+Structs of Arrays is a way of rearranging the layout of the data fields of a struct. Specifically, Structs of Arrays (SoA) is a data layout separating elements of a record into one parallel array per field. Take the following example:
+
+```
+// this is just a normal struct, no SOA
+Vec3 :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+// this is a SOA Vec3 struct
+SOA_Vec3 :: struct {
+  x: [100] float;
+  y: [100] float;
+  z: [100] float;
+}
+```
+
+Using an `#insert` directive and generating code at compile time, we can generalize the concept of SOA to any structs using the following:
+```
+Vec3 :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+Person :: struct {
+  age: int;
+  is_cool: bool;
+}
+
+SOA :: struct(T: Type, count: int) {
+  #insert -> string {
+    t_info := type_info(T);
+    builder: String_Builder;  
+    defer free_buffers(*builder);
+    
+    for fields: t_info.members {
+      print_to_builder(*builder, "  %1: [%2] type_of(T.%1);\n", fields.name, count);
+    }
+ 
+    result := builder_to_string(*builder);
+    return result;
+  }
+
+}
+
+// create an soa_vec3
+soa_vec: SOA(Vec3, 10);
+for i: 0..soa_vec.count-1 {
+  print("soa_vec.x[i]=%, soa_vec.y[i]=%, soa_vec.z[i]=%\n", soa_vec.x[i], soa_vec.y[i], soa_vec.z[i]);
+}
+
+// create an soa_person
+soa_person: SOA(Person, 10);
+for i: 0..soa_person.count-1 {
+  print("soa_person.age[i]=%, soa_person.is_cool[i]=%\n", soa_person.age[i], soa_person.is_cool[i]);
+}
+```
+
 
 ## Enumerations
 An enumerator is a user defined datatype to assign names to integer constants. This is how to declare an enum:
