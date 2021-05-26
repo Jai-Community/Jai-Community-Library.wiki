@@ -114,7 +114,6 @@ In addition to a normal range of arithmetic operators, Jai has a number of boole
  * `!` - boolean NOT
  * `||` - boolean OR
  * `&&` - boolean AND
- * TODO: Some are missing?
 
 Additionally, it has a number of bitwise operators:
 
@@ -126,9 +125,6 @@ Additionally, it has a number of bitwise operators:
  * `>>` - shift right
  * `>>>` - rotate right
  * `~` - bitwise NOT (one's complement) (unary) 
- * TODO: Some are missing!
-
-TODO: Needs examples!
 
 Bitwise AND compares the respective bits between two numbers together. If both respective bits are 1, then the output is 1. If either respective bits are 0, then the output is zero.
 ```
@@ -180,7 +176,7 @@ This is to say, you cannot just throw away information without being explicit ab
 
 Either way, if you do `b = cast,trunc(u16) a;` or `b = cast,no_check(u16) a;`, the new value of `b` is 9216, thereby truncating the bits you don't care about. This will speed up your code, so it can be good if you have a way to be certain that you'll not exceed the bounds, but if you're not careful something strange might happen.
 
-It's worth noting that you can turn off bounds checking at compile time (TODO: How?) if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
+It's worth noting that you can turn off bounds checking at compile time (see Metaprogramming section) if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
 
 In many cases, you want to just cast but you don't really care what the receiving type is. For these situations there is an autocast operator, `xx`, which you can use to cast while glossing over the details:
 ```
@@ -681,6 +677,7 @@ for i: 0..soa_person.count-1 {
 
 
 ## Enumerations
+### Enum
 An enumerator is a user defined datatype to assign names to integer constants. This is how to declare an enum:
 ```
 my_enum :: enum {
@@ -709,9 +706,26 @@ my_enum :: enum s16 { // This enum is a signed s16
 }
 ```
 
-TODO.
- * `enum`
- * `enum_flags`
+### Enum Flags
+An enum flag is an enumerator where each individual bit is an individual flag value of true or false. The next value in an enum flag is bit shifted to the right rather than incremented as in enums.
+```
+flags :: enum_flags u32 {
+  A; // A = 0b00_01
+  B; // B = 0b00_10
+  C; // C = 0b01_00
+  D; // D = 0b10_00
+}
+```
+Enum flags can either be assigned to or use bit manipulation to set certain values to either true or false. The compiler recognizes when flags are set/unset, and will print out the flags accordingly.
+
+```
+using flags;
+print("%\n", A|B); // will print out "A|B"
+print("%\n", A|B|C); // will print out "A|B|C"
+
+var := A|B|C|D;
+print("%\n", var); // wil print out "A|B|C|D"
+```
 
 ## Polymorphism
 
@@ -752,7 +766,6 @@ foo :: (a: $T) -> T {...}
 
 ### Operator Overloading
 Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`. 
-TODO: are these all the operators that can be overloaded????
 If we have a `Vector3` datatype, an `operator +` can be defined for and used as follows:
 ```
 Vector3 :: struct {
@@ -904,23 +917,7 @@ function3 :: (table: $T, key: T.K, value: T.V) {
 All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but loses a lot of useful type information. Use whatever way fits ones own programming style.
 
 TODO.
-
-
- * `$T/interface SomeType`
  * `#modify`
-
-
-
-
-
-
-### Function polymorphism
-
-TODO.
-
-### Structure polymorphism
-
-TODO.
 
 ## Compiler directives
 
@@ -1082,10 +1079,5 @@ IL_DeviceNotification :: enum s32 {
 TODO.
 
 ### Binding to other languages
-
-TODO.
-
-
-## Metaprogramming
 
 TODO.
