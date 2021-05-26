@@ -454,7 +454,7 @@ LinkedList :: struct {
 }
 
 // NOTE: this syntax is valid on beta 0.0.062 (29 April 2021)
-for_expansion :: (LinkedList *list, body: Code, flags: For_Flags) #expand {
+for_expansion :: (list: *LinkedList, body: Code, flags: For_Flags) #expand {
   iter := list;
   i := 0;
   while iter != null {
@@ -758,7 +758,11 @@ When using this struct, you have to declare the type
 ```
 f : Foo(int);
 ```
-
+Continuing the example above, you can access the type parameter of `Foo` through `Foo.T`.
+```
+f: Foo(int);
+print("type = %\n", f.T); // prints out "type = int"
+```
 ### Arrays
 
 _As of beta 0.0.054._
