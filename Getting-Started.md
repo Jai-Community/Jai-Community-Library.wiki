@@ -155,6 +155,29 @@ E :: 0xFFFF_FF_FF;      // This is inconsistent and weird, but legal.
 F :: 16_777_216;
 ```
 
+### Multi-line String
+Multi-line strings can be declared first by typing in the identifier, followed by an assign statement, `#string`, following by a token indicator for the end of the string, followed by the multi-line string.
+
+```
+multi_line_string := #string END_STRING
+This
+is
+a
+multi-line
+string.
+END_STRING;
+
+print(multi_line_string);
+```
+In the example above, `multi_line_string` prints out:
+```
+This
+is
+a
+multi-line
+string.
+```
+
 
 ### Casting
 
