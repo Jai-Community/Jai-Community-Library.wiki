@@ -588,7 +588,12 @@ add :: (a,b) => a+b;
 add10 :: #bake_arguments add(a=10); // create an add10 function that adds 10 to a given number
 
 b := 20;
-c := sum10(b);  // prints out 30
+c := add10(b);  // prints out 30
+```
+
+Arguments can be baked into functions by adding a `$` in front of the identifier.
+```
+funct :: ($a: int) -> {return a + 100;} // $a is baked into the function due to `$` in front of a
 ```
 
 ### Deferred calls
@@ -649,8 +654,7 @@ print("t.c = %\n", t.c); // prints out s64
 print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
 ```
 
-
-### SOA
+## SOA
 
 Structs of Arrays is a way of rearranging the layout of the data fields of a struct. Specifically, Structs of Arrays (SoA) is a data layout separating elements of a record into one parallel array per field. Take the following example:
 
