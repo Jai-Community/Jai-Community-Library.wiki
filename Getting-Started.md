@@ -446,6 +446,20 @@ for i: 0..5 {
 ```
 The example above prints out (0,0), (0,1), (0,2), (0,3)... (2,5), (4,0), (4,1), (4,2)...(5,5). The for-loop skips all the value pairs starting with a 3, since the continue skips all the instructions after the continue statement.
 
+### `remove` statement
+The remove statement is used to remove an element from a dynamic array [..] without needing to rewrite the entire for loop into a while loop. The remove statement assumes an unordered remove, the remove swaps the current element that is being iterated on with the last element, and then removes the last element. The remove statement happens in constant time O(1).
+```
+arr: [..] int;
+for i: 0..10 {
+  array_add(*arr, i);
+}
+for a: arr {
+  if a == 2 {
+    remove a;
+  }
+}
+```
+
 ### Reverse `for` loop
 To do a for loop in reverse, add a `<` in front of the `for` loop. The `for` loop will start at the beginning number and countdown to the ending number. In this example, the `for` loop will iterate from 5 down to 0 _inclusive_.
 ```
