@@ -47,6 +47,26 @@ for player: active_players {
 }
 ```
 
+## Unrolling Loops
+Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
+```
+unroll_for_loop :: (a: int, b: int, body: Code) #expand {
+  #insert -> string {
+    builder: String_Builder;
+    print_to_builder(*builder, "`i: int;\n");
+    for i: a..b {
+      print_to_builder(*builder, "i = %;\n", i);
+      print_to_builder(*builder, "#insert_internal body;\n");
+    }
+    return builder_to_string(*builder);
+  }
+}
+
+unroll_for_loop(0, 10, #code {
+  print("%\n", i);
+});
+```
+
 ## Handling naming conflicts
 
 Suppose you have two structs in two different files/libraries with the same name, causing a name conflict. You can prefix one or both of the imports to prevent naming conflicts.
