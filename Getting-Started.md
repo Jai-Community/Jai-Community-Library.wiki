@@ -371,6 +371,21 @@ case;
 ```
 `if-case` statements work on integers, strings, enums, bools, arrays, and floats. Be careful when using `if-case` statements with floats since floating point numbers approximate values.
 
+The `#complete` compiler directive requires you to fill out all the case possibilities when using enum. This is useful when adding additional enum members to an enum. `#complete` only works when applied to enums or enum_flag datatypes.
+```
+Val :: enum { A; B; C; }
+
+a := Val.A;
+if #complete a == {
+case Val.A;
+  print("This is Val.A case\n");
+case Val.B;
+  print("This is Val.B case\n");
+case Val.C;
+  print("This is Val.C case\n");
+}
+```
+
 ### `while` loops
 
 While loops simply loop until the loop condition is met. Their syntax is `while condition action;`, where `condition` is some expression that can be evaluated as true or false, and action is a statement or a block of statements. For instance:
@@ -982,6 +997,8 @@ TODO.
 `#assert` does a compile-time assert. This is useful for debugging compile-time meta-programming bugs.
 
 `#c_call` makes the function to use the C calling convention.
+
+`#complete` directive requires a if-case statement to fill out all the cases for a if-case statement.
 
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
 
