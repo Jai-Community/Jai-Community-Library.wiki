@@ -344,15 +344,32 @@ c := ifx a > b 10 else 1000;
 
 ### Case branching
 
-The `if` statement in Jai allows you to test for specific cases, similar to a `switch` statement in C.
+The `if-case` statement in Jai allows a variable to be tested for equality against a list of values. Each value is called a case, and the variable is checked for each case. This `if-case` statement is similar to a `switch` statement in C, with a few exceptions. Unlike C, there is no need to put a `break` statement after each case to prevent fallthrough, if there is a `break` statement in the `if-case`, the statement will attempt to break out of a loop the statement is nested in. Also unlike C, there is no need to add brackets to segregate the cases. `case;` will assign to the default value.
 ```
-if species == {
-    case CAT; print("Here kitty-kitty.\n");
-    case DOG; print("It's a doggo!\n");
-    case CAPYBARA; print("Oooooooooh bliss.\n");
-    case; print("It's some other type of animal.\n");
+a := 0;
+if a == {
+case 0;
+  print("case 0\n"); // because a=0, this if-case statement will print out "case 0".
+case 1;
+  print("case 1\n"); // because a=0, this will be ignored
+case;
+  print("default case\n"); // because a=0, this print will be ignored.
 }
 ```
+Fallthrough switch behavior like in C can be obtained by adding a `#through;` at the end of a case statement.
+```
+a := 0;
+if a == {
+case 0;
+  print("case 0\n"); // because a=0, this if-case statement will print out "case 0".
+  #through;
+case 1;
+  print("case 1\n"); // because of the #through statement, this if-case statement will print out "case 1" in addition to "case 0". 
+case;
+  print("default case\n"); // because there is no #through statement, this print will be ignored
+}
+```
+`if-case` statements work on integers, strings, enums, bools, arrays, and floats. Be careful when using `if-case` statements with floats since floating point numbers approximate values.
 
 ### `while` loops
 
