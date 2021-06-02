@@ -37,6 +37,15 @@ println :: inline (arg: Any) {
 }
 ```
 
+### Swap macro
+Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`
+```
+swap :: (a: Code, b: Code) #expand {
+  t := (#insert a);
+  (#insert a) = (#insert b);
+  (#insert b) = t;
+}
+```
 
 ### Pool memory
 Simple usage of `Pool` memory allocator to automatically free memory of a code block:
