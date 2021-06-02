@@ -166,7 +166,8 @@ bsf  := bit_scan_forward(0b100); // bsf = 3;
 
 ### Opening a Window using GLFW
 
-Here is some simple, basic code to open up a window in GLFW.
+Here is some simple, basic code to open up a window in GLFW. For more tutorials on how to draw triangles and render graphics to a screen, check out: https://learnopengl.com/. The tutorials are in C++, but it might be possible to translate them into Jai.
+
 ```
 #import "glfw";
 #import "GL";
@@ -177,7 +178,7 @@ main :: () {
 
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
   glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
-  window := glfwCreateWindow(640, 480, "Chess", null, null);
+  window := glfwCreateWindow(640, 480, "GLFW Window", null, null);
   if !window then return;
   defer glfwDestroyWindow(window);
 
