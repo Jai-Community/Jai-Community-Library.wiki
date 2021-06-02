@@ -38,7 +38,7 @@ println :: inline (arg: Any) {
 ```
 
 ### Swap macro
-Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`
+Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, except with much better typechecking and less error prone.
 ```
 swap :: (a: Code, b: Code) #expand {
   t := (#insert a);
