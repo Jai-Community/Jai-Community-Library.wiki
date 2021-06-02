@@ -164,6 +164,31 @@ bsf  := bit_scan_forward(0b100); // bsf = 3;
 
 ```
 
+### Opening a Window using GLFW
+
+Here is some simple, basic code to open up a window in GLFW.
+```
+#import "glfw";
+#import "GL";
+
+main :: () {
+  if !glfwInit() then return;
+  defer glfwTerminate();
+
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
+  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
+  window := glfwCreateWindow(640, 480, "Chess", null, null);
+  if !window then return;
+  defer glfwDestroyWindow(window);
+
+  glfwMakeContextCurrent(window);
+  while !glfwWindowShouldClose(window) {
+    glfwSwapBuffers(window);
+    glfwPollEvents();
+  }
+}
+
+```
 
 ## More advanced snippets
 
