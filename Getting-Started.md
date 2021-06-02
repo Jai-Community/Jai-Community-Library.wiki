@@ -1000,6 +1000,8 @@ TODO.
 
 `#complete` directive requires a if-case statement to fill out all the cases for a if-case statement.
 
+`#cpp_method` directive allows one to specify a C++ calling convention. This is used to deal with C++ member function routines. (TODO: verify that this is correct...)
+
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
 
 `#run function();` takes the function in question and runs that function at compile time.
