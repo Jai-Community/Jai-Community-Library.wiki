@@ -230,6 +230,16 @@ d: ***int = *c;
 print("%\n", << << << d); // prints out the value of a, which is 3
 ```
 
+### Function Pointers
+Function pointers can be declared almost in the same way as regular functions.
+```
+function :: (a: int, b: int)->int { // declare function
+  return a + b; 
+} 
+
+f_ptr: (int,int)->int = function;
+```
+
 TODO: 
  * Relative pointers.
 
