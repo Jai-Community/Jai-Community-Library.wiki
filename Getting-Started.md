@@ -989,8 +989,28 @@ function3 :: (table: $T, key: T.K, value: T.V) {
 ```
 All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but loses a lot of useful type information. Use whatever way fits ones own programming style.
 
-TODO.
- * `#modify`
+###`#modify` directive
+
+The `#modify` compiler directive lets one put a block of code that is executed at compile-time each time a call to that procedure is resolved. The `#modify` directive allows one to inspect parameter types at compile-time.
+
+Here is an example for how to use `#modify`.
+
+```
+function :: (x: $T)
+#modify {
+  using Type_Info_Tag;
+  if T.type != INTEGER {
+    print("$T must be an integer!\n");
+    T = null;
+  }
+}
+{  // rest of the function
+
+}
+```
+
+In the example above, setting `T = null` tells the compiler that `$T` must be an integer type or it will be a compile-time error.
+
 
 ## Compiler directives
 
