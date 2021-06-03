@@ -1035,6 +1035,8 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 
 `#cpp_method` directive allows one to specify a C++ calling convention. This is used to deal with C++ member function routines. (TODO: verify that this is correct...)
 
+`#deprecated` compiler directive marks a function as deprecated. Calling that function causes a compiler warning that the function is deprecated.
+
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
 
 `#run function();` takes the function in question and runs that function at compile time.
