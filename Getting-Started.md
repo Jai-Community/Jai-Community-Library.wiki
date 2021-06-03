@@ -63,11 +63,12 @@ We'll get into the details of the available types in a bit, but first, a bit mor
 While `name` obviously can't be skipped, either the type or the value can be. If you skip the type, it will be inferred from the provided value. If you skip the value, it will be initialized to whatever is the zero-equivalent for the type. For example:
 
 ```
-a := 3;       // Inferred as int.
-b := 3.1415;  // Inferred as float.
-c := "hello"; // Inferred as string.
-d : string;   // Defaults to empty string, "".
-e : *u32;     // Defaults to a null pointer to a u32.
+a := 3;         // Inferred as int.
+b := 3.1415;    // Inferred as float.
+c := "hello";   // Inferred as string.
+d : string;     // Defaults to empty string, "".
+e : *u32;       // Defaults to a null pointer to a u32.
+f := #char "1"; // Inferred as s64. f has the value of the ASCII character '1'
 ```
 
 Earlier, we mentioned the `::` syntax, which is used instead of `:=` when defining constants. But much like `:=`, you can separate the two colons to specify the type if you want to be precise. For example:
@@ -1017,6 +1018,8 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 `#assert` does a compile-time assert. This is useful for debugging compile-time meta-programming bugs.
 
 `#c_call` makes the function to use the C calling convention.
+
+`#char` makes the next one character string after it into an single ASCII character.
 
 `#complete` directive requires a if-case statement to fill out all the cases for a if-case statement.
 
