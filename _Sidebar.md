@@ -4,7 +4,7 @@
 1. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
    1. [Running Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#running-jai)
    2. [Hello, World!](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#hello-world)
-   3. [Variables, types](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#variables-types)
+   3. [Variables, types](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#variables-constants-and-types)
    4. [Arrays](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#arrays)
    5. [Flow control](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#flow-control)
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
