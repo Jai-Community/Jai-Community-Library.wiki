@@ -1,4 +1,9 @@
 # Metaprogramming introduction
+In Functional Programming Languages such as Lisp or Scheme, metaprogramming can be used to generate arbitrarily complex code switch can be then executed at run time. However, these types of languages have many negatives such as garbage collection and slow unpredictable performance that make those languages unsuitable for writing performant, fast software.
+
+In compile time low-level languages such as C, C++, or Rust, one can write performant, fast software, but those languages lack high-level metaprogramming. Arbitrary code generation is highly limited to only a few badly supported constructs, and even the most simple of metaprograms can prove a highly monumental engineering effort. In C, error-prone macros are used to do metaprogramming, which can lead to incredibly confusing, impossible to read code that does not play well with the debugger. In C++, template metaprogramming is used to generate to code, which drastically slows down compile times to around 24+ hours with terrible error messaging with incoherent behavior.
+
+The Jai Programming language fixes this by structuring the compiler around arbitrary compile-time code generation and metaprogramming. Any amount of code can be generated easily by insert/run directives, and there is a compiler message loop that tells the compiler what to do, giving the programmer as much power as possible to do whatever complex metaprogramming he desires as long as that metaprogramming is done at compile time.
 
 ## Metaprogramming Directives
 ### `#insert` directive
