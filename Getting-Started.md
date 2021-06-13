@@ -180,7 +180,7 @@ string.
 ```
 
 ### Any Type
-The `Any` Type is a type that is matches against all other types in the language. Take for example the `print` function in the Basic module:
+The `Any` Type is a type that is matches against all other types in the language. Structs, primitives, strings, arrays, array views, and dynamic arrays are all auto castable to `Any` Type. Take for example the `print` function in the Basic module:
 ```
 print :: (fmt: string, param: ..Any) {
   //..
