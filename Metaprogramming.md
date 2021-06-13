@@ -1,6 +1,17 @@
 # Metaprogramming introduction
-(The following is written for Jai beta 054)
-## `#run` directive
+
+## Metaprogramming Directives
+### `#insert` directive
+The `#insert` directive inserts a code or a piece of code represented as a string into the program.
+```
+a := 0;
+b := 0;
+#insert "c := a + b";
+```
+There can be multiple inserts that can be run recursively inside `#insert`.
+
+
+### `#run` directive
 The `#run` directive is used to perform compile time execution and metaprogramming. If you want to run a function at compile time, type in `#run function();` to run a function named `function` at compile time. Compile time execution runs the code in an interpreted bytecode mode.  Any snippet of code can be run at compile-time, from a video playing sound, to a metaprogram that grabs compile information from a build server then compiles to code, to just about anything limited by your imagination.
 ```
 function :: () {
