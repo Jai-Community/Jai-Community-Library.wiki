@@ -677,6 +677,32 @@ Arguments can be baked into functions by adding a `$` in front of the identifier
 funct :: ($a: int) -> {return a + 100;} // $a is baked into the function due to `$` in front of a
 ```
 
+### Macros
+Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
+```
+macro :: () #expand {
+  // This is a macro
+}
+```
+Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros like Lisp: local variables are available locally, and if the macro refers to something unknown in the outer scope, mark the variable with a backtick `\``.
+```
+a := 0;
+macro(); //call the macro
+
+macro :: () #expand {
+  `a += 10; // add 10 to the "a" variable found in the outer scope.
+}
+```
+
+Macros can take in `Code` as an argument and `#insert` directives can be used inside the macros to insert the code into the body of the macro.
+```
+macro :: (c: Code) #expand {
+  #insert c;
+  #insert c;
+  #insert c; // In this macro, we insert the code "c" into the macro three times
+}
+```
+
 ### Deferred calls
 
 Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
@@ -1080,6 +1106,8 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 `#run function();` takes the function in question and runs that function at compile time.
 
 `#insert` directive inserts a piece of compile-time generated code into a function or a struct.
+
+`#expand` directive marks the function as a macro.
 
 `#scope_file` makes the function only callable within the function scope.
 
