@@ -256,8 +256,16 @@ function :: (a: int, b: int)->int { // declare function
 f_ptr: (int,int)->int = function;
 ```
 
-TODO: 
- * Relative pointers.
+### Relative pointers
+Relative pointers are a way of having a pointer that is not a 64-bit pointer. Instead, the pointer can be 32-bit, 16-bit, or 8-bit. These pointers are serializable.
+```
+Obj :: struct { var:= 0; }
+
+ptr: *~s32 Obj; // 32-bit relative pointer to an Obj
+ptr: *~s16 Obj; // 32-bit relative pointer to an Obj
+ptr: *~s8  Obj; // 32-bit relative pointer to an Obj
+```
+Relative pointers use the same syntax and operators as normal pointers for assigning and derefering pointers.
 
 ## Arrays
 
@@ -684,7 +692,7 @@ macro :: () #expand {
   // This is a macro
 }
 ```
-Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros like Lisp: local variables are available locally, and if the macro refers to something unknown in the outer scope, mark the variable with a backtick `\``.
+Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros like Lisp: local variables are available locally, and if the macro refers to something unknown in the outer scope, mark the variable with a backtick "\`".
 ```
 a := 0;
 macro(); //call the macro
@@ -822,7 +830,6 @@ for i: 0..soa_person.count-1 {
   print("soa_person.age[i]=%, soa_person.is_cool[i]=%\n", soa_person.age[i], soa_person.is_cool[i]);
 }
 ```
-
 
 ## Enumerations
 ### Enum
@@ -1215,7 +1222,7 @@ Once you have the code compiling and your program running, you need to check the
 
 #### Callbacks
 
-We use two keywords to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C ABI.
+We use two keywords to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C API.
 
 * We need to specify a `void` return type if that's the case.
 * When we write an actual callback procedure to use with our definition, we need to push a new context inside it.
