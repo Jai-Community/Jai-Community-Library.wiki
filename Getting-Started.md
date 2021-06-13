@@ -305,7 +305,18 @@ A few things to note about dynamic arrays:
  * When you add things, memory is reallocated as needed.
  * They will use your context's default allocator; this will be explained later.
 
-This all means, they're a bit like the C++ `std::vector`, but with the added bonus that they use your current context's allocator. Contexts are expained in a different section ─ for now, just know that this is pretty great.
+Here is the struct definition and member fields of the resizable array found in `Preload.jai`:
+```
+Resizable_Array :: struct {
+  count: s64;             // number of elements in the array
+  data : *void;           // array data
+  allocated: s64;         // total space used by the resizable array
+  allocator: Allocator;   // the allocator in use by the resizable array
+  allocator_data: *void;
+}
+
+```
+The resizable array functions similar to C++ `std::vector`, but with the added bonus that they use your current context's allocator. Contexts are explained in a different section ─ for now, just know that this is pretty great.
 
 With those caveats out of the way, here's how you work with them:
 ```
@@ -336,7 +347,18 @@ When you're done with a dynamic array, it's good to `array_free` the array. Cons
 
 ### Array views
 
-TODO
+The array view data structure represents a view into the data that is contained in an array or a subsection of an array. Here is how the array view is declared.
+```
+arr: []int = int.[1,2,3,4,5];
+```
+This is the array view struct declaration and data fields as found in `Preload.jai`:
+```
+Array_View_64 :: struct {
+  count: s64;  // number of elements
+  data : *u8;  // pointer to element array data
+}
+```
+Both Static Arrays and Dynamic Arrays are autocasted to Array Views if the array view is a parameter.
 
 ## Flow control
 ### `if` statements
