@@ -322,7 +322,6 @@ Resizable_Array :: struct {
   allocator: Allocator;   // the allocator in use by the resizable array
   allocator_data: *void;
 }
-
 ```
 The resizable array functions similar to C++ `std::vector`, but with the added bonus that they use your current context's allocator. Contexts are explained in a different section ─ for now, just know that this is pretty great.
 
@@ -421,7 +420,9 @@ case 0;
   print("case 0\n"); // because a=0, this if-case statement will print out "case 0".
   #through;
 case 1;
-  print("case 1\n"); // because of the #through statement, this if-case statement will print out "case 1" in addition to "case 0". 
+  // because of the #through statement, this if-case statement will print out "case 1" 
+  // in addition to "case 0". 
+  print("case 1\n"); 
 case;
   print("default case\n"); // because there is no #through statement, this print will be ignored
 }
@@ -453,7 +454,6 @@ while n < 10 {
     n += 1;
 }
 ```
-
 
 ### `for` loops
 
@@ -575,7 +575,6 @@ LinkedList :: struct {
   next: *LinkedList;
 }
 
-// NOTE: this syntax is valid on beta 0.0.062 (29 April 2021)
 for_expansion :: (list: *LinkedList, body: Code, flags: For_Flags) #expand {
   iter := list;
   i := 0;
@@ -807,15 +806,12 @@ SOA :: struct(T: Type, count: int) {
     t_info := type_info(T);
     builder: String_Builder;  
     defer free_buffers(*builder);
-    
     for fields: t_info.members {
       print_to_builder(*builder, "  %1: [%2] type_of(T.%1);\n", fields.name, count);
     }
- 
     result := builder_to_string(*builder);
     return result;
   }
-
 }
 
 // create an soa_vec3
@@ -991,8 +987,6 @@ f: Foo(int);
 print("type = %\n", f.T); // prints out "type = int"
 ```
 ### Arrays
-
-_As of beta 0.0.054._
 
 It is possible to use polymorphic arrays int both size `N` and element-type `T`, e.g.
 ```
