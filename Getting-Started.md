@@ -709,6 +709,23 @@ macro :: (c: Code) #expand {
   #insert c; // In this macro, we insert the code "c" into the macro three times
 }
 ```
+Just like regular functions, you can return values from macros.
+```
+max :: (a: int, b: int) -> int #expand {
+  if a > b then return a;
+  return b;
+}
+```
+Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements.
+```
+macro :: () -> int #expand {
+  if `a < `b {
+    `defer print("Defer inside macro\n");
+    `return "Backtick return macro";
+  }
+  return 1;
+}
+```
 
 ### Deferred calls
 
@@ -721,7 +738,6 @@ defer print("4, ");
 print("3, ");
 ```
 This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements execute in reverse. Things deferred first will be executed last.
-
 
 ## Structures
 
