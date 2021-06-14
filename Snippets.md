@@ -77,7 +77,17 @@ pool(#code {
 print(x);
 ```
 
+### Get the Time
+This small example measures the performance of a piece of code.
+```
+#import "Time";
 
+secs := get_time();
+funct(); // do some work.
+secs = get_time() - secs;
+print("funct :: () took % seconds\n", secs);
+
+```
 ### Blocking Console Input
 
 This example is written for Windows.
