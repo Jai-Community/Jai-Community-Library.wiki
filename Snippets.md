@@ -86,8 +86,14 @@ secs := get_time();
 funct(); // do some work.
 secs = get_time() - secs;
 print("funct :: () took % seconds\n", secs);
-
 ```
+
+### Getting Commandline Arguments
+This small example gets the commandline arguments as string array `[] string`.
+```
+args := get_command_line_arguments();
+```
+
 ### Blocking Console Input
 
 This example is written for Windows.
