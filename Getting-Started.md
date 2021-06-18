@@ -236,6 +236,7 @@ print("Value of b is %, but b points at address %\n", <<b, b);
 ```
 As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
 
+### void pointer
 `variable: *void;` is a void pointer, or a pointer with no associated data type. A void pointer can hold the address of any type and can be typcasted to any type. void pointer has the same functionality as in C.
 
 
