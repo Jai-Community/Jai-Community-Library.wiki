@@ -178,7 +178,7 @@ main () {
 These two files, `build.jai` and `main.jai` are enough to get a basic compiler message loop up and running.
 
 ## Compiler Messages
-This is a list of possible messages that one can obtain from the compiler. Note that this is not all the messages.
+This is a list of possible messages that one can obtain from the compiler. Note that this is not all the messages. The message struct contains an enum marking the kind of message it is as well as the workspace. Check the kind of message using an if statement, and then cast the message to its appropriate kind of message.
 
 ### File Message
 This message triggers once for each source code file loaded during compilation.
@@ -201,7 +201,7 @@ if message.kind == .IMPORT {
 ```
 
 ### Phase Message
-This message triggers each time it advances through the various phases of compiler defined in the Compilation_Phase enum
+This message triggers each time it advances through the various phases of compiler defined in the Compilation_Phase enum.
 ```
 message := compiler_wait_for_message();
 if message.kind == .PHASE {
@@ -209,6 +209,17 @@ if message.kind == .PHASE {
   print("Entering phase %\n", message_phase.phase);
 }
 
+```
+The phases of the compiler described in the Compilation_Phase enum are: 
+```
+phase: enum u32 {
+  ALL_SOURCE_CODE_PARSED        :: 0;
+  TYPECHECKED_ALL_WE_CAN        :: 1;
+  ALL_TARGET_CODE_BUILT         :: 2;
+  PRE_WRITE_EXECUTABLE          :: 3;
+  POST_WRITE_EXECUTABLE         :: 4;
+  READY_FOR_CUSTOM_LINK_COMMAND :: 5;
+}
 ```
 
 ### Typechecked Message
@@ -218,6 +229,9 @@ message := compiler_wait_for_message();
 if message.kind == .TYPECHECKED {
   message_typechecked := cast(*Message_Typechecked) message;
   print("% declarations have been typechecked\n", message_typechecked.count);
+  for message_typechecked.declarations {
+    print("Code declaration: %\n", it);
+  }
 }
 ```
 
@@ -235,7 +249,8 @@ This message triggers if a debug dump occurs
 ```
 message := compiler_wait_for_message();
 if message.kind == .DEBUG_DUMP {
-  // handle debug dump
+  dump_message := cast(*Message_Debug_Dump) message;
+  print("Here is the dump text: %\n", dump_message.dump_text);
 }
 
 ```
