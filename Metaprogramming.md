@@ -178,7 +178,7 @@ main () {
 These two files, `build.jai` and `main.jai` are enough to get a basic compiler message loop up and running.
 
 ## Compiler Messages
-This is a list of possible messages that one can obtain from the compiler. Note that this is not all the messages. The message struct contains an enum marking the kind of message it is as well as the workspace. Check the kind of message using an if statement, and then cast the message to its appropriate kind of message.
+This is a list of possible messages that one can obtain from the compiler. Note that this is not all the messages. The message struct contains an enum marking the kind of message it is as well as the workspace. Check the kind of message using an if statement, and then cast the message to its appropriate kind of message. More information regarding compiler messages can be found at `Compiler.jai`
 
 ### File Message
 This message triggers once for each source code file loaded during compilation.
