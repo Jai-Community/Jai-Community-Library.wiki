@@ -1,9 +1,9 @@
 # Metaprogramming introduction
-In Functional Programming Languages such as Lisp or Scheme, metaprogramming can be used to generate arbitrarily complex code that can be executed at run time. However, these languages have many negatives such as garbage collection and slow unpredictable performance that make them unsuitable for writing performant, fast software.
+In Functional Programming Languages such as Lisp or Scheme, metaprogramming can be used to generate arbitrarily complex code that can be executed at run time. However, these languages have many negatives such as garbage collection and slow unpredictable performance that make them unsuitable for writing performant, fast software like video games.
 
-In compile time low-level languages such as C, C++, or Rust, one can write performant, fast software, but those languages lack high-level metaprogramming. Arbitrary code generation is highly limited to only a few badly supported constructs, and even the most simple of metaprograms can be a monumental engineering effort. In C, error-prone macros are used to do metaprogramming, which can lead to incredibly confusing, impossible to read code that does not play well with the debugger. In C++, template metaprogramming drastically slows down compile times to around 24+ hours, followed by terrible error messaging and incoherent behavior.
+In compile time low-level languages such as C, C++, or Rust, one can write performant, fast software, but those languages lack high-level metaprogramming. Arbitrary code generation is limited to only a few poorly supported features, and even the most simple of metaprograms can be a monumental engineering effort. In C, error-prone macros are used to do metaprogramming, which can lead to incredibly confusing, impossible to read code that does not play well with the debugger. In C++, template metaprogramming drastically slows down compile times to around 24+ hours, and have terrible error messaging and incoherent behavior.
 
-The Jai Programming language fixes this by structuring the compiler around arbitrary compile-time code generation and metaprogramming. Any amount of code can be generated easily by insert/run directives, and there is a compiler message loop that tells the compiler what to do, giving the programmer as much power as possible to do whatever complex metaprogramming he desires as long as that metaprogramming is done at compile time. Jai is a highly performant language in the tradition of C or C++, but incoporates many high level metaprogramming features that these compile-time languages lack.
+The Jai Programming language fixes this by structuring the compiler around arbitrary compile-time code generation and metaprogramming. Any amount of code can be generated easily by insert/run directives, and there is a compiler message loop that tells the compiler what to do, giving the programmer as much power as possible to do whatever complex metaprogramming given that the metaprogramming is done at compile time. Jai is a highly performant language in the tradition of C or C++, yet incoporates many high level metaprogramming features that these compile-time languages lack.
 
 ## Metaprogramming Directives
 ### `#insert` directive
@@ -285,7 +285,7 @@ build_release :: () {
 
 #run build_debug(); // change this to 'build_release' to do the release build
 ```
-Import the `Basic` and `Compiler` module, then create `build_debug` and `build_release` functions. Put your preferred compiler options inside the `build_debug` and `build_release` functions respectively. Finally, run the specific build you want by doing `#run build();`.
+Import the `Basic` and `Compiler` module, then create `build_debug` and `build_release` functions. Put your choice of compiler options inside the `build_debug` and `build_release` functions respectively. Finally, run the specific build you want by doing `#run build();`.
 
 ### Recommended debug options
 These are some recommended options for a debug build to make the compiler compile faster with as much debugging information, but has some overhead in order to help debug. An executable built in debug mode will, for example, tell the programmer on which line of code the program crashed on, and check for array out of bounds errors. As expected from debug builds, the code is not as optimized as a release build.
