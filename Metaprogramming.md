@@ -11,7 +11,7 @@ The `#insert` directive inserts a code or a piece of code represented as a strin
 ```
 a := 0;
 b := 0;
-#insert "c := a + b";
+#insert "c := a + b;";
 ```
 There can be multiple inserts that can be run recursively inside `#insert`.
 
@@ -25,7 +25,7 @@ function :: () {
 
 #run function(); // executes function at compile time.
 ```
-Values can computed at compile-time through the `#run` directive, similar to `constexpr` in C++. In this example, we compute `PI` through running `compute_pi` at compile-time execution.
+Any arbitrary set of code computed at compile-time through the `#run` directive. In this example, we compute `PI` through running `compute_pi` at compile-time execution.
 ```
 PI :: #run compute_pi();
 compute_pi :: ()->float64 {
