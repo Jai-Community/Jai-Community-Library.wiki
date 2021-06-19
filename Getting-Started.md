@@ -593,7 +593,15 @@ for_expansion :: (list: *LinkedList, body: Code, flags: For_Flags) #expand {
 ```
 In the example above, we define a custom LinkedList, a very common computer science data structure. We define using the for loop over that data structure by using a `for_expansion`. `for_expansion` takes in three parameters: a pointer to the data structure one wants to use the for loop on, a `Code` datatype, and a `For_Flags` flags. The `#insert body;` inserts body of the for loop at that portion of the macro.
 
-As of beta 0.0.062, you need to backtick an `it` and `it_index` to get the `for_expansion` working. Else, this is an error.
+You need to backtick an `it` and `it_index` to get the `for_expansion` working. Else, this is an error.
+
+The `For_Flags` enum_flags is found in `Preload.jai` with the following definition:
+```
+For_Flags :: enum_flags u32 {
+  POINTER :: 0x1; // this for-loop is done by pointer.
+  REVERSE :: 0x2; // this for-loop is a reverse for loop.
+}
+```
 
 ## Functions
 A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all the most trivial programs can define additional functions.
