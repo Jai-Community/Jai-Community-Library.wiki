@@ -88,9 +88,9 @@ The basic types are:
  * `s16`, `u16` - signed and unsigned 16 bit integers.
  * `s32`, `u32` - signed and unsigned 32 bit integers.
  * `s64`, `u64` - signed and unsigned 64 bit integers.
- * `float32`  - 32 bit floating point number.
- * `float64`  - 64 bit floating point number.
- * `string`   - a string!
+ * `float32`    - 32 bit floating point number.
+ * `float64`    - 64 bit floating point number.
+ * `string`     - a string, an array view of u8. Jai strings are NOT zero-terminated
 
 Additionally, there are `int` which defaults to `s64` and `float` which defaults to `float32`. The type `void` also exists, but you'll probably use it less than in some other languages that have that type.
 
@@ -149,8 +149,8 @@ You can write number literals in a number of ways. First off, you have typical d
 
 ```
 A :: 10;   // here's a 10
-C :: 0b10; // this is 2
-B :: 0x10; // and this is 16
+C :: 0b10; // this is 2 in binary
+B :: 0x10; // and this is 16 in hexadecimal
 D :: 0b1010_0010_0101_1111;
 E :: 0xFFFF_FF_FF;      // This is inconsistent and weird, but legal.
 F :: 16_777_216;
