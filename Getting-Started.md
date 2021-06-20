@@ -696,6 +696,9 @@ Arguments can be baked into functions by adding a `$` in front of the identifier
 funct :: ($a: int) -> {return a + 100;} // $a is baked into the function due to `$` in front of a
 ```
 
+`$$` will attempt to bake arguments into the parameter list if the parameter value is constant. If not, it will be a regular function without the baking.
+
+
 ### Macros
 Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
 ```
