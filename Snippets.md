@@ -77,6 +77,16 @@ pool(#code {
 print(x);
 ```
 
+### exit()
+exit is a function that immediately terminates the program. Make sure to flush and close any open files and networking sockets you are using before exiting the program.
+```
+#import "Basic";
+
+main :: () {
+  exit(0); // exits the program
+}
+```
+
 ### Get the Time
 This small example measures the performance of a piece of code.
 ```
