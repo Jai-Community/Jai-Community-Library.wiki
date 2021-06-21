@@ -13,8 +13,26 @@ a := 0;
 b := 0;
 #insert "c := a + b;";
 ```
-There can be multiple inserts that can be run recursively inside `#insert`.
 
+There can be multiple inserts that can be run recursively inside `#insert`. In the `unroll_for_loop` example below, the `#insert` directive has an `#insert_internal` that recursively runs for code being inserted.
+
+```
+unroll_for_loop :: (a: int, b: int, body: Code) #expand {
+  #insert -> string {
+    builder: String_Builder;
+    print_to_builder(*builder, "`i: int;\n");
+    for i: a..b {
+      print_to_builder(*builder, "i = %;\n", i);
+      print_to_builder(*builder, "#insert_internal body;\n");
+    }
+    return builder_to_string(*builder);
+  }
+}
+
+unroll_for_loop(0, 10, #code {
+  print("%\n", i);
+});
+```
 
 ### `#run` directive
 The `#run` directive is used to perform compile time execution and metaprogramming. If you want to run a function at compile time, type in `#run function();` to run a function named `function` at compile time. Compile time execution runs the code in an interpreted bytecode mode.  Any snippet of code can be run at compile-time, from a video playing sound, to a metaprogram that grabs compile information from a build server then compiles to code, to just about anything limited by your imagination.
