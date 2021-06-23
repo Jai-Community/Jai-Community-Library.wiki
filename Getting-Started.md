@@ -632,6 +632,31 @@ function(1, 2); // prints "function overload 2"
 ```
 In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
 
+### Varargs Function
+A function can take variadic number of arguments, or a variable number of arguments into a function. Consider the `print` function inside the Basic module. Notice that it can take in either 1 argument, 2 arguments, or 3 arguments:
+```
+#import "Basic";
+x, y, z, w := 0, 1, 2, 3, 4;
+print("Hello!\n"); //
+print("x=%\n", x);
+print("x=%, y=%, z=%, w=%\n", x, y, z, w);
+```
+You can create your own variadic function using the following syntax:
+```
+#import "Basic";
+
+var_args :: (args: ..int) {
+  print("args=%\n", args);
+}
+
+var_args(1,2,3,4,5,6,7);
+
+args := int.[1,2,3,4,5,6,7];
+var_args(..args);    // same as doing var_args(1,2,3,4,5,6,7);
+var_args(args=args); // same as doing var_args(1,2,3,4,5,6,7);
+```
+In variadic functions, the variadic arguments are passed to the function as an array, and arrays can be passed to variadic functions by adding a `..` to the array identifier.
+
 ### Inner Functions
 Functions can be defined inside the scope of other functions. The function defined inside another function cannot access the local variables of the outer function.
 ``` 
