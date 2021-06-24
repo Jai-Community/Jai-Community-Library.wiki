@@ -13,6 +13,7 @@
    9. [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#context)
    10. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#compiler-directives)
    11. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#modules)
+   12. [Program entry point details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#program-entry-point-details)
 3. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
 4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
 5. [Modules & Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
