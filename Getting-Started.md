@@ -718,11 +718,21 @@ c := add10(b);  // prints out 30
 
 Arguments can be baked into functions by adding a `$` in front of the identifier.
 ```
-funct :: ($a: int) -> {return a + 100;} // $a is baked into the function due to `$` in front of a
+funct :: ($a: int) -> int {return a + 100;} // $a is baked into the function due to `$` in front of a
 ```
 
-`$$` will attempt to bake arguments into the parameter list if the parameter value is constant. If not, it will be a regular function without the baking.
-
+`$$` will attempt to bake arguments into the parameter list if the parameter value is constant. If not, it will be a regular function without the baking. You can use static `#if`'s to determine which version of the function is being called.
+```
+funct :: ($$a: int) -> int {
+  #if is_constant(a) {
+     print("a is constant\n");
+     return a + 100;
+  } else {
+     print("a is not constant\n");
+     return a + 100;
+  }
+}
+```
 
 ### Macros
 Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
