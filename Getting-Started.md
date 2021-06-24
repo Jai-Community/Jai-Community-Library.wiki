@@ -1337,6 +1337,14 @@ IL_DeviceNotification :: enum s32 {
 }
 ```
 
+### Rolling your own
+
+TODO.
+
+### Binding to other languages
+
+TODO.
+
 ## Program entry point details
 
 As you've seen, the entry point of your program is called `main`, it returns `void` and does not take any arguments.
@@ -1381,11 +1389,3 @@ __system_entry_point :: (argc: s32, argv: **u8) -> s32 #c_call {
 
 So, you can see that this procedure does take a `s32` and a `**u8`, and returns a `s32`. It is also marked as `#c_call`, and is exported as `main` so the OS can find it.
 This procedure is responsible for initializing the `context`, `temporary_storage`, and the `__command_line_arguments` array by calling `__jai_runtime_init`, defined right before. It then calls `__program_main`, which is the `main` you've defined, after pushing the newly created context.
-
-### Rolling your own
-
-TODO.
-
-### Binding to other languages
-
-TODO.
