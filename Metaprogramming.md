@@ -288,6 +288,7 @@ if message.kind == .COMPLETE {
 # Some Metaprogramming patterns
 
 ## Debug and production builds
+### Introduction
 The following code is an example of how to do simple debug and release builds. Note that there are multiple ways to do this, and that this is just a simple pseudo-code example for how to do it.
 ```
 #import "Basic";
@@ -304,6 +305,39 @@ build_release :: () {
 #run build_debug(); // change this to 'build_release' to do the release build
 ```
 Import the `Basic` and `Compiler` module, then create `build_debug` and `build_release` functions. Put your choice of compiler options inside the `build_debug` and `build_release` functions respectively. Finally, run the specific build you want by doing `#run build();`.
+
+### Obtain Compiler Command-line Arguments
+To obtain command-line arguments from compile-time, we can use `args := compiler_get_command_line_arguments();`. From there, we can use the compiler command-line to toggle between debug and release build.
+
+```
+#import "Compiler";
+
+#run {
+  args := compiler_get_command_line_arguments();
+  for arg : args {
+    if arg == {
+    case "debug";
+      build_debug();
+    case "release";
+      build_release();
+    }
+  }
+}
+
+build_debug :: () { 
+  // build the debug build
+}
+
+build_release :: () { 
+  // build the debug build
+}
+```
+
+To toggle between debug and release build from the command-line, do the following for debug and release:
+```
+jai build.jai -- debug
+jai build.jai -- release
+```
 
 ### Recommended debug options
 These are some recommended options for a debug build to make the compiler compile faster with as much debugging information, but has some overhead in order to help debug. An executable built in debug mode will, for example, tell the programmer on which line of code the program crashed on, and check for array out of bounds errors. As expected from debug builds, the code is not as optimized as a release build.
