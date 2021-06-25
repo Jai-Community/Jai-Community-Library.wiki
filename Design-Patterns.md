@@ -79,7 +79,16 @@ a: lib1.Object; // create struct "Object" from lib1
 b: lib2.Object; // create struct "Object" from lib2
 ```
 
+## New with temporary allocator
+You can do a temporary storage allocation `New` using the following code:
+```
+Node :: struct {
+  value: int;
+  name: string;
+}
 
+node := New(Node, allocator=__temporary_allocator);
+```
 
 
 
