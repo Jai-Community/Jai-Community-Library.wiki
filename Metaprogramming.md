@@ -323,14 +323,6 @@ To obtain command-line arguments from compile-time, we can use `args := compiler
     }
   }
 }
-
-build_debug :: () { 
-  // build the debug build
-}
-
-build_release :: () { 
-  // build the debug build
-}
 ```
 
 To toggle between debug and release build from the command-line, do the following for debug and release:
