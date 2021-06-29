@@ -68,6 +68,15 @@ This default metaprogram can be changed by adding `-meta` followed by the file n
 ```
 jai -meta Verbose_Metaprogram my_file.jai
 ```
+
+Jai does not operate like most other compilers that use a series of wacky command-line arguments in order to specify the program. Rather, Jai uses a metaprogram that does a compiler message loop to specify flags for the compiler. The flags are given to you as a struct. Here are a few helpful commandline arguments that can be useful when you are still programming at an ad hoc stage and do not want to write a formal metaprogram:
+```
+jai main.jai -x64     // this compiles the program with the fast x64 backend
+jai main.jai -llvm    // this compiles the program with the llvm backend
+jai main.jai -debug   // this compiles the program in debug mode w/ llvm backend
+jai main.jai -release // this compiles the program in release mode w/ llvm backend -O2 optimization
+```
+
 ## Workspaces
 A workspace can be created using `compiler_create_workspace`.
 ```
