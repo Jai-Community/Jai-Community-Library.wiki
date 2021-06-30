@@ -1226,6 +1226,8 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 
 `#insert` directive inserts a piece of compile-time generated code into a function or a struct.
 
+`#insert_internal` directive functions similar to `#insert`, except it also allows `code` to access variables in the local scope. 
+
 `#intrinsic` directive marks a function that is handled specifically by the compiler. 
 
 `#modify` lets one put a block of code that is executed at compile-time each time a call to that procedure is resolved. One can inspect parameter types at compile-time.
