@@ -738,6 +738,16 @@ funct :: ($$a: int) -> int {
   }
 }
 ```
+`#bake_arguments` can also be used on a parameterized struct to partially evaluate the constants at compile-time.
+```
+A :: struct (M: int, N: int) {
+  array: [M][N] int;
+}
+
+AA :: #bake_arguments A(M=10);
+a: AA(N=2);
+print("a=(%,%)\n", a.M, a.N); //prints out "a=(10,2)".
+```
 
 ### Macros
 Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
