@@ -944,6 +944,48 @@ var := A|B|C|D;
 print("%\n", var); // wil print out "A|B|C|D"
 ```
 
+### Using on structs, unions, and enums
+Jai allows `using` keyword on `structs`, `unions`, and `enums`, importing the members into that particular scope.
+
+We use struct inclusion on `a` to access `x`, `y`, and `z` directly without needing to do something such as `a.x`. Same example works with unions too.
+```
+Vec3 :: struct {
+  x: float; y: float; z: float;
+}
+
+a: Vec3 = Vec3.{1,2,3};
+using a;
+print("a.x=%\n", x); // no need to do a.x, just access x directly
+```
+Putting a `using` on an enum imports the enum into the scope.
+```
+Enum :: enum {
+  A; B; C; D;
+}
+
+using Enum;
+e := .A;
+if e == .A {
+
+} else if e == .B {
+
+} else if e == .C {
+
+} else if e == .D {
+
+}
+```
+`using` can used on structs to do a basic C++ inheritance-like feature.
+```
+A :: struct {
+  data: int;
+}
+
+B :: struct {
+  using A;
+}
+```
+
 ## Polymorphism
 
 Polymorphism is used to define functions and `struct`s that require a at compile-time known type `$T`.
