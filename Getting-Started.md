@@ -602,6 +602,11 @@ For_Flags :: enum_flags u32 {
   REVERSE :: 0x2; // this for-loop is a reverse for loop.
 }
 ```
+### Redefining break and continue inside for_expansion
+In the `#insert` directive, `break`, `continue`, and `remove` can be redefined and the default behavior can be overwritten to do custom things.
+```
+#insert (break=do_something(), continue=do_something()) code;
+```
 
 ## Functions
 A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all the most trivial programs can define additional functions.
