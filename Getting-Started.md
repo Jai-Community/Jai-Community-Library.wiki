@@ -266,8 +266,8 @@ Relative pointers are a way of having a pointer that is not a 64-bit pointer. In
 Obj :: struct { var:= 0; }
 
 ptr: *~s32 Obj; // 32-bit relative pointer to an Obj
-ptr: *~s16 Obj; // 32-bit relative pointer to an Obj
-ptr: *~s8  Obj; // 32-bit relative pointer to an Obj
+ptr: *~s16 Obj; // 16-bit relative pointer to an Obj
+ptr: *~s8  Obj; //  8-bit relative pointer to an Obj
 ```
 Relative pointers use the same syntax and operators as normal pointers for assigning and derefering pointers.
 
