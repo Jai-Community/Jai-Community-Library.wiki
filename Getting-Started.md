@@ -619,7 +619,7 @@ function :: (arg1: int, arg2: int, arg3: int) -> int {
 ```
 Functions can take multiple arguments and return multiple values.
 ```
-function :: (arg1: int, arg2: int, arg3: int) -> int, int {
+function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
   // write function code here.
 }
 ```
@@ -636,6 +636,14 @@ function(1);    // prints "function overload 1"
 function(1, 2); // prints "function overload 2"
 ```
 In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
+
+### `#must` directive
+You can tag a return value with a `#must` directive to require the caller of the function to receive the return values of the function.
+```
+funct :: (x: int) -> int #must {
+
+}
+```
 
 ### Varargs Function
 A function can take variadic number of arguments, or a variable number of arguments into a function. Consider the `print` function inside the Basic module. Notice that it can take in either 1 argument, 2 arguments, or 3 arguments:
