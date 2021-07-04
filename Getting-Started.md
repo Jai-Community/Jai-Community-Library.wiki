@@ -400,6 +400,7 @@ Just like C++, Jai has its own ternary operator statement. `ifx` allows a progra
 a := 0;
 b := 100;
 c := ifx a > b 10 else 1000;
+d := ifx a > b then 10 else 1000;
 ```
 
 ### Case branching
