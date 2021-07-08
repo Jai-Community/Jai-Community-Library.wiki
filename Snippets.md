@@ -119,9 +119,7 @@ if TF {
 ```
 ### Blocking Console Input
 
-This example is written for Windows.
-
-If you want a blocking input in the console, use this:
+If you want a blocking input in the Windows console, use this:
 ```
 #import "Windows";
 
@@ -160,6 +158,18 @@ main :: () {
 ```
 Don't forget to remove the CR at the end of lines.
 
+If you want a blocking input in the Linux console, this is the corresponding Linux console input example:
+```
+#import "Basic";
+#import "POSIX";
+
+main :: () {
+  buffer: [4096] u8;
+  bytes_read := read(STDIN_FILENO, buffer.data, buffer.count-1);
+  str := to_string(buffer.data, bytes_read);
+  print("Here is the string from console input: %\n", str);
+}
+```
 
 ### Adding Import Path to Compiler
 
