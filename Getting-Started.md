@@ -999,17 +999,34 @@ if e == .A {
 
 }
 ```
-`using` can used on structs to do a basic C++ inheritance-like feature.
+`using` can used on structs to do a C++ inheritance-like feature.
 ```
 A :: struct {
   data: int;
 }
 
 B :: struct {
-  using A;
+  using a: A;
 }
 ```
 
+By putting `using a: A;` on the `B` struct, `B` can implicitly cast to `A` as follows:
+```
+b: B;
+f(b); // here, B implicitly casts to A
+
+f :: (a: A) {
+  print("Calling f :: (a: A)\n");
+}
+
+A :: struct {
+  data: int;
+}
+
+B :: struct {
+  using a: A;
+}
+```
 ## Polymorphism
 
 Polymorphism is used to define functions and `struct`s that require a at compile-time known type `$T`.
