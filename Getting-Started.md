@@ -618,6 +618,12 @@ function :: (arg1: int, arg2: int, arg3: int) -> int {
   // write function code here.
 }
 ```
+
+Here is how you call the function:
+```
+function(1, 2, 3);
+function(arg1=1, arg2=2, arg3=3);
+```
 Functions can take multiple arguments and return multiple values.
 ```
 function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
@@ -644,6 +650,25 @@ You can tag a return value with a `#must` directive to require the caller of the
 funct :: (x: int) -> int #must {
 
 }
+```
+
+### Default Arguments
+Just like C++, Jai functions can have default arguments. A default argument is a value provided in a function that is automatically assigned by the compiler if the caller of the function doesn’t provide a value.
+```
+// a = 0 by default
+funct :: (a: int = 0) {
+
+}
+
+f(); // a is passed 0
+```
+If a default parameter is used, parameters following `a` need to be explicitly passed to `a`.
+```
+funct :: (a: int = 0, b: int, c: int) {
+
+}
+
+funct(b=8, c=0);
 ```
 
 ### Varargs Function
