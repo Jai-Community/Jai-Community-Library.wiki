@@ -30,3 +30,5 @@
  * **Algorithms**
    * [sat_solver](https://github.com/danieljktan/sat_solver) - Boolean Satisfiability Solver
    * [Jai Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - 3D Binary BHV tree
+ * **Artificial Intelligence**
+   * [Chess AI](https://github.com/danieltan1517/chess-jai) - Chess AI and UI
