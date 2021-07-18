@@ -46,8 +46,18 @@ function :: () {
 Any arbitrary set of code computed at compile-time through the `#run` directive. In this example, we compute `PI` through running `compute_pi` at compile-time execution.
 ```
 PI :: #run compute_pi();
-compute_pi :: ()->float64 {
-  return 3.14;
+compute_pi :: () -> float {
+  // calculate pi using the leibniz formula.
+  n := 1.0;
+  s := 1.0;
+  pi := 0.0;
+
+  for 0..10000 {
+    pi +=  1.0 / (s*n);
+    n += 2.0;
+    s = -s;
+  }
+  return pi*4.0;
 }
 ```
 Any arbitrary set of `#run` directives may be executed, even values that depend on one another. Circular dependencies (e.g. where a depends on b and b depends on a) will result in a compiler error.
