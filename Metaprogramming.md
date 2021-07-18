@@ -375,7 +375,7 @@ main :: () {
   file_name := args[0];
   text_from_file := read_entire_file(file_name=file_name);
 
-  // do something with the file output
+  // do something with the file contents
   if success {
      exit(0);
   } else {
