@@ -359,6 +359,52 @@ set_optimization_level(target_options, 2, 0); // same as clang -O2
 set_build_options(target_options, w);
 ```
 ## Running tests
+The following code is an example of how to do simple testing. This simple testing example is pulled from https://github.com/danieltan1517/sat_solver. The sat_solver takes a `*.cnf` file, tells whether the answer is sat or unsat. This is not the definitive way of testing things, but it is a simple way of getting started.
+
+### Overview
+The program we are designing is a simple program: take an input file from the command-line, and return an exit code depending on whether the answer is yes or no. In our `build.jai` script, we write a `test :: ()` function to run the executable, check the error code, and tell whether the exit code is correct or not.
+
+Here is the pseudo-code skeleton for our code:
+
+```
+#import "Basic";
+#import "File";
+
+main :: () {
+  args := get_command_line_arguments();
+  file_name := args[0];
+  text_from_file := read_entire_file(file_name=file_name);
+
+  // do something with the file output
+  if success {
+     exit(0);
+  } else {
+     exit(1);
+  }
+}
+
+```
+
+In our `build.jai`, we use `os_run_command` inside the `#import "Process"` module to run the executable, and check the error code. If the error code matches the expected error code, we report success, else report error.
+```
+#import "Process";
+test :: () {
+  EXE_NAME := ... // put the name of the executable here...
+  EXE_PATH := tprint("%1/%2", #filepath, EXE_NAME);
+  file_to_test := "my_test_file.txt";
+  success, exit_code := os_run_command(EXE_PATH, file_to_test);
+  if !success then
+    print("Error. test failed.\n");
+  if exit_code matches expected_exit_code, then
+    print("Success! The test has been successful!!!!\n");
+  else
+    print("Test failed ...\n");
+}
+```
+
+When you want to run a test, put a `#run test();`;
+
+You can see a more detailed example of this pseudo-code being used in the following code: https://github.com/danieltan1517/sat_solver/blob/master/build.jai.
 
 ## Enforcing house rules
 
