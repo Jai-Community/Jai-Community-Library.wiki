@@ -75,6 +75,8 @@ main :: () {
 
 * `#run` does not support structs, unions, or multi-dimensional arrays. (limitation of the compiler, this is subject to change). 
 
+* `#run` directives might occur a compiler performance penalty, and `#run` directives can get quite expensive to run. Use it conservatively.
+
 ## Default metaprogram
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
