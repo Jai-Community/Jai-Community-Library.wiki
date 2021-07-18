@@ -71,7 +71,7 @@ print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
 
 ### Limitations of Metaprogramming
-* As stated earlier in the introduction, metaprogramming is limited to compile-time execution. Functional programming languages like Scheme or Lisp support run-time execution, but garbage collection massively slows down the performance of those languages.
+* As stated earlier in the introduction, metaprogramming is limited to compile-time execution. Functional programming languages like Scheme or Lisp support run-time execution, but relies too heavily on garbage collection in order to make those metaprogramming features work.
 
 * `#run` directives cannot modify global variables unless they are the result of a function that returns a value. If you modify a global variable at compile-time, it will go back to its default value. For example:
 ```
