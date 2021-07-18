@@ -60,6 +60,21 @@ f2 :: (a)=> a + 1;
 print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
 
+### Limitations of Metaprogramming
+* As stated earlier in the introduction, metaprogramming is limited to compile-time execution. Functional programming languages like Scheme or Lisp support run-time execution, but garbage collection massively slows down the performance of those languages.
+
+* `#run` directives cannot modify global variables unless they are the result of a function that returns a value. If you modify a global variable at compile-time, it will go back to its default value. For example:
+```
+global: int;
+#run { global = 1_000_000; }
+
+main :: () {
+  print("global=%\n", global); // prints out 0, ignores #run { global = 1_000_000; }
+}
+```
+
+* `#run` does not support structs, unions, or multi-dimensional arrays. (limitation of the compiler, this is subject to change). 
+
 ## Default metaprogram
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
@@ -361,7 +376,6 @@ set_build_options(target_options, w);
 ## Running tests
 The following code is an example of how to do simple testing. This simple testing example is pulled from https://github.com/danieltan1517/sat_solver. The sat_solver takes a `*.cnf` file, tells whether the answer is sat or unsat. This is not the definitive way of testing things, but it is a simple way of getting started.
 
-### Overview
 The program we are designing is a simple program: take an input file from the command-line, and return an exit code depending on whether the answer is yes or no. In our `build.jai` script, we write a `test :: ()` function to run the executable, check the error code, and tell whether the exit code is correct or not.
 
 Here is the pseudo-code skeleton for our code:
