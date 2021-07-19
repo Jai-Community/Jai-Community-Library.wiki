@@ -14,23 +14,26 @@ b := 0;
 #insert "c := a + b;";
 ```
 
-There can be multiple inserts that can be run recursively inside `#insert`. In the `unroll_for_loop` example below, the `#insert` directive has an `#insert_internal` that recursively runs for code being inserted.
+There can be multiple inserts that can be run recursively inside `#insert`. In the `unroll_for_loop` example below, the `#insert` directive has an `#insert` that recursively runs for code being inserted.
 
 ```
 unroll_for_loop :: (a: int, b: int, body: Code) #expand {
   #insert -> string {
     builder: String_Builder;
-    print_to_builder(*builder, "`i: int;\n");
+    print_to_builder(*builder, "{\n");
+    print_to_builder(*builder, "`it: int;\n");
     for i: a..b {
-      print_to_builder(*builder, "i = %;\n", i);
-      print_to_builder(*builder, "#insert_internal body;\n");
+      print_to_builder(*builder, "it = %;\n", i);
+      print_to_builder(*builder, "#insert body;\n");
     }
+    print_to_builder(*builder, "}\n");
     return builder_to_string(*builder);
   }
 }
 
+
 unroll_for_loop(0, 10, #code {
-  print("%\n", i);
+  print("%\n", it);
 });
 ```
 
