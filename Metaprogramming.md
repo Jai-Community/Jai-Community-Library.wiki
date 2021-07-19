@@ -166,16 +166,16 @@ The build options for the llvm and x64 backends can be be set through the `x64_o
 ### LLVM Options
 The LLVM backend options contains many compiler options for optimizing code, turning features of LLVM on or off. Here is a list of some of the flags for the LLVM Options given the `target_options.llvm_options` struct.
 ```
-.enable_tail_calls = false; // can be toggled true or false
-.enable_loop_unrolling = false; // can be toggled true or false
-.enable_slp_vectorization = false; // can be toggled true or false
-.enable_loop_vectorization = false; // can be toggled true or false
-.reroll_loop = false; // can be toggled true or false
-.verify_input = false; // can be toggled true or false
-.verify_output = false;// can be toggled true or false
-.merge_functions = false;// can be toggled true or false
-.disable_inlining = true;// can be toggled true or false
-.disable_mem2reg = false;// can be toggled true or false
+.enable_tail_calls = false; 
+.enable_loop_unrolling = false;
+.enable_slp_vectorization = false; 
+.enable_loop_vectorization = false; 
+.reroll_loop = false; 
+.verify_input = false; 
+.verify_output = false;
+.merge_functions = false;
+.disable_inlining = true;
+.disable_mem2reg = false;
 ```
 The `-O3`, `-O2`, `-O1` optimization levels for LLVM can be changed by setting the `code_gen_optimization_level` field to 3, 2, 1 respectively. For example, `target_options.llvm_options.code_gen_optimization_level = 2` will set the LLVM options to `-O2`.
 
