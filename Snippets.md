@@ -77,7 +77,7 @@ pool(#code {
 print(x);
 ```
 
-### exit()
+### exit function
 exit is a function that immediately terminates the program. Make sure to flush and close any open files and networking sockets you are using before exiting the program.
 ```
 #import "Basic";
