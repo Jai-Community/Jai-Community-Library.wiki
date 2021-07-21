@@ -179,6 +179,42 @@ multi-line
 string.
 ```
 
+### String operations
+Here are some common string operations people may use that are available in the `String` and `Basic` module:
+
+```
+// string comparing functions
+equal :: (a: string, b: string) -> bool #must;
+compare :: (a: string, b: string) -> int #must;
+contains :: (str: string, substring: string) -> bool #must;
+```
+`equal` checks if two strings are equal. Returns true if both strings are equal. Returns false if not equal. `compare` compares two strings `a` and `b`. Returns -1 if `a` is less than `b`, 1 if `a` is greater than `b`, and 0 if they are equal. Similar to `strcmp` in C. `contains` returns `true` if the string contains `substring`.
+
+
+```
+// string begins with and ends with functions
+begins_with :: (str: string, prefix: string) -> bool #must;
+ends_with :: (str: string, suffix: string) -> bool #must;
+```
+`begins_with` checks if a given string begins with a specified prefix. `ends_with` checks if a given string ends with a specified suffix.
+
+```
+// concatenating and spliting strings
+join :: (inputs: string, separator := "", before_first := false, after_last := false) -> string;
+split :: (str: string, separator: string) -> [] string;
+```
+Joins all the string inputs together to form a larger string. For example: `join("a","b","c","d")` outputs "abcd".
+Splits an input string according to a separator.
+
+```
+// string to int/float and parsing functions
+string_to_int :: (str: string) -> int, bool;
+string_to_float :: (str: string) -> float, bool;
+parse_float :: (line: *string) -> float, bool;
+parse_int :: (line: *string) -> int, bool;
+```
+Attempts to parse a string into a float or int.
+
 ### Any Type
 The `Any` Type is a type that is matches against all other types in the language. Structs, primitives, strings, arrays, array views, and dynamic arrays are all auto castable to `Any` Type. Take for example the `print` function in the Basic module:
 ```
