@@ -1353,6 +1353,8 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 
 `#run function();` takes the function in question and runs that function at compile time.
 
+`#scope_export` makes the function accessible to the entire program
+ 
 `#scope_file` makes the function only callable within the particular file.
 
 `#specificed` keyword requires values of an enum to explicitly be initialized to a specific value. An enum marked specified will not auto-increment, and every value of the enum must be declared explicitly.
