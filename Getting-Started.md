@@ -215,6 +215,13 @@ parse_int :: (line: *string) -> int, bool;
 ```
 Attempts to parse a string into a float or int.
 
+```
+// c string manipulation functions
+to_c_string :: (str: string) -> *u8; // NOTE: This function heap allocates memory
+c_style_strlen :: (ptr: *u8) -> int;
+```
+These functions manipulate c-strings received from c-libraries
+
 ### Any Type
 The `Any` Type is a type that is matches against all other types in the language. Structs, primitives, strings, arrays, array views, and dynamic arrays are all auto castable to `Any` Type. Take for example the `print` function in the Basic module:
 ```
