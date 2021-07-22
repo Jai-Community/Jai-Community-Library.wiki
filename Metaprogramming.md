@@ -86,7 +86,7 @@ main :: () {
 }
 ```
 
-* `#run` does not support structs, unions, or multi-dimensional arrays. (limitation of the compiler, this is subject to change). 
+* `#run` does not allow returning structs, unions, or multi-dimensional arrays. It only works on primitives and one-dimensional arrays (limitation of the compiler, this is subject to change). 
 
 * `#run` directives might occur a compiler performance penalty, and `#run` directives can get quite expensive to run. Use it conservatively.
 
