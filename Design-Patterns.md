@@ -84,7 +84,7 @@ b: lib2.Object; // create struct "Object" from lib2
 
 ## Heap Allocation Routines
 
-The following are the heap allocation routines found inside the Jai `Basic` module. By default, they function basically the same as in C or C++; when you allocate, you also need to free. `alloc` in Jai is the same as `malloc` in C. `New` in Jai is the same as `new` in C++.
+The following are the heap allocation routines found inside the Jai `Basic` module. By default, they function basically the same as in C or C++; when you allocate, you also need to free. `alloc` in Jai is the same as `malloc` in C. `alloc` returns a pointer to uninitialized memory. `New` in Jai is the same as `new` in C++.
 ```
 #import "Basic";
 
