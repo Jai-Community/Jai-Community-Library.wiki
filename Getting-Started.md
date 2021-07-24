@@ -212,8 +212,9 @@ string_to_int :: (str: string) -> int, bool;
 string_to_float :: (str: string) -> float, bool;
 parse_float :: (line: *string) -> float, bool;
 parse_int :: (line: *string) -> int, bool;
+parse_token :: (line: *string) -> string, bool;
 ```
-Attempts to parse a string into a float or int.
+Attempts to parse a string into a float, token, or int.
 
 ```
 // c string manipulation functions
