@@ -6,3 +6,4 @@
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
  * [Jai on Reddit](https://www.reddit.com/r/Jai/)
  * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
+ * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
