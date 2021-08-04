@@ -1174,6 +1174,34 @@ c  = 3 * a;
 ```
 As the example above shows, the `#symmetric` keyword allows someone to create a `Vector3` with an `operator *` that can perform both `a * 3` and `3 * a`.
 
+### Operator Overloading Examples
+
+Here is an example of using `operator []`.
+```
+Obj :: struct {
+  array: [10] int;
+}
+
+operator [] :: (obj: Obj, i: int) -> int {
+  return obj.array[i];
+}
+
+o : Obj;
+print("o[0] = %\n", o[0]);
+```
+
+Here is an example of using `operator *=`.
+```
+operator *= :: (obj: *Obj, scalar: int) {
+  for *a : obj.array {
+    <<a *= scalar;
+  }
+}
+
+o : Obj;
+o *= 100;
+```
+
 ### Structs
 
 Similar to function, polymorphic structs are also possible! In this case, you need to introduce the polymorphic type `$T` after the `struct` keyword for compile-time constants:
