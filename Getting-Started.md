@@ -1058,17 +1058,14 @@ Enum :: enum {
 
 using Enum;
 e := .A;
-if e == .A {
-
-} else if e == .B {
-
-} else if e == .C {
-
-} else if e == .D {
-
+if e == {
+case .A; print("e=A\n");
+case .B; print("e=B\n");
+case .C; print("e=C\n");
+case .D; print("e=D\n");
 }
 ```
-`using` can used on structs to do a C++ inheritance-like feature.
+`using` can used on structs to do a C++ inheritance-like feature. By putting `using a: A;` on the `B` struct, `B` can implicitly cast to `A` as follows:
 ```
 A :: struct {
   data: int;
@@ -1077,24 +1074,13 @@ A :: struct {
 B :: struct {
   using a: A;
 }
-```
 
-By putting `using a: A;` on the `B` struct, `B` can implicitly cast to `A` as follows:
-```
-b: B;
-f(b); // here, B implicitly casts to A
-
-f :: (a: A) {
+function :: (a: A) {
   print("Calling f :: (a: A)\n");
 }
 
-A :: struct {
-  data: int;
-}
-
-B :: struct {
-  using a: A;
-}
+b: B;
+function(b); // here, B implicitly casts to A
 ```
 ## Polymorphism
 
@@ -1123,25 +1109,17 @@ Of course, functions can have multiple polymorphic variables
 ```
 foo :: (a: $A, b: $B, c: $C) {...}
 ```
-If you want to use the same (polymorphic) type for multiple parameters, just use the identifier for the type:
+You can use the same type for multiple parameters and return values, just use the identifier for the type.
 ```
-foo :: (a: $T, b: T, c: T) {...}
-```
-
-The polymorphic type can also be used for the return parameter:
-```
-foo :: (a: $T) -> T {...}
+foo :: (a: $T, b: T, c: T) -> T {...}
 ```
 
 ### Operator Overloading
-Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`. 
-If we have a `Vector3` datatype, an `operator +` can be defined for and used as follows:
+Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
+
+Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
 ```
-Vector3 :: struct {
-  x: float;
-  y: float;
-  z: float;
-}
+Vector3 :: struct { x: float; y: float; z: float;} // Vector3 of {x,y,z}
 
 operator + :: (a: Vector3, b: Vector3)->Vector3 {
   c: Vector3;
@@ -1156,9 +1134,8 @@ b := Vector3.{3.0, 4.0, 2.5};
 c := a + b;
 c += a;
 ```
-Defining `operator +` also automatically defines `operator +=`. There is no need to define both when one would do.
 
-You can add the keyword `#symmetric` to the function so that the order of two parameters of the operator do not matter. Continuing from the `Vector3` example above, we can define `operator *` to mean scalar multiplication for a vector as follows:
+Adding the keyword `#symmetric` to any two parameter function causes the order of two parameters to be irrelevant. We can define `operator *` on a `Vector3` to mean scalar multiplication:
 ```
 operator *:: (a: Vector3, b: float)->Vector3 #symmetric {
   b: Vector3;
@@ -1193,9 +1170,8 @@ print("o[0] = %\n", o[0]);
 Here is an example of using `operator *=`.
 ```
 operator *= :: (obj: *Obj, scalar: int) {
-  for *a : obj.array {
+  for *a : obj.array
     <<a *= scalar;
-  }
 }
 
 o : Obj;
