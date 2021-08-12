@@ -103,7 +103,7 @@ array_free(c); // frees dynamically allocated array "c"
 ```
 
 
-## New with temporary allocator
+## New with Temporary Allocator
 You can do a temporary storage allocation `New` using the following code:
 ```
 Node :: struct {
@@ -112,6 +112,22 @@ Node :: struct {
 }
 
 node := New(Node, allocator=__temporary_allocator);
+```
+
+## Push Temporary Allocator
+To use the Temporary Allocator as the context allocator, you can use the `Push_Temporary :: ()` macro to push the temporary allocator to the context. When the scope closes, you get back the allocator prior.
+
+```
+#import "Basic";
+Push_Temporary();
+```
+
+## Using Temporary Allocator as a Stack Allocator
+The temporary allocator can act as a stack allocator by using the `auto_release_temp :: ()` macro to set the mark. Allocate whatever you want temporarily, then release all the memory at once when the stack unwinds by setting the mark back to the original location.
+
+```
+#import "Basic";
+auto_release_temp();
 ```
 
 ## Using defer to close files
