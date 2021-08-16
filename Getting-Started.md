@@ -1442,7 +1442,7 @@ Once you have the code compiling and your program running, you need to check the
 
 #### Callbacks
 
-We use two keywords to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C API.
+We use two keywords to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C ABI.
 
 * We need to specify a `void` return type if that's the case.
 * When we write an actual callback procedure to use with our definition, we need to push a new context inside it.
@@ -1580,10 +1580,13 @@ asm {
 ```
 
 The `mov` is the assembly instruction that assigns 100 to register1. The `.q` specifies the size of the assignment. Here is the list of different operations:
-`.q` is quad-word (128-bit integer). 
-`.d` is double-word (64-bit integer).
-`.w` is a regular word (32-bit integer).
-`.h` is a half word (16-bit integer).
+
+`.q` is quad-word (64-bit integer). 
+
+`.d` is double-word (32-bit integer).
+
+`.w` is a regular word (16-bit integer).
+
 `.b` is a byte (8-bit integer).
 
 
