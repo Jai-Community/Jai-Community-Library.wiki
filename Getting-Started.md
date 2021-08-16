@@ -1561,4 +1561,32 @@ So, you can see that this procedure does take a `s32` and a `**u8`, and returns 
 This procedure is responsible for initializing the `context`, `temporary_storage`, and the `__command_line_arguments` array by calling `__jai_runtime_init`, defined right before. It then calls `__program_main`, which is the `main` you've defined, after pushing the newly created context.
 
 ## Inline Assembly
-TODO:
+TODO: Wait until assembly language is more fleshed out before adding more details
+TODO: This may be incorrect and incomplete.
+
+Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
+
+```
+asm {
+  // You can use comments inside assembly language blocks.
+  register1: gpr;    // declare
+  
+  mov.q register1, 100; // register1 = 100
+  mov.d register1, 100;
+  mov.w register1, 100;
+  mov.
+}
+
+```
+
+The `mov` is the assembly instruction that assigns 100 to register1. The `.q` specifies the size of the assignment. Here is the list of different operations:
+`.q` is quad-word (128-bit integer). 
+`.d` is double-word (64-bit integer).
+`.w` is a regular word (32-bit integer).
+`.h` is a half word (16-bit integer).
+`.b` is a byte (8-bit integer).
+
+
+
+
+
