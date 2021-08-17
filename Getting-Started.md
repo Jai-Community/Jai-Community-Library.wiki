@@ -1569,12 +1569,12 @@ Inline assembly can be used to specify exactly what machine language instruction
 ```
 #asm {
   // You can use comments inside assembly language blocks.
-  register1: gpr;    // declare
+  reg1: gpr;    // declare gpr
   
-  mov.q register1, 100; // register1 = 100
-  mov.d register1, 100;
-  mov.w register1, 100;
-  mov.
+  mov.q reg1, 100; // reg1 = 100
+  mov.d reg1, 100;
+  mov.w reg1, 100;
+  mov.b reg1, 100;
 }
 
 ```
