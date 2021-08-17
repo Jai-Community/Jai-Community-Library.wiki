@@ -1567,7 +1567,7 @@ TODO: This may be incorrect and incomplete.
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
 
 ```
-asm {
+#asm {
   // You can use comments inside assembly language blocks.
   register1: gpr;    // declare
   
