@@ -1350,7 +1350,7 @@ In the example above, setting `T = null` tells the compiler that `$T` must be an
 
 `#module_parameters` specifies the variable as a module parameter.
 
-`#must` requires the caller to get the particular return value of the called function.
+`#must` requires the caller to get the particular return value of the called function. Used primarily for malloc or opening file handles.
 
 `#no_reset` directive lets one store data in the executable's global data, without having to write it out as text.
 
