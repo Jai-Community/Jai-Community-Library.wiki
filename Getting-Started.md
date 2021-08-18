@@ -1562,9 +1562,12 @@ This procedure is responsible for initializing the `context`, `temporary_storage
 
 ## Inline Assembly
 TODO: Wait until assembly language is more fleshed out before adding more details
+
 TODO: This may be incorrect and incomplete.
 
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
+
+Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
 
 ```
 #asm {
@@ -1576,7 +1579,6 @@ Inline assembly can be used to specify exactly what machine language instruction
   mov.w reg1, 100;
   mov.b reg1, 100;
 }
-
 ```
 
 The `mov` is the assembly instruction that assigns 100 to register1. The `.q` specifies the size of the assignment. Here is the list of different operations:
@@ -1599,4 +1601,18 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 `vec` stands for a vector type. This is used for manipulating SIMD instructions
 
 `omr` stands for output modification register
+
+### Pinning a variable to a register
+The `===` operator is used to pin variables to registers. In this simplified byte swap example, result is assigned to a register.
+
+```
+byte_swap :: (input: s64) -> s64 {
+  result := input;
+  #asm { 
+     result === a;   // result is represented as register a
+     bswap.q result;
+  }
+  return result;
+}
+```
 
