@@ -1603,7 +1603,7 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 `omr` stands for output modification register
 
 ### Pinning a variable to a register
-The `===` operator is used to pin variables to registers. In this simplified byte swap example, result is assigned to a register.
+The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15.
 
 ```
 byte_swap :: (input: s64) -> s64 {
