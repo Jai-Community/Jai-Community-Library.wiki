@@ -1618,6 +1618,12 @@ byte_swap :: (input: s64) -> s64 {
 }
 ```
 
+### Load and Read Instruction
+Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register.
+```
+#asm {lea.q rax, [rdx + rax*4];}
+```
+
 ### SIMD Vector Inline Assembly Example
 
 These are some basic SIMD Vector Code for a few 32-bit floats together at the same time. `.x` means to adding 4 floats at the same time, while `.y` indicates adding 8 floats together at the same time.
@@ -1649,4 +1655,3 @@ print("array before: %\n",array); // outputs 1, 2, 3, 4, 5, 6, 7, 8
 }
 print("array after: %\n", array); // outputs 2, 4, 6, 8, 10, 12, 14, 16
 ```
-
