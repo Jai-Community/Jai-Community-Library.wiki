@@ -392,7 +392,7 @@ print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.ta
 ```
 
 ### Reversing 64-bits using Inline Assembly
-This is some code to reverse a 64-bit integer, translated from an objdump on a clang intrinsic.
+This is some code to reverse a 64-bit integer, translated from an objdump on a clang intrinsic. `movabs` can be replaced by a `mov.q`.
 
 ```
 bit_reverse64  :: (x: u64) -> u64 #expand {
