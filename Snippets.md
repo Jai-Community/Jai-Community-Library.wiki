@@ -396,9 +396,6 @@ This is some code to reverse a 64-bit integer, translated from an objdump on a c
 
 ```
 bit_reverse64  :: (x: u64) -> u64 #expand {
-  CONST1 : u64 : #run -> u64 { return xx (~1085102592571150096 + 1); };
-  CONST2 : u64 : #run -> u64 { return xx (~3689348814741910324 + 1); };
-  CONST3 : u64 : #run -> u64 { return xx (~6148914691236517206 + 1); };
   // Modified from clang objdump
   rdi: u64 = x;
   rax, rcx, rdx: u64;
@@ -407,19 +404,19 @@ bit_reverse64  :: (x: u64) -> u64 #expand {
     mov.q     rax, 1085102592571150095;
     and.q     rax, rdi;
     shl.q     rax, 4;
-    mov.q     rcx, CONST1;
+    mov.q     rcx, -1085102592571150096;
     and.q     rcx, rdi;
     shr.q     rcx, 4;
     or.q      rcx, rax;
     mov.q     rax, 3689348814741910323;
     and.q     rax, rcx;
-    mov.q     rdx, CONST2;
+    mov.q     rdx, -3689348814741910324;
     and.q     rdx, rcx;
     shr.q     rdx, 2;
     lea.q     rax, [rdx + rax*4];
     mov.q     rcx, 6148914691236517205;
     and.q     rcx, rax;
-    mov.q     rdx, CONST3;
+    mov.q     rdx, -6148914691236517206;
     and.q     rdx, rax;
     shr.q     rdx;
     lea.q     rax, [rdx + rcx*2];
