@@ -47,6 +47,16 @@ for player: active_players {
 }
 ```
 
+## Ad-Hoc print debugging
+Sometimes, you want to find bugs in your program in the old-fashioned way: print debugging. Using a print and a defer print statement, you can locate the bug line quickly.
+
+```
+function_with_bug :: () {
+  print("Entering function_with_bug :: ()\n");
+  defer print("Exiting function_with_bug :: ()\n");
+}
+```
+
 ## Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
 ```
