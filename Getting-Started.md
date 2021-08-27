@@ -342,6 +342,12 @@ You can initialize arrays using the following syntax:
 ```
 array : [4]float = float.[10.0, 20.0, 1.4, 10.0];
 ```
+
+Unlike C, Jai stores array length information. You can find out the array length by using `array.count`.
+```
+print("array has % number of elements\n", array.count);
+```
+
 ### Multi-Dimensional Static arrays 
 Jai supports multi-dimensional static arrays. Multi-dimensional static arrays can be declared like this:
 ```
