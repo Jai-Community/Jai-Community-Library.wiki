@@ -554,4 +554,68 @@ Adds the following to the polymorphic serialize_structure(Player, *String_Builde
 if !serialize(s.status, builder) return false;
 if !serialize(s.health, builder) return false;
 ```
+### Interface/Trait
 
+```
+#import "Basic";
+
+SomeTrait :: struct(
+    type: Type,
+    get: (a: type, int) -> int,
+    set: (a: *type, int, int) -> ()
+){}
+get :: inline (a: $A/SomeTrait, i: int) -> int {
+    return a.get(a, i);
+}
+set :: inline (a: *$A/SomeTrait, i: int, val: int) {
+    a.set(a, i, val);
+}
+
+Foo :: struct {
+    using _t: SomeTrait(Foo, foo_get, foo_set);
+    data: [4]int;
+}
+foo_get :: (f: Foo, i: int) -> int {
+    return f.data[i];
+}
+foo_set :: (f: *Foo, i: int, val: int) {
+    f.data[i] = val;
+}
+
+Bar :: struct {
+    using _t: SomeTrait(Bar, bar_get, bar_set);
+    data: [8]int;
+}
+bar_get :: (b: Bar, i: int) -> int {
+    return b.data[i] * 2;
+}
+bar_set :: (b: *Bar, i: int, val: int) {
+    b.data[i] = -val;
+}
+
+do_sth :: (x: *$X/SomeTrait) {
+    set(x, 0, 12345);
+}
+
+main :: () {
+    f : Foo;
+    f.set(*f, 1, 42);
+    print("%\n", f);
+    print("%\n", f.get(f, 1));
+
+    b : Bar;
+    b.set(*b, 2, 42);
+    print("%\n", b);
+    print("%\n", b.get(b, 2));
+
+    set(*f, 3, 2021);
+    set(*b, 3, 2021);
+    do_sth(*f);
+    do_sth(*b);
+    print("%\n", f);
+    print("%\n", b);
+
+    print("%\n", get(f, 3));
+    print("%\n", get(b, 3));
+}
+```
