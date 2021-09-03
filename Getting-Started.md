@@ -696,7 +696,7 @@ Here is how you call the function:
 function(1, 2, 3);
 function(arg1=1, arg2=2, arg3=3);
 ```
-Functions can take multiple arguments and return multiple values.
+Functions can take multiple arguments and return multiple values. Unlike languages such as Rust or Go, functions do not return tuple object values, but rather return the values in registers.
 ```
 function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
   // write function code here.
