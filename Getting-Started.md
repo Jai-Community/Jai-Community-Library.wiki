@@ -179,6 +179,18 @@ multi-line
 string.
 ```
 
+### Strings as boolean values
+
+Strings implicitly cast to boolean values that can be then used in if statements. if `str` is true, then `str` has charaters in it. If `str` is false, `str` is the empty string.
+```
+str : string = "Hello.";
+if str {
+
+} else {
+
+}
+```
+
 ### String operations
 Here are some common string operations people may use that are available in the `String` and `Basic` module:
 
@@ -346,6 +358,16 @@ array : [4]float = float.[10.0, 20.0, 1.4, 10.0];
 Unlike C, Jai stores array length information. You can find out the array length by using `array.count`.
 ```
 print("array has % number of elements\n", array.count);
+```
+
+### Using Arrays as boolean values
+
+Arrays implicitly convert to boolean values, and can be used in if statements to check if the array has elements.
+```
+array: [..] int;
+if array {
+
+} 
 ```
 
 ### Multi-Dimensional Static arrays 
