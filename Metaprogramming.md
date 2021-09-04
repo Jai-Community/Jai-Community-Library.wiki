@@ -138,6 +138,12 @@ build :: () {
 ```
 The `Build_Options` struct contains many build options such as enabling/disabling array bounds check, setting the optimization level, switching the backend between LLVM and x64, changing the executable name, and setting the OS target. 
 
+### Simple Build Options for highly optimized code
+This snippet creates a highly optimized build. Optimized builds take a long time, but are around twice as fast as an unoptimized build.
+```
+set_optimization_level(target_options, 2, 0); // same as clang -O2
+```
+
 The output type for `target_options` can be specified between no output, executable, dynamic library, and static library. By default, the output type is an executable.
 ```
 target_options.output_type = .NO_OUTPUT;       // specifies no output for the compiler
