@@ -121,7 +121,8 @@ Node :: struct {
   name: string;
 }
 
-node := New(Node, allocator=__temporary_allocator);
+node  := New(Node, allocator=__temporary_allocator);
+array := NewArray(10, int, __temporary_allocator);
 ```
 
 ## Push Temporary Allocator
