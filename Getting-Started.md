@@ -955,6 +955,18 @@ print("t.c = %\n", t.c); // prints out s64
 print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
 ```
 
+### Anonymous Structs and Unions
+
+`structs`, `unions`, and `enums` can be declared anonymously, without a type name attached to it.
+```
+struct {
+  // This is an anonymous struct.
+  x: int;
+  y: int;
+  z: int;
+}
+```
+
 ## SOA
 
 Structs of Arrays is a way of rearranging the layout of the data fields of a struct. Specifically, Structs of Arrays (SoA) is a data layout separating elements of a record into one parallel array per field. Take the following example:
@@ -1124,7 +1136,7 @@ foo :: (x: $T) {
     print("%\n", x);
 }
 ```
-At his point, we don't know the type of `x`, but we name it `T` and it has to be known at compile time! We can use it like this:
+At this point, we don't know the type of `x`, but we name it `T` and it has to be known at compile time! We can use it like this:
 ```
 x := 42; // T == int
 y := "hello"; // T == string
