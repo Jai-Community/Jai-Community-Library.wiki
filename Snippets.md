@@ -98,6 +98,17 @@ secs = get_time() - secs;
 print("funct :: () took % seconds\n", secs);
 ```
 
+### Measure code performance using a macro
+You can take the small example that measures the performances of a piece of code, and place it into a macro.
+```
+performance_test :: (code: Code) #expand {
+  secs := get_time();
+  #insert code; // do some work.
+  secs = get_time() - secs;
+  print("Piece of code took % seconds\n", secs);
+}
+```
+
 ### Getting Commandline Arguments
 This small example gets the commandline arguments as string array `[] string`.
 ```
