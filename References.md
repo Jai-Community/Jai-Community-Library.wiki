@@ -1,0 +1,39 @@
+# Modules and Libraries
+
+ * **GUI/UI**
+   * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
+ * **Graphics**
+   * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
+   * [Raylib](https://github.com/kevinw/raylib-jai) - bindings for Raylib, a minimal gamedev library.
+   * [Im3d](https://github.com/ostef/jai-im3d) - Stefan's bindings for Im3d
+ * **Cryptography**
+   * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
+ * **Networking**
+   * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
+   * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
+   * [GGPO](https://github.com/farzher/ggpo-jai) - Bindings for GGPO p2p rollback netcode.
+ * **Databases**
+   * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
+   * [Redis](https://github.com/smari/jai-redis)
+ * **File formats**
+
+# Other guides and documentation
+
+ * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
+ * [Jai resources - Inductive.no](https://inductive.no/jai/)
+ * Patrick's [Getting started with Jai](https://github.com/patrickgh3/jai-getting-started)
+ * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
+ * [Jai on Reddit](https://www.reddit.com/r/Jai/)
+ * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
+ * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
+
+# Tooling ecosystem
+
+ * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
+ * [jai-lsp](https://github.com/Pyromuffin/jai-lsp)
+ * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
+ * [tree-sitter-jai](https://github.com/Pyromuffin/tree-sitter-jai)
+ * [Vim syntax](https://github.com/rluba/jai.vim)
+ * VS Code support:
+   * Mim Hufford's [VS Code support](https://github.com/mimhufford/jai-language-support)
+   * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
