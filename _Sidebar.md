@@ -10,7 +10,7 @@
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
 2. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
-   1  [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
+   1. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
    2. [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#context)
    3. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#compiler-directives)
    4. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#modules)
