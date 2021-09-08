@@ -330,9 +330,6 @@ if message.kind == .COMPLETE {
 
 ## Accessing the AST
 
-
-# Some Metaprogramming patterns
-
 ## Debug and production builds
 ### Introduction
 The following code is an example of how to do simple debug and release builds. Note that there are multiple ways to do this, and that this is just a simple pseudo-code example for how to do it.
