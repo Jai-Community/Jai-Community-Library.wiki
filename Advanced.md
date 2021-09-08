@@ -1,4 +1,6 @@
-This page covers advanced Jai language constructs and topics.
+This page covers advanced Jai language constructs and topics such as polymorphism, inline assembly, and context are covered under the advanced section. This section assumes you already understand the basic language constructs covered in the `Getting Started` section.
+
+If you want to get in at the deep end, there are excellent and far more detailed guides in the how_to/ directory that comes with the Jai compiler, as well as documentation for individual modules in the respective locations under modules/ and some advanced examples under examples/.
 
 ## Polymorphism
 
