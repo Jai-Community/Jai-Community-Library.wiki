@@ -16,7 +16,6 @@
    3. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#modules)
    4. [Program Entry Point Details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#program-entry-point-details)
    5. [Inline Assembly](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#inline-assembly)
-
 3. [Design Patterns](https://github.com/Jai-Community/Jai-Community-Library/wiki/Design-Patterns)
 4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
 5. [Modules & Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
