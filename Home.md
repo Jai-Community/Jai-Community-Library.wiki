@@ -1,7 +1,7 @@
 # Welcome
 Welcome to the Jai-Community-Library wiki!
 
-This is the place to learn advanced Jai.
+This is the place to learn about Jai.
 Content will be developed by the community for the community.
 
 The [awesome-jai](https://github.com/smari/awesome-jai) repository collected resources regarding Jai up to now.
