@@ -33,7 +33,3 @@
    1. [Modules and Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#modules-and-libraries)
    2. [Other Guides and Documentation](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#other-guides-and-documentation)
    3. [Tooling Ecosystem](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#tooling-ecosystem)
-
-4. [Modules & Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
-6. [Other Guides](https://github.com/Jai-Community/Jai-Community-Library/wiki/Other-guides-and-documentation)
-7. [Tooling](https://github.com/Jai-Community/Jai-Community-Library/wiki/Tooling)
