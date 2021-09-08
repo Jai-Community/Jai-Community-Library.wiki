@@ -5,7 +5,7 @@ In compile time low-level languages such as C, C++, or Rust, one can write perfo
 
 The Jai Programming language fixes this by structuring the compiler around arbitrary compile-time code generation and metaprogramming. Any amount of code can be generated easily by insert/run directives, and there is a compiler message loop that tells the compiler what to do, giving the programmer as much power as possible to do whatever complex metaprogramming given that the metaprogramming is done at compile time. Jai is a highly performant language in the tradition of C or C++, yet incoporates many high level metaprogramming features that these compile-time languages lack.
 
-## Metaprogramming Directives
+## Directives
 ### `#insert` directive
 The `#insert` directive inserts a code or a piece of code represented as a string into the program.
 ```
