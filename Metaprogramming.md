@@ -143,6 +143,7 @@ This snippet creates a highly optimized build. Optimized builds take a long time
 ```
 set_optimization_level(target_options, 2, 0); // same as clang -O2
 ```
+### Target Build Options
 
 The output type for `target_options` can be specified between no output, executable, dynamic library, and static library. By default, the output type is an executable.
 ```
