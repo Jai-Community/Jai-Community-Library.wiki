@@ -1,6 +1,231 @@
 This page covers advanced Jai language constructs and topics.
 
-TODO: transfer some of the `Getting Started` content that is more advanced to this page
+## Polymorphism
+
+Polymorphism is used to define functions and `struct`s that require a at compile-time known type `$T`.
+
+The dollar-sign before the type-parameter `$T` indicates that this type has to be derived by the compiler and therefore all required type information has to be known at compile time.
+
+### Functions
+
+Let's take a look at a simple function:
+```
+foo :: (x: $T) {
+    print("%\n", x);
+}
+```
+At this point, we don't know the type of `x`, but we name it `T` and it has to be known at compile time! We can use it like this:
+```
+x := 42; // T == int
+y := "hello"; // T == string
+
+foo(x); // knows it's an int
+foo(y); // knows it's a string
+```
+
+Of course, functions can have multiple polymorphic variables
+```
+foo :: (a: $A, b: $B, c: $C) {...}
+```
+You can use the same type for multiple parameters and return values, just use the identifier for the type.
+```
+foo :: (a: $T, b: T, c: T) -> T {...}
+```
+
+### Operator Overloading
+Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
+
+Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
+```
+Vector3 :: struct { x: float; y: float; z: float;} // Vector3 of {x,y,z}
+
+operator + :: (a: Vector3, b: Vector3)->Vector3 {
+  c: Vector3;
+  c.x = a.x + b.x;
+  c.y = a.y + b.y;
+  c.z = a.z + b.z;
+  return c;
+}
+
+a := Vector3.{1.0, 2.0, 3.0};
+b := Vector3.{3.0, 4.0, 2.5};
+c := a + b;
+c += a;
+```
+
+Adding the keyword `#symmetric` to any two parameter function causes the order of two parameters to be irrelevant. We can define `operator *` on a `Vector3` to mean scalar multiplication:
+```
+operator *:: (a: Vector3, b: float)->Vector3 #symmetric {
+  b: Vector3;
+  b.x = a.x * b;
+  b.y = a.y * b;
+  b.z = a.z * b;
+  return b;
+}
+
+a := Vector3.{3.0, 4.0, 5.0};
+c := a * 3;
+c  = 3 * a;
+```
+As the example above shows, the `#symmetric` keyword allows someone to create a `Vector3` with an `operator *` that can perform both `a * 3` and `3 * a`.
+
+### Operator Overloading Examples
+
+Here is an example of using `operator []`.
+```
+Obj :: struct {
+  array: [10] int;
+}
+
+operator [] :: (obj: Obj, i: int) -> int {
+  return obj.array[i];
+}
+
+o : Obj;
+print("o[0] = %\n", o[0]);
+```
+
+Here is an example of using `operator *=`.
+```
+operator *= :: (obj: *Obj, scalar: int) {
+  for *a : obj.array
+    <<a *= scalar;
+}
+
+o : Obj;
+o *= 100;
+```
+
+### Structs
+
+Similar to function, polymorphic structs are also possible! In this case, you need to introduce the polymorphic type `$T` after the `struct` keyword for compile-time constants:
+```
+Foo :: struct(x: $T) {...}
+```
+This way, the type of `x` has to be known at compile time:
+```
+a : Foo(42); // ok, 42 is a constant
+x := 2;
+// b : Foo(x); // not ok, x is not a constant value!
+y :: 2;
+b : Foo(y); // ok, y is a constant value
+```
+
+If you want to define a struct that has a polymorphic type for it's members, you can use the type `Type` to define it during compile-time
+```
+Foo :: struct(T: Type) {
+    some_data : T;
+}
+```
+When using this struct, you have to declare the type
+```
+f : Foo(int);
+```
+Continuing the example above, you can access the type parameter of `Foo` through `Foo.T`.
+```
+f: Foo(int);
+print("type = %\n", f.T); // prints out "type = int"
+```
+### Arrays
+
+It is possible to use polymorphic arrays int both size `N` and element-type `T`, e.g.
+```
+foo :: (x: [$N]$T) {
+    print("%: %, %\n", type_of(N), N, T);
+}
+```
+Here, both `N` and `T` have to be known at compile time. `N` refers to the number of elements and is itself of type `int`! Using the above definition of `foo`, we'd get in this example
+```
+x := int.[1,2,3,4];
+foo(x); // prints "s64: 4, s64"
+```
+It is important to know, that arrays of different sizes are different types! So
+```
+[4]int != [5]int
+```
+
+### Type Comparison
+
+We can compare types with the equals operator `==`:
+```
+x : float64 = 0.1;
+assert(type_of(x) == float64);
+
+n := 42;
+assert(type_of(n) == int);
+
+Foo :: struct {}
+f : Foo;
+assert(type_of(f) == Foo);
+```
+
+However, when using polymorphic structs, e.g.
+```
+Bar :: struct(T: Type) {
+    value: T;
+}
+```
+we can only compare specializations of said type, in this case
+```
+b : Bar(int);
+assert(type_of(b) == Bar(int));
+assert(b.T == int);
+```
+
+It is not possible to compare without specialization:
+```
+b : Bar(int);
+assert(type_of(b) == Bar); // this does not work!
+```
+even though
+```
+print("%\n", type_of(b)); // prints "Bar".
+```
+
+### `$T/Object` syntax
+`$T/Object` indicates that the `$T` must be a parameterized struct of the type `Object`. This saves time so that one does not have to type out all the parameters of a parameterized struct. Consider the following example:
+```
+Hash_Table :: struct (K: Type, V: Type, N: int) {
+  keys: [N] K;
+  values: [N] V;
+}
+
+function1 :: (table: Hash_Table($K, $V, $N), key: K, value: V) {
+  // do stuff
+}
+
+function2 :: (table: $T/Hash_Table, key: T.K, value: T.V) {
+  // do stuff
+}
+
+function3 :: (table: $T, key: T.K, value: T.V) {
+  // do stuff
+}
+
+```
+All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but loses a lot of useful type information. Use whatever way fits ones own programming style.
+
+### `#modify` directive
+
+The `#modify` compiler directive lets one put a block of code that is executed at compile-time each time a call to that procedure is resolved. The `#modify` directive allows one to inspect parameter types at compile-time.
+
+Here is an example for how to use `#modify`.
+
+```
+function :: (x: $T)
+#modify {
+  using Type_Info_Tag;
+  if T.type != INTEGER {
+    print("$T must be an integer!\n");
+    T = null;
+  }
+}
+{  // rest of the function
+
+}
+```
+
+In the example above, setting `T = null` tells the compiler that `$T` must be an integer type or it will be a compile-time error.
 
 ## Context 
 
