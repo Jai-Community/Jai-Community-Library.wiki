@@ -12,7 +12,7 @@
    8. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#polymorphism)
 2. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
    1.  [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#context)
-   2. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#compiler-directives)
+   2. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#compiler-directives)
    3. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#modules)
    4. [Program Entry Point Details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#program-entry-point-details)
    5. [Inline Assembly](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#inline-assembly)
