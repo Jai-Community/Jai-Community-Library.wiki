@@ -28,5 +28,7 @@
    9. [Running Tests](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#running-tests)
 4. [Modules & Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules)
 5. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
+   1. [Tiny Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tiny-snippets)
+   2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
 6. [Other Guides](https://github.com/Jai-Community/Jai-Community-Library/wiki/Other-guides-and-documentation)
 7. [Tooling](https://github.com/Jai-Community/Jai-Community-Library/wiki/Tooling)
