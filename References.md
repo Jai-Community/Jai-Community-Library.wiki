@@ -37,3 +37,4 @@
  * VS Code support:
    * Mim Hufford's [VS Code support](https://github.com/mimhufford/jai-language-support)
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
+   * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
