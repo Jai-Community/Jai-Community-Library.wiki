@@ -1122,3 +1122,11 @@ function :: (a: A) {
 b: B;
 function(b); // here, B implicitly casts to A
 ```
+
+`using` can be applied to a function parameter.
+```
+funct1 :: (using a: A) {
+  // note that using a allows us to access 'data' directly without doing a.data
+  print("a.data=%\n", data);
+}
+```
