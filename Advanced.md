@@ -524,6 +524,9 @@ The `mov` is the assembly instruction that assigns 100 to register1. The `.q` sp
 
 `.b` is a byte (8-bit integer).
 
+### Current Assembly Limitations
+There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block.
+
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
