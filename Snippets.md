@@ -236,6 +236,10 @@ function_with_bug :: () {
 }
 ```
 
+## Quick and Dirty Bytecode Debugger
+Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debug main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
+
+
 ## Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
 ```
