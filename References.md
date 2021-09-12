@@ -17,6 +17,14 @@
    * [Redis](https://github.com/smari/jai-redis)
  * **File formats**
 
+# Example code
+
+ * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
+ * [jaidoku](https://github.com/mimhufford/jaidoku) - A Sudoku game.
+ * [jai-shooter](https://github.com/kevinw/jai-shooter/) - A shooting game.
+ * [Cavy](https://github.com/smari/Cavy) - a simple multithreaded web server.
+ * [Mara](https://github.com/smari/Mara) - a simple Gopher server.
+
 # Other guides and documentation
 
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
