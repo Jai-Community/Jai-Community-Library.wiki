@@ -16,6 +16,11 @@
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis)
  * **File formats**
+ * **Algorithms**
+   * [Boolean Satisfiability Solver](https://github.com/danieltan1517/sat_solver) - Boolean Satisfiability Solver with DPLL algorithm
+   * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
+ * **Artificial Intelligence**
+   * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine + GUI
 
 # Example code
 
