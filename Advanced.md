@@ -612,19 +612,29 @@ Inline assembly can be used to specify exactly what machine language instruction
 
 Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
 
+Here is an excerpt of atomic swap from the `Atomics` module that uses assembly language:
 ```
-#asm {
-  // You can use comments inside assembly language blocks.
-  reg1: gpr;    // declare gpr
-  
-  mov.q reg1, 100; // reg1 = 100
-  mov.d reg1, 100;
-  mov.w reg1, 100;
-  mov.b reg1, 100;
+atomic_swap :: (dest: *$T, new_value: T) -> (old_value: T) {
+  SIZE :: size_of(T);
+  // The Intel documentation says that the lock prefix is ignored
+  // for xchg, but we'll put it here just in case I guess?
+  v := new_value;
+  #if SIZE == 1 {
+    #asm { lock_xchg.b v, [dest]; }
+  } else #if SIZE == 2 {
+    #asm { lock_xchg.w v, [dest]; }
+  } else #if SIZE == 4 {
+    #asm { lock_xchg.d v, [dest]; }
+  } else #if SIZE == 8 {
+    #asm { lock_xchg.q v, [dest]; }
+  } else {
+    #assert false, "Invalid size passed to atomic_swap; argument must be 1, 2, 4, or 8 bytes.";
+  }
+  return v;
 }
 ```
 
-The `mov` is the assembly instruction that assigns 100 to register1. The `.q` specifies the size of the assignment. Here is the list of different operations:
+The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`, and `.b` specifies the size of the assignment. Here is the list of different operations:
 
 `.q` is quad-word (64-bit integer). 
 
