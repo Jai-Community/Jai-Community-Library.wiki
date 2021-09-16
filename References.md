@@ -16,6 +16,17 @@
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis)
  * **File formats**
+   * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
+   * [INI](https://github.com/smari/jai-ini) - INI file reader/writer.
+   * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
+   * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
+ * **Utilities**
+   * [jai-string](https://github.com/onelivesleft/jai-string) - onelivesleft's String library.
+   * [Magic](https://github.com/smari/jai-magic) - libmagic bindings.
+   * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
+   * [Steam API](https://github.com/onelivesleft/jai-steam) - Steam API library
+ * **Testing**
+   * [Stubborn](https://github.com/rluba/stubborn) – Minimal test runner and assertion library.
  * **Algorithms**
    * [Boolean Satisfiability Solver](https://github.com/danieltan1517/sat_solver) - Boolean Satisfiability Solver with DPLL algorithm
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
