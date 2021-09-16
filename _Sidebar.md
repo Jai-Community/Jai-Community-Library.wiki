@@ -9,6 +9,8 @@
    5. [Flow control](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#flow-control)
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
+   8. [Unions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#unions)
+   9. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
 2. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
    1. [Operator Overloading](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#operator-overloading)
    2. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
