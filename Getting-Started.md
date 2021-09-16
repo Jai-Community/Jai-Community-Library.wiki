@@ -945,7 +945,12 @@ As you can see there, assignment of entire structures also works; it will copy t
 ## Unions
 Unions are a data type that can only hold one of its non-static fields at a time. Unions have the same exactly functionality like in the C programming language.
 ```
-T :: union { a: s64; b: float64; c: Type; }
+T :: union { 
+  a: s64; 
+  b: float64; 
+  c: Type; 
+}
+
 t: T;
 t.a = 100;
 print("t.a = %\n", t.a); // prints out 100
@@ -955,6 +960,18 @@ print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
 t.c = s64;
 print("t.c = %\n", t.c); // prints out s64
 print("t.a = %\n", t.a); // prints out gibberish, since b has been assigned
+```
+
+You can obtain the same `union` functionality using `#place` directives.
+```
+T :: struct {
+  a: s64; 
+  #place a;
+  b: float64;
+  #place a;
+  c: Type; 
+}
+
 ```
 
 ### Anonymous Structs and Unions
