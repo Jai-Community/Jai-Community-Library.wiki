@@ -105,9 +105,6 @@ In all of these cases, it is possible to re-use the polymorphic types, e.g. `T`,
 
 There are also other ways of defining the types, e.g. `$T/interface Foo` that will be explained further below.
 
-
-
-
 ### Functions
 
 Let's take a look at a simple function:
@@ -534,6 +531,11 @@ The temporary allocator can act as a stack allocator by using the `auto_release_
 ```
 auto_release_temp();
 ```
+
+
+## Stack Trace
+TODO. TODO. TODO.
+
 
 ## Compiler directives
 
