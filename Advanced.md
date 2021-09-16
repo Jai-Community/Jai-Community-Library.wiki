@@ -534,8 +534,35 @@ auto_release_temp();
 
 
 ## Stack Trace
-TODO. TODO. TODO.
+Stack traces are compiled into the program when `build_options.stack_trace = true`, which is `true` by default. These can be turned off for release builds. When enabled, every time a procedure is called, code is generated to output a `Stack_Trace_Node` on the stack and link it up, and unlink it when the procedure returns.
 
+Stack traces are good for writing instrumentation code such as a profiler or memory debugger. The definition for stack traces can be found in `modules/Preload.jai`.
+
+Here is some example code to use stack traces:
+```
+print_stack_trace :: (node: *Stack_Trace_Node) {
+  while node {
+    if node.info {
+      print("[%] at %:%. call depth %\n", 
+                      node.info.name, 
+                      node.info.location.fully_pathed_filename, 
+                      node.line_number, 
+                      node.call_depth);
+    }
+    node = node.next;
+  }
+}
+
+f :: (x: int) {
+  if x < 1 {
+    print_stack_trace(context.stack_trace);
+  } else {
+    f(x-1);
+  }
+}
+
+f(3);
+```
 
 ## Compiler directives
 
