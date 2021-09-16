@@ -499,6 +499,21 @@ while true {
 }
 ```
 
+Here is the struct definition for `Temporary Storage`:
+```
+Temporary_Storage :: struct {
+  data: *u8;
+  size: s64;
+  occupied: s64;
+  high_water_mark: s64;
+  overflow_allocator := __default_allocator;
+  overflow_allocator_data: *void;
+  overflow_pages: *Overflow_Page;
+  original_data: *u8;
+  original_size: s64;
+}
+```
+
 ### New using Temporary Allocator
 You can do a temporary storage allocation `New` using the following code:
 ```
