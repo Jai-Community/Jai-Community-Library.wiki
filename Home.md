@@ -29,6 +29,8 @@ This is still in motion, but for now there are the following chapters:
    5. [Modules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#modules)
    6. [Program Entry Point Details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#program-entry-point-details)
    7. [Inline Assembly](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#inline-assembly)
+   8. [Unions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#unions)
+   9. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
 3. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
    1. [Introduction](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#introduction)
    2. [Directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#directives)
