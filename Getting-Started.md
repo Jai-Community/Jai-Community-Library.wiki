@@ -772,12 +772,25 @@ In variadic functions, the variadic arguments are passed to the function as an a
 Functions can be defined inside the scope of other functions. The function defined inside another function cannot access the local variables of the outer function.
 ``` 
 function :: () {
+  x := 1;
   inner_function();
   inner_function();
 
   inner_function :: () {
     print("This is an inner function\n");
+    // x = 42; // this does not work! cannot access variable of inner_function scope!
   }
+}
+```
+If you want, however, to define "inner functions" that _do_ access the outer scope variables, than one way of doing this is to use `#expand`, see also the section below:
+```
+function :: () {
+  inner_function :: () #expand {
+    `x = 42;
+  }
+
+  x := 1;
+  inner_function();
 }
 ```
 
