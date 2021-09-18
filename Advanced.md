@@ -599,6 +599,8 @@ f(3);
 
 `#cpp_method` directive allows one to specify a C++ calling convention.
 
+`#cpp_return_type_is_non_pod` directive allows one to specify that the return type of a function is a C++ class, for calling convention purposes.
+
 `#deprecated` compiler directive marks a function as deprecated. Calling that function causes a compiler warning that the function is deprecated.
 
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
