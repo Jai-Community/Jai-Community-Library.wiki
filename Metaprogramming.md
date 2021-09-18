@@ -226,9 +226,7 @@ build :: () {
     }
   }
   compiler_end_intercept(w);
-  options := get_build_options();
-  options.output_type = .NO_OUTPUT;  // No executable for the primary workspace.
-  set_build_options(options);
+  set_build_options_dc(.{do_output=false});
 }
 
 #run build();
