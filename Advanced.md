@@ -595,7 +595,7 @@ f(3);
 
 `#complete` directive requires a if-case statement to fill out all the cases for a if-case statement.
 
-`#compiler` is a function that interfaces with the compiler as a library.
+`#compiler` is a function that interfaces with the compiler as a library. The function works with compiler internals.
 
 `#cpp_method` directive allows one to specify a C++ calling convention.
 
@@ -611,11 +611,15 @@ f(3);
 
 `#if` is a compile-time if statement
 
+`#import` takes foreign modules located in the Jai `modules` directory and compile the library into your program.
+
 `#insert` directive inserts a piece of compile-time generated code into a function or a struct.
 
 `#insert_internal` directive functions similar to `#insert`, except it also allows `code` to access variables in the local scope. 
 
 `#intrinsic` directive marks a function that is handled specifically by the compiler. 
+
+`#load` takes `Jai` code files written by the programmer and adds the files to your project.
 
 `#modify` lets one put a block of code that is executed at compile-time each time a call to that procedure is resolved. One can inspect parameter types at compile-time.
 
