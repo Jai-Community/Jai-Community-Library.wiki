@@ -959,8 +959,8 @@ As you can see there, assignment of entire structures also works; it will copy t
 Unions are a data type that can only hold one of its non-static fields at a time. Unions have the same exactly functionality like in the C programming language.
 ```
 T :: union { 
-  a: s64; 
-  b: float64; 
+  a: s64 = 0; 
+  b: float64 = 5.0; 
   c: Type; 
 }
 
@@ -986,6 +986,7 @@ T :: struct {
 }
 
 ```
+In `unions` or `#place` directive, when you initialize multiple values to some piece of memory, they get overwritten in that order.
 
 ### Anonymous Structs and Unions
 
