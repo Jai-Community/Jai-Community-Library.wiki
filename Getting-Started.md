@@ -915,7 +915,8 @@ macro :: () -> int #expand {
 
 ### Deferred calls
 
-Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of your function.
+Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of the scope. Defer statements in loops are executed at the end of the loop, not the end of the function. (This is different from what you may be used to in Go).
+
 ```
 print("1, ");
 defer print("5, ");
