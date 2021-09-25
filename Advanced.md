@@ -738,6 +738,12 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 
 `.b` is a byte (8-bit integer).
 
+`.x` is the SSE is in the feature set.
+
+`.y` is the AVX is in the feature set.
+
+`.z` is the AVX512F is in the feature set.
+
 ### Current Assembly Limitations
 There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block.
 
@@ -770,6 +776,15 @@ byte_swap :: (input: s64) -> s64 {
 Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register.
 ```
 #asm {lea.q rax, [rdx + rax*4];}
+```
+
+### Assembly Feature Flag Tagging
+
+This is a feature flag tagging introduced in beta 0.0.084. TODO: need a better description of this!
+```
+#asm AVX, AVX2 {
+
+}
 ```
 
 ### SIMD Vector Inline Assembly Example
