@@ -698,8 +698,6 @@ This procedure is responsible for initializing the `context`, `temporary_storage
 
 
 ## Inline Assembly
-TODO: Wait until assembly language is more fleshed out before adding more details
-
 TODO: This may be incorrect and incomplete.
 
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
@@ -776,6 +774,13 @@ byte_swap :: (input: s64) -> s64 {
 Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register.
 ```
 #asm {lea.q rax, [rdx + rax*4];}
+```
+
+### Cross Block `#asm` Referencing
+Cross block `#asm` referencing keeps your registers alive across the procedure. LLVM optimizations cound potentially spill them if required.
+```
+block_1 :: #asm { pxor x:, x; }
+block_2 :: #asm { movdqu y:, block_1.x; }
 ```
 
 ### Assembly Feature Flag Tagging
