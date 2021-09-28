@@ -73,6 +73,23 @@ f2 :: (a)=> a + 1;
 print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
 
+### `#no_reset` directive
+
+When a program is compiled, `#run` directives can access and modify globals. By default, global variables will be reset back to the original default values when outputting the executable. The `#no_reset` tells the compiler to allow `#run` directives modify the executable. 
+
+```
+#no_reset array: [4] int;
+
+#run {
+  array[0] = 1;
+  array[1] = 2;
+  array[2] = 3;
+  array[3] = 4;
+}
+
+print("%\n", array); // at runtime, array = [1,2,3,4] with the #no_reset directive
+```
+
 ## Default metaprogram
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
