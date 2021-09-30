@@ -581,6 +581,8 @@ f(3);
 
 ## Compiler directives
 
+`#add_context` adds a declaration to a context.
+
 `#asm` specifies that the next statements in a block are inline assembly.
 
 `#assert` does a compile-time assert. This is useful for debugging compile-time meta-programming bugs.
@@ -608,6 +610,12 @@ f(3);
 `#expand` directive marks the function as a macro.
 
 `#filepath` gets the current filepath of the program as a string
+
+`#foreign` specifies a foreign procedure
+
+`#foreign_library` specifies file for foreign functions
+
+`#foreign_system_library` specifies system file for foreign functions
 
 `#if` is a compile-time if statement
 
