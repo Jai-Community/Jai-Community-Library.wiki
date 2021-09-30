@@ -340,13 +340,13 @@ b : [30]float64; // An array of 30 float64's.
 You access array members similarly to in other languages, using the `[]` subscript syntax.
 
 ```
-spaceship_fuel_tanks : [4]float; // Our spaceship has 4 fuel tanks
+a: [4]float; 
 a[0] = 10.0;
 a[1] = 20.0;
-a[2] = 1.4;  // Bob forgot to fill this one!
+a[2] = 1.4;
 a[3] = 10.0;
 
-print("Spaceship fuel: %\n", spaceship_fuel_tanks);
+print("a = %\n", a);
 ```
 > **Note:** The `print` function uses `%` to indicate insertion points for variables. Unlike many other languages, you don't need to specify what kind of thing is being printed, and it handles complex types too. However, if you want any special formatting of the variable to be printed, you must handle that separately.
 
