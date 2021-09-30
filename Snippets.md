@@ -350,26 +350,6 @@ s.str.count = 3; // Bytes
 print("'%'\n", s.str); // Should print '㋡'
 ```
 
-### Bit Manipulation Intrinsics
-
-These are a bunch of bit manipulation intrinsics inside the compiler.
-
-```
-// One plus the index of the first bit when search from LSB to MSB. 0 means the input was 0
-bit_scan_forward :: (target: $T) -> s32 #intrinsic;
-
-// One plus the index of the first bit when search from MSB to LSB. 0 means the input was 0
-bit_scan_reverse :: (target: $T) -> s32 #intrinsic;
-
-// Counts the number of bits in an integer
-popcount :: (target: $T) -> s32 #intrinsic;
-
-// example use case
-pcnt := popcount(0b1111); // pcnt = 4
-bsf  := bit_scan_forward(0b100); // bsf = 3;
-
-```
-
 ### Opening a Window using GLFW
 
 Here is some simple, basic code to open up a window in GLFW. For more tutorials on how to draw triangles and render graphics to a screen, check out: https://learnopengl.com/. The tutorials are in C++, but it might be possible to translate them into Jai.
