@@ -635,6 +635,8 @@ f(3);
 
 `#must` requires the caller to get the particular return value of the called function. Used primarily for malloc or opening file handles.
 
+`#no_abc` directive means that in this function, do not do array bounds checking
+
 `#no_reset` directive lets one store data in the executable's global data, without having to write it out as text.
 
 `#place` directive is another way of forming a union data type. 
