@@ -603,7 +603,7 @@ f(3);
 
 `#cpp_return_type_is_non_pod` directive allows one to specify that the return type of a function is a C++ class, for calling convention purposes.
 
-`#deprecated` compiler directive marks a function as deprecated. Calling that function causes a compiler warning that the function is deprecated.
+`#deprecated` compiler directive marks a function as deprecated. Calling a deprecated function leads to a compiler warning.
 
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
 
@@ -636,6 +636,8 @@ f(3);
 `#must` requires the caller to get the particular return value of the called function. Used primarily for malloc or opening file handles.
 
 `#no_abc` directive means that in this function, do not do array bounds checking
+
+`#no_context` directive tells the compiler that the function does not use the context.
 
 `#no_reset` directive lets one store data in the executable's global data, without having to write it out as text.
 
