@@ -1196,7 +1196,9 @@ print("你好！\n"); // prints hello in Chinese.
 Just like C, Jai supports formatting variables with functions such as `formatFloat`, `formatStruct`, and `formatInt`. These are defined in `modules/Basic/Print.jai`.
 ```
 v := Vector3.{1.0, 2.0, 3.0};
-print("v = %\n", formatStruct(v, use_long_form_if_more_than_this_many_members=2, use_newlines_if_long_form=true);
+print("v = %\n", formatStruct(v, 
+                              use_long_form_if_more_than_this_many_members=2, 
+                              use_newlines_if_long_form=true);
 
 i := 0xFF;
 print("i = %\n", formatInt(i, base=16)); // prints out the number in hexadecimal
