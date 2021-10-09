@@ -73,6 +73,29 @@ f2 :: (a)=> a + 1;
 print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
 
+### `#code` directive
+
+The `#code` directive tells the compiler that the things being declared are code. Variables of the type `#code` can be manipulated by a compile-time metaprogram with compile-time functions such as `compiler_get_nodes`.
+
+```
+code :: #code a := Vector3.{1,2,3};
+#run {
+  builder: String_Builder;
+  root, exprs := compiler_get_nodes(code);
+  print_expression(*builder, root);
+
+  loc := #location(code);
+  print("The code at %:% was: \n", loc.fully_pathed_filename, loc.line_number);
+
+  s := builder_to_string(*builder);
+  print("%\n", s);
+  print("Here are the types of all expressions in this syntax tree:\n");
+  for expr, i: exprs {
+    print("[%] %\n", i, expr.kind);
+  }
+}
+```
+
 ### `#no_reset` directive
 
 When a program is compiled, `#run` directives can access and modify globals. By default, global variables will be reset back to the original default values when outputting the executable. The `#no_reset` tells the compiler to allow `#run` directives modify the executable. 
