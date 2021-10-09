@@ -1165,7 +1165,7 @@ funct1 :: (using a: A) {
 }
 ```
 
-## print function
+## Print Function
 The `print` function is defined in `modules/Basic`, and is used to write strings directly to standard output or console.
 
 Here is the function definition:
@@ -1175,9 +1175,16 @@ print :: (format_string: string, args: .. Any) -> bytes_printed: s64;
 
 A `%` sign marks the place in which the variable will be printed out at. `%1` prints out the first argument, `%2` prints out the second argument, `%3` prints out the third argument, and so on. `%%` will print out a single `%` sign. 
 ```
-print("Hello, My name is % %\n", "John", "Newton");   // prints out "Hello, My name is John Newton"
-print("Hello, My name is %2 %1\n", "John", "Newton"); // prints out "Hello, My name is Newton John"
-print("Congratulations! You scored 100%% on the test!\n"); // prints out "Congratulations! You scored 100% on the test!"
+// prints out "Hello, My name is John Newton"
+print("Hello, My name is % %\n", "John", "Newton");   
+
+
+// prints out "Hello, My name is Newton John"
+print("Hello, My name is %2 %1\n", "John", "Newton"); 
+
+
+// prints out "Congratulations! You scored 100% on the test!"
+print("Congratulations! You scored 100%% on the test!\n"); 
 ```
 
 The print function supports internationalization and localization.
