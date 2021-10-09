@@ -11,7 +11,7 @@
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
    8. [Unions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#unions)
    9. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
-   10.[Print Function](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#print-function)
+  10. [Print Function](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#print-function)
 2. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
    1. [Operator Overloading](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#operator-overloading)
    2. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
