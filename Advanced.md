@@ -694,7 +694,7 @@ f(3);
 
 `#type` keyword tells the compiler that the next following syntax is a type. Useful for resolving ambiguous type grammar.
 
-
+`#type_info_none` directive marks a struct such that the struct will not generate the type information.
 
 ## Program entry point details
 
