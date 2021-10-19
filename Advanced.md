@@ -820,7 +820,11 @@ byte_swap :: (input: s64) -> s64 {
 ### Load and Read Instruction
 Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register.
 ```
+#asm {lea.q rax, [rdx];}
 #asm {lea.q rax, [rdx + rax*4];}
+
+// NOTE: This does not work, 4*rax is wrong, must be rax*4
+// #asm {lea.q rax, [rdx + 4*rax];} 
 ```
 
 ### Cross Block `#asm` Referencing
