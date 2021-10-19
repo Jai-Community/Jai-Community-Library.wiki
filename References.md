@@ -49,6 +49,7 @@
 # Other guides and documentation
 
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
+ * [Jai Community - A Place to Learn about Jai Programming Language] (https://jai.community/)
  * [Jai resources - Inductive.no](https://inductive.no/jai/)
  * Patrick's [Getting started with Jai](https://github.com/patrickgh3/jai-getting-started)
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
