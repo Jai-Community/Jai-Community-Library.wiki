@@ -540,8 +540,6 @@ misra_checks :: (message: *Message) {
         }
         
         for tc.subexpressions {
-            // MISRA C rule 13.3: Floating-point expressions shall not be tested for equality or inequality.
-            
             // Check rule 17.5. We already did the pointer-level check for global declarations
             // but, local declarations don't come in separate messages; instead, we check them here.
             if it.kind == .DECLARATION {
