@@ -34,6 +34,7 @@
    7. [Compiler Messages](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#compiler-messages)
    8. [Debug and Production Builds](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#debug-and-production-builds)
    9. [Running Tests](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#running-tests)
+   10. [Enforcing House Rules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#enforcing-house-rules)
 4. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
    1. [Tiny Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tiny-snippets)
    2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
