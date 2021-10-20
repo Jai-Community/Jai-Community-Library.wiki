@@ -836,7 +836,7 @@ block_2 :: #asm { movdqu y:, block_1.x; }
 
 ### Assembly Feature Flag Tagging
 
-This is a feature flag tagging introduced in beta 0.0.084. TODO: need a better description of this!
+This is a feature flag tagging introduced in beta 0.0.084. When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. TODO: need a better description of this!
 ```
 #asm AVX, AVX2 {
 
