@@ -674,6 +674,8 @@ f(3);
 
 `#no_context` directive tells the compiler that the function does not use the context.
 
+`#no_padding` directive tells the compiler to do no padding when it comes to structs.
+
 `#no_reset` directive lets one store data in the executable's global data, without having to write it out as text.
 
 `#place` directive is another way of forming a union data type. 
