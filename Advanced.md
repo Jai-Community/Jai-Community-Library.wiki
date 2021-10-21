@@ -845,6 +845,25 @@ This is a feature flag tagging introduced in beta 0.0.084. When you make a block
 }
 ```
 
+### Passing Registers through Macro Arguments
+As of beta 0.0.090, Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
+```
+add_regs :: (c: __reg, d: __reg) #expand {
+  #asm {
+     add c, d;
+  }
+}
+
+main :: () {
+  #asm {
+     mov a:, 10;
+     mov b:, 7;
+  }
+
+  add_regs(b, a);
+}
+```
+
 ### SIMD Vector Inline Assembly Example
 
 These are some basic SIMD Vector Code for a few 32-bit floats together at the same time. `.x` means to adding 4 floats at the same time, while `.y` indicates adding 8 floats together at the same time.
