@@ -466,6 +466,25 @@ The comparison operators are:
  * `<=` - less than or equal
  * `>=` - greater than or equal
 
+### `if`, `else if` statements
+An `if` statement can be followed by multiple `else if` statements to test various other conditions.
+```
+grade := 100;
+if grade >= 97 {
+  print("Your grade is an A+\n");
+} else if grade >= 90 {
+  print("Your grade is an A\n");
+} else if grade >= 80 {
+  print("Your grade is a B\n");
+} else if grade >= 70 {
+  print("Your grade is a C\n");
+} else if grade >= 60 {
+  print("Your grade is a D\n");
+} else {
+  print("You grade is a F\n");
+}
+```
+
 ### ifx Ternary Operator Statement
 Just like C++, Jai has its own ternary operator statement. `ifx` allows a programmer to condense a simple `if` statement down to a single line statement. The syntax of `ifx` is `ifx` followed by a condition statement, the value assigned if the condition is true, `else`, and finally the value assign if the condition is false.
 ```
