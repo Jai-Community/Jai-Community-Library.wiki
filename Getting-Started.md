@@ -314,6 +314,9 @@ function :: (a: int, b: int)->int { // declare function
 } 
 
 f_ptr: (int,int)->int = function;
+
+// call the function that the function pointer is pointing to
+c := f_ptr(1,2); 
 ```
 
 ### Relative pointers
