@@ -549,6 +549,8 @@ Temporary_Storage :: struct {
 }
 ```
 
+In a debug build, if the high water mark exceeds the temporary storage memory capacity, temporary storage will default back to the default heap allocator to allocate more memory. In a release build, your program might crash, or have memory corruption problems.
+
 ### New using Temporary Allocator
 You can do a temporary storage allocation `New` using the following code:
 ```
