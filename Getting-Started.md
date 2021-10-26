@@ -1237,6 +1237,14 @@ var = Vec3;
 print("%\n", var); // print "Vec3", since var=Vec3.
 ```
 
+You can compare types for equality. The type matches another type in cases when `int == int`, `float == float`, etc. `int != u8`.
+```
+var: Type = int;
+if var == int then {
+  print("var = %\n", var);
+}
+```
+
 `Type_Info` is a struct containing all sorts of type information, such as the name of the struct members, the offset of the member in bytes, the type of the members, notes attached to the members, etc.
 
 ```
