@@ -280,8 +280,7 @@ b = xx a;
 ```
 
 ### Pointers
-Jai supports pointers, which are defined using the `*` marker; but beware, the syntax is a bit different from C or C++. 
-
+A pointer is an address data type. It is used to store the address of another variable. In Jai, just like C, pointers are defined using the `*` marker; but beware, the syntax is a bit different from C or C++. 
 ```
 a : int = 42; // Just a normal integer
 b : *int;     // Here's a pointer to a integer.
