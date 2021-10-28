@@ -8,6 +8,7 @@
    4. [Arrays](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#arrays)
    5. [Flow control](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#flow-control)
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
+   7. [Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#macros)
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
    8. [Unions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#unions)
    9. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
