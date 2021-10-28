@@ -292,6 +292,17 @@ print("Value of b is %, but b points at address %\n", <<b, b);
 ```
 As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
 
+### Pointer Arithmetic
+A pointer is a data address, which is a numeric value. You can perform arithmetic operations such as `+`, `-`, `*`, and `/` on a pointer just as you can on a numeric value. You can check pointers for equality using `==`, `!=`, `<`, `<=`, `>`, and `>=`.
+
+```
+array: [10] int
+a: *int = array.data; // set a to point to array.data
+a += 1;
+```
+
+In the example above, incrementing pointer `a` by 1 adds 8 to the pointer, since a 64-bit integer consists of 8 bytes. A pointer increments depending on the size of the data the pointer points to.
+
 ### void pointer
 `variable: *void;` is a void pointer, or a pointer with no associated data type. A void pointer can hold the address of any type and can be typcasted to any type. void pointer has the same functionality as in C.
 
