@@ -553,6 +553,7 @@ while n < 10 {
     n += 1;
 }
 ```
+This `while` loop keeps on incrementing the `n` variable when `n` is less than 10. When `n` is no longer less than 10, the program will terminate the loop.
 
 ### `for` loops
 
@@ -586,7 +587,7 @@ for foods {
 }
 ```
 ### `break` statement
-The break statement terminates the current loop immediately after the break statement is executed.
+The break statement terminates the current loop immediately after the break statement is executed. The `break` statement works in both `for` and `while` loops. 
 ```
 for i: 0..5 {  // This for loop prints out 0, 1, 2 then breaks out of the loop
   if i == 3
@@ -597,7 +598,7 @@ for i: 0..5 {  // This for loop prints out 0, 1, 2 then breaks out of the loop
 In the example above, the for loop loops three times, printing out 0, 1, 2, then the break statement stops the iteration.
 
 The `break` statement can also be used to break out of an outer loop through the syntax: break `var`, where `var` is the variable
-name in the for loop.
+name in the for loop. You can only `break` out of an outer `for` loop. You cannot break out of an outer `while` loop.
 ```
 for i: 0..5 {  
   for j: 0..5 {
@@ -610,7 +611,7 @@ for i: 0..5 {
 The example above prints out (0,0), (0,1), (0,2), (0,3)... (2,5), then when it reaches i==3, the break statement stops the outer loop.
 
 ### `continue` statement
-The continue statement is used to skip all the statements in the current loop after the continue statement is executed.
+The continue statement is used to skip all the statements in the current loop after the continue statement is executed. The `continue` statement works in both `for` and `while` loops. 
 ```
 for i: 0..5 {  // This for loop prints out 0, 1, 2, 4, 5
   if i == 3
