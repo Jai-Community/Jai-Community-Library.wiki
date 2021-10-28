@@ -891,8 +891,20 @@ AA :: #bake_arguments A(M=10);
 a: AA(N=2);
 print("a=(%,%)\n", a.M, a.N); //prints out "a=(10,2)".
 ```
+### Deferred calls
 
-### Macros
+Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of the scope. Defer statements in loops are executed at the end of the loop, not the end of the function. (This is different from what you may be used to in Go).
+
+```
+print("1, ");
+defer print("5, ");
+print("2, ");
+defer print("4, ");
+print("3, ");
+```
+This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements execute in reverse. Things deferred first will be executed last.
+
+## Macros
 Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
 ```
 macro :: () #expand {
@@ -934,19 +946,6 @@ macro :: () -> int #expand {
   return 1;
 }
 ```
-
-### Deferred calls
-
-Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of the scope. Defer statements in loops are executed at the end of the loop, not the end of the function. (This is different from what you may be used to in Go).
-
-```
-print("1, ");
-defer print("5, ");
-print("2, ");
-defer print("4, ");
-print("3, ");
-```
-This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements execute in reverse. Things deferred first will be executed last.
 
 ## Structures
 
