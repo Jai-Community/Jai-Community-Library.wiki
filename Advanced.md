@@ -749,8 +749,6 @@ This procedure is responsible for initializing the `context`, `temporary_storage
 
 
 ## Inline Assembly
-TODO: This may be incorrect and incomplete.
-
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
 
 Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
@@ -787,11 +785,11 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 
 `.b` is a byte (8-bit integer).
 
-`.x` is the SSE is in the feature set.
+`.x` is the SSE is in the feature set, xmmword (128-bit)
 
-`.y` is the AVX is in the feature set.
+`.y` is the AVX is in the feature set, ymmword (256-bit)
 
-`.z` is the AVX512F is in the feature set.
+`.z` is the AVX512F is in the feature set, zmmword (512-bit)
 
 ### Current Assembly Limitations
 There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block.
