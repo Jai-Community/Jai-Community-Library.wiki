@@ -456,7 +456,7 @@ Array_View_64 :: struct {
 ```
 Both Static Arrays and Dynamic Arrays are autocasted to Array Views if the array view is a parameter.
 
-## Flow control
+## Loops and Branching
 ### `if` statements
 
 The basic conditional statement in Jai is similar to other languages:
