@@ -13,7 +13,7 @@
    2. [Hello, World!](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#hello-world)
    3. [Variables, constants, and types](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#variables-constants-and-types)
    4. [Arrays](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#arrays)
-   5. [Flow control](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#flow-control)
+   5. [Loops and Branching](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#loops-and-branching)
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
    7. [Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#macros)
    7. [Structures](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#structures)
