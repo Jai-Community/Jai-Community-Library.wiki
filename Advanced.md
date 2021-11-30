@@ -571,10 +571,10 @@ array.allocator = __temporary_allocator;
 ```
 
 ### Push Temporary Allocator
-To use the Temporary Allocator as the context allocator, you can use the `Push_Temporary :: ()` macro to push the temporary allocator to the context. When the scope closes, you get back the allocator prior.
+To use the Temporary Allocator as the context allocator, you can use the `push_allocator(temp)` macro to push the temporary allocator to the context. When the scope closes, you get back the allocator prior.
 
 ```
-Push_Temporary();
+push_allocator(temp);
 ```
 
 ### Using Temporary Allocator as a Stack Allocator
