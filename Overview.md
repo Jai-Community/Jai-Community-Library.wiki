@@ -58,3 +58,4 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No incremental rebuilds
 * No garbage collection
 * No coroutines (e.g. no Go-style channels)
+* No package managers
