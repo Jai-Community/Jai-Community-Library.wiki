@@ -37,7 +37,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Compiled language as fast and optimized as C or C++ code
 * Arbitrary compile-time execution, with powerful metaprogramming features to modify your code in whatever way you want
 * Compiler gives you the compiler AST (Abstract Syntax Tree) for you to modify
-* Compiler has access to a compiler message loop
+* User can access compiler through a compiler message loop
 * Parameterized structs (similar to C++ templates or Java generics, except cleaner)
 * Function polymorphism
 * Multiple return values
