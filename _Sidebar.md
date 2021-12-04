@@ -8,6 +8,7 @@
    4. [Compiler Internals](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#compiler-internals)
    5. [Features](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#features)
    6. [What will NOT be in Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#what-will-not-be-in-jai)
+   7. [Comparison with Other Languages](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#comparison-with-other-languages)
 2. [Getting Started](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started)
    1. [Running Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#running-jai)
    2. [Hello, World!](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#hello-world)
