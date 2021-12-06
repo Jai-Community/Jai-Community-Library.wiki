@@ -58,7 +58,7 @@
  * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
 
 # Tooling ecosystem
-
+ * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
  * [jai-lsp](https://github.com/Pyromuffin/jai-lsp)
  * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
