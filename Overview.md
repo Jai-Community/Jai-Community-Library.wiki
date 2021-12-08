@@ -44,6 +44,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Operator Overloading
 * Hygienic macros
 * Syntax is not final
+* Struct of Arrays supported through `#insert` directives.
 * Context based allocation and Temporary Storage
 * Basic multi-threading support (threads, mutexes)
 * Inline Assembly
