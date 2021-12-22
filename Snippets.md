@@ -747,4 +747,73 @@ main :: () {
     print("%\n", get(b, 3));
 }
 ```
+### Writing and loading dynamic libraries
 
+Build.jai:
+
+```
+// build.jai
+#import "Basic";
+#import "Compiler";
+
+build :: ()
+{
+    // Build the dll
+    {
+        w := compiler_create_workspace();
+        options := get_build_options(w);
+        options.output_type = .DYNAMIC_LIBRARY;
+        options.output_executable_name = "dll";
+        set_build_options(options, w);
+
+        compiler_begin_intercept(w);
+        add_build_file("dll.jai", w);
+        while true {
+            message := compiler_wait_for_message();
+            if !message || message.kind == .COMPLETE  break;
+        }
+        compiler_end_intercept(w);
+    }
+
+    // Build the exe after 
+    {
+        w := compiler_create_workspace();
+        options := get_build_options(w);
+        set_build_options(options, w);
+        add_build_file("main.jai", w);
+    }
+
+    set_build_options_dc(.{do_output=false});
+}
+
+#run build();
+```
+
+dll.jai:
+
+```
+//dll.jai
+#import "Basic";
+
+// Add #c_call and push a fresh context here if you plan on calling this from another language
+#program_export dll_func :: ()
+{
+    print("Hello Sailor");
+}
+```
+
+main.jai
+
+```
+//main.jai
+#import "Basic";
+
+main :: ()
+{
+    dll_func();
+}
+
+dll_func :: () #foreign dll;
+
+dll :: #foreign_library "dll";
+```
