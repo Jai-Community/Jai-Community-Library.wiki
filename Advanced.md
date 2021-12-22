@@ -487,7 +487,7 @@ IL_DeviceNotification :: enum s32 {
 
 ### Rolling your own
 
-TODO.
+A minimal example of how to build a dynamic library (`.dll`) and how to load it can be found in the [Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#writing-and-loading-dynamic-libraries).
 
 ### Binding to other languages
 
