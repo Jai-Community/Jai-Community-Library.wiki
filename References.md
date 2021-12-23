@@ -19,6 +19,8 @@
  * **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
+ * **Math & Physics**
+   * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
  * **File formats**
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
