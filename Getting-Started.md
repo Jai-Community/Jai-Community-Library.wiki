@@ -1267,3 +1267,17 @@ for member : info.members {
   print("%\n", member.name); // prints out x, y, z
 }
 ```
+
+To check if a type is any version of a polymorphic struct with a particular name, you can do:
+```
+is_complex_number :: (T: *Type_Info) -> bool {
+    if T.type != .STRUCT then return false;
+    S := cast(*Type_Info_Struct)T;
+
+    if S.name == "Complex" then return true;
+
+    return false;
+}
+```
+In this example, if the struct is of the name `Complex`, where `Complex` is any type of struct with the name `Complex`, the function will return `true`.
+
