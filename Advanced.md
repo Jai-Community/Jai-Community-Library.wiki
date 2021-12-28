@@ -819,8 +819,23 @@ byte_swap :: (input: s64) -> s64 {
 }
 ```
 
-### Load and Read Instruction
-Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register.
+### Assembly Memory Operands
+In x86, there are several memory operands with the format `base + index * scale + displacement`. Just like in a traditional assembly, you can indicate a memory operand by wrapping it with brackets `[]`. The ordering of the expression is rigid, and must be in the order `base + index * scale + displacement`. You cannot place the displacement first, or the base second, etc. This reduces ambiguity and confusion when fields can be ambiguous identifiers.
+
+In this example, we demonstrate loading memory into registers.
+```
+array: [32] u8;
+pointer := array.data;
+#asm {
+  mov a:, [pointer];      // a := array.data
+  mov i:, 10;             // declare i:=10
+  mov a,  [pointer + 8];
+  mov a,  [pointer + i*1];
+}
+```
+
+### Load Effective Address (LEA) Load and Read Instruction Example
+Here is a basic example to do load effective address. Note that in `rax*4`, the constant must go after the register. You can look up what `LEA` does [here](https://www.felixcloutier.com/x86/lea)
 ```
 #asm {lea.q rax, [rdx];}
 #asm {lea.q rax, [rdx + rax*4];}
