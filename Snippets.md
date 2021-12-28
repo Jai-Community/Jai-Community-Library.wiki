@@ -519,6 +519,35 @@ set(*tag_union, "Han Solo");
 print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
 ```
 
+### BLSR - Reset Lowest Set Bit
+`BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
+You can find more information on `BLSR` [here](https://www.felixcloutier.com/x86/blsr).
+
+```
+popbit :: (a: u64) -> u64 #expand {
+  #asm { blsr.q a, a; }
+  return a;
+}
+```
+Here is an example of using `BSLR`.
+```
+a: u64 = 0xFF;
+print("%\n", formatInt(a, 2));
+a = popbit(a);
+print("%\n", formatInt(a, 2));
+a = popbit(a);
+print("%\n", formatInt(a, 2));
+a = popbit(a);
+print("%\n", formatInt(a, 2));
+```
+When we run this code, we get:
+```
+11111111
+11111110
+11111100
+11111000
+```
+
 ### Reversing 64-bits using Inline Assembly
 This is some code to reverse a 64-bit integer, translated from an objdump on a clang intrinsic. `movabs` can be replaced by a `mov.q`.
 
