@@ -390,6 +390,15 @@ a: [4][4] float;    // 2D static array
 b: [4][4][4] float; // 3D static array
 ```
 
+### Heap-allocated arrays
+
+A simple way of generating heap-allocated arrays is by `#import "Basic";` and using `NewArray`:
+```
+a := NewArray(4, float); // will heap-allocate an array of 4 floats.
+```
+You can also pass a custom allocator and more, see `Basic/module.jai` (line 477 in beta 0.0.102)
+Make sure to free memory via `array_free(a);`.
+
 ### Dynamic arrays
 
 Sometimes you don't know how many you will need in your list. Dynamic arrays are the most basic data structure at your disposal for arbitrary-length data. You can of course build much more powerful data structures if you need them, but you'll be surprised at how often a dynamic array is just what you need. Here's the declaration syntax:
@@ -438,6 +447,7 @@ array_reserve(*myarray, N); // Reserve 50 items!
 for 1..N array_add(*myarray, it);
 ```
 Note that `array_reserve` wants the total number of items to reserve, not the number to additionally reserve. So you may want to use `myarray.count` or `myarray.allocated` to get the number of items currently in the array, or the number currently reserved in the array.
+Alternatively, you can write a small helper function as in [`NewResizableArray`](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#resizable-array-with-initial-size).
 
 When you're done with a dynamic array, it's good to `array_free` the array. Consider using `defer` for this!
 
