@@ -34,6 +34,7 @@
    * [Steam API](https://github.com/onelivesleft/jai-steam) - Steam API library.
    * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
+   * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
  * **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
  * **Algorithms**
