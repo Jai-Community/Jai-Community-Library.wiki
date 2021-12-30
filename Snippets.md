@@ -47,6 +47,20 @@ swap :: (a: Code, b: Code) #expand {
 }
 ```
 
+### Resizable Array with initial size
+
+This reserves space for `count` number of `T`s and makes the array resizable. 
+Same signature as `NewArray`, but returning a `[..]T`.
+
+```
+NewResizableArray :: (count: s64, $T: Type, $initialized := true, allocator: Allocator = .{}, alignment: s32 = -1) -> [..]T {
+    arr := NewArray(count, T, initialized, allocator, alignment); // ! alloc
+    res := resizable(arr);
+    res.count = 0;
+    return res;
+}
+```
+
 ### Pool memory
 Simple usage of `Pool` memory allocator to automatically free memory of a code block:
 ```
