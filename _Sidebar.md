@@ -13,6 +13,7 @@
    1. [Running Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#running-jai)
    2. [Hello, World!](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#hello-world)
    3. [Variables, constants, and types](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#variables-constants-and-types)
+   4. [Reserved Keywords and Identifiers](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#reserved-keywords-and-identifiers)
    4. [Arrays](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#arrays)
    5. [Loops and Branching](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#loops-and-branching)
    6. [Functions](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#functions)
