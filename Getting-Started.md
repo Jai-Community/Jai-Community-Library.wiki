@@ -340,6 +340,26 @@ ptr: *~s8  Obj; //  8-bit relative pointer to an Obj
 ```
 Relative pointers use the same syntax and operators as normal pointers for assigning and derefering pointers.
 
+## Reserved Keywords and Identifiers
+This is a list of keywords and identifiers available in the Jai Programming Language. This is not a comprehensive list, and is subject to change while the programming language is still inside the closed beta.
+| Keywords                             |    Purpose |
+| ------------------------------------ | ---------- |
+| `bool`, `true`, `false` | boolean keywords |
+| `int`, `s8`, `u8`, `s16`, `u16`, `s32`, `u32`, `s64`, `u64` | integers |
+| `float`, `float32`, `float64` | float point numbers |
+| `void` | Just like C, it means nothing, and when used in `void*`, means a pointer to anything |
+| `enum`, `enum_flags` | enums and enum_flags keyword |
+| `size_of` | used to get the size of a type. To use it on a variable, do `size_of(type_of(variable))`. |
+| `struct`, `using`, `union` | Keywords denoting a record with multiple data members |
+| `string` | Denotes a string of characters such as `"John Newton"` |
+| `type_of` | used to get the type of something. |
+| `cast` | used to cast a variable to a different type. For example, `b := cast(int)a`. |
+| `if`, `ifx`, `then`, `else`, `case` | if statement and branching keywords |
+| `for`, `while` | Looping and control flow statements|
+| `break`, `continue`, `remove` | Used to for control flow within a loop |
+| `return` | Returns from a function |
+| `defer` | Similar to the Go Language. This statement is executed at the closing of a code block. |
+
 ## Arrays
 
 In addition to scalar variables, Jai supports both static and dynamic arrays, and array views. 
