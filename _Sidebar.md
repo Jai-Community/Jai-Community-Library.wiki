@@ -50,7 +50,7 @@
    1. [Tiny Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tiny-snippets)
    2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
-   1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#modules-and-libraries)
+   1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
    3. [Other Guides and Documentation](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#other-guides-and-documentation)
    4. [Tooling Ecosystem](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#tooling-ecosystem)
