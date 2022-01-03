@@ -1,4 +1,4 @@
-# Modules and Libraries
+# Community Libraries
 
  * **GUI/UI**
    * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
