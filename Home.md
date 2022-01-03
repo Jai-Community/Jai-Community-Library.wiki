@@ -61,6 +61,8 @@ This is still in motion, but for now there are the following chapters:
    2. [String](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#string)
    3. [Time](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#time)
    4. [Math](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#math)
+   5. [GLFW](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#glfw)
+   6. [SIMP](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#simp)
 6. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
    1. [Tiny Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tiny-snippets)
    2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
