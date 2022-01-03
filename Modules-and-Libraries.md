@@ -1,10 +1,41 @@
-This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
+This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, `Math`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
 
 ## Basic
 
 
 ## String
+```
+compare :: (a: string, b: string) -> int
+```
+Compare two strings. This function matches C's strcmp semantics, meaning if `a < b`, return -1, if `a == b`, return 0, and if `a > b`, return 1.
 
+Here is an example use case:
+```
+result : int;
+result = compare("a", "b");
+print("result = %\n", result); // prints -1
+
+result = compare("a string", "a string");
+print("result = %\n", result); // prints 0
+
+result = compare("b", "a");
+print("result = %\n", result); // prints 1
+```
+
+```
+compare_nocase :: (a: string, b: string) -> int
+```
+A case insensitive version of `compare`.
+
+```
+equal :: (a: string, b: string) -> bool
+```
+Checks if the two strings are equal. This comparison is case sensitive.
+
+```
+equal_nocase :: (a: string, b: string) -> bool
+```
+Checks if the two strings are equal given no case sensitivity.
 
 ## Time
 
@@ -30,8 +61,48 @@ random_get :: () -> u32
 ```
 Returns a 32 bit unsigned integer. This is a random number between 0 and 4,294,967,295.
 
+## Math
 
+Here is a list of scalar constants. A lot of these constants are self-explainatory based on the name.
+```
+TAU
+TAU64
 
+PI
+PI64
 
+FLOAT16_MAX
+FLOAT16_MIN
+
+FLOAT32_INFINITY
+FLOAT32_NAN
+
+FLOAT64_MIN
+FLOAT64_MAX
+FLOAT64_INFINITY
+FLOAT64_NAN
+
+S8_MIN
+S8_MAX
+U8_MAX
+S16_MIN
+S16_MAX
+U16_MAX
+```
+
+A set of common mathematical functions.
+```
+abs :: (x: int) -> int
+```
+A set of common mathematical objects.
+```
+Vector2 :: struct;
+Vector3 :: struct;
+Vector4 :: struct;
+Quaternion :: struct;
+Matrix2 :: struct;
+Matrix3 :: struct;
+Matrix4 :: struct;
+```
 
 
