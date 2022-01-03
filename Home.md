@@ -56,6 +56,7 @@ This is still in motion, but for now there are the following chapters:
    8. [Debug and Production Builds](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#debug-and-production-builds)
    9. [Running Tests](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#running-tests)
    10. [Enforcing House Rules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#enforcing-house-rules)
+4. [Modules and Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries)
 5. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
    1. [Tiny Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tiny-snippets)
    2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
