@@ -1,7 +1,15 @@
 This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, `Math`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
 
 ## Basic
+```
+print :: (fmt: string, args: ..Any) -> int
+```
+Prints out to the console output.
 
+```
+get_time :: () -> float
+```
+Gets the time in seconds.
 
 ## String
 ```
