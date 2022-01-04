@@ -166,7 +166,7 @@ Both support operator overloading.
 
 ## Differences
 ### Mutable Variables
-Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `x: mut int` to be able to modify the variable. Jai distinguishes between mutable variables via `x : int = 42;` from constant variables `x : int : 42;`.
+Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `x: mut int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
 
 ### Borrow Checker
 Rust is a "big idea" language that uses static compile-time formal verification in an attempt to prevent all bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes.
