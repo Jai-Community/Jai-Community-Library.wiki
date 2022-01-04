@@ -260,13 +260,16 @@ Sometimes, one might want to unroll loops to optimize a program's execution spee
 unroll_for_loop :: (a: int, b: int, body: Code) #expand {
   #insert -> string {
     builder: String_Builder;
-    print_to_builder(*builder, "{\n");
-    print_to_builder(*builder, "`it: int;\n");
-    for i: a..b {
-      print_to_builder(*builder, "it = %;\n", i);
-      print_to_builder(*builder, "#insert body;\n");
+    init_string_builder(*builder);
+    defer free_buffers(*builder);
+
+    append(*builder, "{\n");
+    append(*builder, "    `it: int;\n");
+    for a..b {
+      print_to_builder(*builder, "    it = %;\n", it);
+      append(*builder, "    #insert body;\n");
     }
-    print_to_builder(*builder, "}\n");
+    append(*builder, "}\n");
     return builder_to_string(*builder);
   }
 }
