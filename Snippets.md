@@ -91,27 +91,6 @@ pool(#code {
 print(x);
 ```
 
-### exit function
-exit is a function that immediately terminates the program. Make sure to flush and close any open files and networking sockets you are using before exiting the program.
-```
-#import "Basic";
-
-main :: () {
-  exit(0); // exits the program
-}
-```
-
-### Get the Time
-This small example measures the performance of a piece of code.
-```
-#import "Time";
-
-secs := get_time();
-funct(); // do some work.
-secs = get_time() - secs;
-print("funct :: () took % seconds\n", secs);
-```
-
 ### Measure code performance using a macro
 You can take the small example that measures the performances of a piece of code, and place it into a macro.
 ```
@@ -129,19 +108,6 @@ This small example gets the commandline arguments as string array `[] string`.
 args := get_command_line_arguments();
 ```
 
-### Open and read the entire file
-Elementary example to open and read the entire file.
-```
-#import "File";
-
-file_name := "hello_sailor.txt";
-text, TF := read_entire_file(file_name);
-if TF {
-  print("File successfully read. Here are the file contents: \n%\n", text);
-} else {
-  print("Error. Cannot open file.\n");
-}
-```
 ### Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
