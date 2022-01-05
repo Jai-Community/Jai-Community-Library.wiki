@@ -48,6 +48,19 @@ exit is a function that immediately terminates the program. Make sure to flush a
 exit(0); // exits the program
 ```
 
+## File
+### Open and read the entire file
+Elementary example to open and read the entire file.
+```
+file_name := "hello_sailor.txt";
+text, TF := read_entire_file(file_name);
+if TF {
+  print("File successfully read. Here are the file contents: \n%\n", text);
+} else {
+  print("Error. Cannot open file.\n");
+}
+```
+
 ## String
 ```
 compare :: (a: string, b: string) -> int
