@@ -102,12 +102,6 @@ performance_test :: (code: Code) #expand {
 }
 ```
 
-### Getting Commandline Arguments
-This small example gets the commandline arguments as string array `[] string`.
-```
-args := get_command_line_arguments();
-```
-
 ### Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
