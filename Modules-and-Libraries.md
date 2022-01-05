@@ -31,7 +31,22 @@ array_free(c); // frees dynamically allocated array "c"
 ```
 get_time :: () -> float
 ```
-Gets the time in seconds.
+Gets the time in seconds. `get_time` can be used to measure the performance of a piece of code.
+```
+#import "Time";
+
+secs := get_time();
+funct(); // do some work.
+secs = get_time() - secs;
+print("funct :: () took % seconds\n", secs);
+```
+
+
+### exit function
+exit is a function that immediately terminates the program. Make sure to flush and close any open files and networking sockets you are using before exiting the program.
+```
+exit(0); // exits the program
+```
 
 ## String
 ```
