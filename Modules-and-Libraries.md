@@ -1,5 +1,22 @@
 This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, `Math`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
 
+## Preload
+This module is automatically loaded into your program by default. This is the minimal code the compiler needs to compile your program. Here is a list of things found inside preload:
+* Type Info Structs
+* Any Type
+* Allocator definition
+* Context definition
+* Logger structs and functions
+* Stack Trace
+* Temporary Storage
+* Array Views and Resizable Arrays
+
+### Getting Commandline Arguments
+This small example gets the commandline arguments as string array `[] string`.
+```
+args := get_command_line_arguments();
+```
+
 ## Basic
 ### Print
 ```
