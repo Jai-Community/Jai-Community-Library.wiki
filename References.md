@@ -35,6 +35,7 @@
    * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
+   * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
  * **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
  * **Algorithms**
