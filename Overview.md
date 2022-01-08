@@ -229,3 +229,39 @@ This will not be in Jai. Lazy evaluation makes no sense in an imperative program
 |Garbage Collection|Jai does not not have garbage collection. However, Jai takes a context-based allocation scheme in which the memory allocator is implicitly passed to all functions (unless otherwise specified with `#c_call`). The context can be overloaded with a custom allocator, and shifts the burden of memory management away from ambiguity towards being coordinated between the compiler and the user. Also see #memory-management |[PHP](https://www.php.net/manual/en/features.gc.php), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_Management), [Ruby](https://docs.ruby-lang.org/en/3.0.0/GC.html), [Python](https://docs.python.org/3/library/gc.html) all use Garbage Collection. 
 |Generator Functions| Jai does not have generator functions. These are high-level language features that do not compile down to fast code. The closest Jai language feature to generator functions is writing a custom for_expansion macro for a for loop. | Python, Ruby, Perl, Javascript
 |Dynamic Typing| Jai is a statically compiled language, meaning all variables must be labeled and defined at compile time through a type system. Unlike scripting languages which allow you to randomly create new structs at runtime, Jai requires you to define every struct at compile-time. | Python, Ruby, Perl, Javascript
+
+---
+
+### Compiler Videos vs Current State of the Language
+This article compares the current state of the Jai Programming Language against Jonathan Blow's Compiler Videos. The Jai Programming Language has changed significantly since those videos have been posted, and this article attempts to keep track of language features which are still in the language, and which language features have been replaced/removed.
+
+
+[Data-Oriented Demo: SOA, composition](https://www.youtube.com/watch?v=ZHqFrNyLlpA)
+* SOA (Structure of Arrays) have been removed from the language. This has been replaced by a more generalized metaprogramming system involving `#insert` directive. See [SOA](https://jai.community/t/struct-of-arrays-soa/136).
+* `using` is still in the language
+
+[Macros and Iteration](https://www.youtube.com/watch?v=QX46eLqq1ps)
+* `for_expansion` no longer has the function signature `for_expansion :: (obj: *Object, code: Code, a: bool, b: bool)`. It now has the function signature `for_expansion :: (obj: *Object, code: Code, flags: For_Flags)`.
+* Macros can return values
+
+[Structs with Parameters](https://www.youtube.com/watch?v=2IBr0XZOPsk)
+* Structs and Function Polymorphism concepts have been unified together
+* Objects can now be written as:
+```
+Object :: struct(t: $T) {
+  // stuff
+}
+```
+* You can do arrays as: `array: [$N] int`
+```
+function :: (array: [$N] int) {
+
+}
+```
+* Array literals have been changed. Now the syntax is: `int.[1,2,3,4,5,6]`.
+
+[Constructors, Destructors](https://www.youtube.com/watch?v=8C6zuDDGU2w)
+* Constructors and Destructors have been removed from the language
+
+[Polymorphic Procedures, part 2](https://www.youtube.com/watch?v=7Fsy2WaxLOY&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&index=13)
+* `#body_text` has been removed from the language. Use `#insert` directives.
