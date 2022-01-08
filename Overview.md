@@ -46,6 +46,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Multiple return values
 * Operator Overloading
 * Hygienic macros
+* Stack Traces
 * Syntax is not final
 * Struct of Arrays supported through `#insert` directives.
 * Context based allocation and Temporary Storage
