@@ -585,5 +585,3 @@ main.jai:6,3: Error: Too many levels of pointer indirection.
 
 There is a more detailed example in the how_tos under `480_custom_checks`
 
-## Rust-style borrow checking
-
