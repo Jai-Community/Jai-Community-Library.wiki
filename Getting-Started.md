@@ -45,6 +45,23 @@ By the way, comments are useful:
  */
 ```
 
+## `#import` and `#load`
+
+_Modules_ are stored in the compiler directory under `jai/modules/`.
+Modules can be imported via `#import "ModuleName";`. 
+You can create your own module but simply putting it in `jai/modules/`.
+This can also be done inside a folder `jai/modules/YourModuleFolder/`. In this case, you need to have a `module.jai` inside the folder.
+Modules can be assigned to identifiers e.g. `Math :: #import "Math";`. Then everything inside the module will be namespaced with the given name, e.g. `Math.sqrt(...)`.
+
+You can load any `jai`-file via `#load`, e.g. `#load "my_file.jai";`. The path is relative to the calling file. 
+Think of _loading_ a file as pasting the code directly into the calling file: If you load two files
+```
+#load "file_a.jai";
+#load "file_b.jai";
+```
+then all (exported) functions/structs/globals of `file_a` will be available in `file_b` and vice versa.
+
+
 ## Variables, constants, and types
 
 Variables are defined using the `:=` operator, which allows you to specify a type and a value for your new variable. Specifically:
