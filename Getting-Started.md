@@ -52,6 +52,10 @@ Modules can be imported via `#import "ModuleName";`.
 You can create your own module but simply putting it in `jai/modules/`.
 This can also be done inside a folder `jai/modules/YourModuleFolder/`. In this case, you need to have a `module.jai` inside the folder.
 Modules can be assigned to identifiers e.g. `Math :: #import "Math";`. Then everything inside the module will be namespaced with the given name, e.g. `Math.sqrt(...)`.
+Additional modules from other directories can be imported via the `-import_dir "Path/To/Module"` flag, e.g. to load a `module.jai` in the same folder:
+```
+jai hello_world.jai -import_dir "./"
+```
 
 You can load any `jai`-file via `#load`, e.g. `#load "my_file.jai";`. The path is relative to the calling file. 
 Think of _loading_ a file as pasting the code directly into the calling file: If you load two files
