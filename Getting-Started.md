@@ -1000,7 +1000,7 @@ max :: (a: int, b: int) -> int #expand {
   return b;
 }
 ```
-Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements.
+Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements. You cannot backtick `continue`, `break`, or `remove` statements.
 ```
 macro :: () -> int #expand {
   if `a < `b {
