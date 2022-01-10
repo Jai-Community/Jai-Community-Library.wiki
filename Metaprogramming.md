@@ -585,6 +585,8 @@ main.jai:6,3: Error: Too many levels of pointer indirection.
 
 There is a more detailed example in the how_tos under `480_custom_checks`
 
+## Generating and Using LLVM Bitcode
+
 In the compiler build options, under the LLVM build options, the compiler can output LLVM bitcode by doing:
 ```
 llvm_options.output_bitcode = true;
