@@ -26,6 +26,7 @@
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
    * [INI](https://github.com/smari/jai-ini) - INI file reader/writer.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
+   * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
  * **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
@@ -71,6 +72,5 @@
  * [tree-sitter-jai](https://github.com/Pyromuffin/tree-sitter-jai)
  * [Vim syntax](https://github.com/rluba/jai.vim)
  * VS Code support:
-   * Mim Hufford's [VS Code support](https://github.com/mimhufford/jai-language-support)
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
