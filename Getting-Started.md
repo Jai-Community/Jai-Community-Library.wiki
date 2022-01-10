@@ -1011,6 +1011,25 @@ macro :: () -> int #expand {
 }
 ```
 
+### Passing Inline Assembly Registers through Macro Arguments
+Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
+```
+add_regs :: (c: __reg, d: __reg) #expand {
+  #asm {
+     add c, d;
+  }
+}
+
+main :: () {
+  #asm {
+     mov a:, 10;
+     mov b:, 7;
+  }
+
+  add_regs(b, a);
+}
+```
+
 ## Structures
 
 Frequently, you will need to represent something more complicated than a single number or text string, or a list of the same. Things in reality will tend to have multiple dimensions of conflicting types, such as a person who has a name, an age, a location, and a favorite animal. Using structures, we might define such a person like this:
