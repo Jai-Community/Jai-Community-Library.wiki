@@ -93,6 +93,9 @@ Arrays in C are equivalent to pointers, and arrays in C do not come with a count
 ### No Makefiles
 C/C++ compilers do not have a way to specify how to build a program, and are reliant on outside systems foreign to the language to build the language, such as Makefiles, Ninja, and CMake. All these build systems are clunky, need to use a different system for different operating systems, and building a large program can be incredibly messy. In Jai, all you would ever need to compile your code is the compiler itself, no external dependencies.
 
+### References
+C++ has a concept for references (e.g. `void function(int &a);`). In Jai, there is no such concept as references. Operator overloading is implemented in this language without need for references.
+
 ### RAII (Resource Acquisition is Initialization)
 Jai does not have any RAII, while C++ has RAII (Resource Acquisition is Initialization). C++ is a "big idea language", in that C++ dogmatically encourages RAII as the primary mechanism for handling everything from opening/closing files to mangaging memory. In C++, RAII is seen as fundamental dogma. Meanwhile, Jai has specialized mechanisms that handle specific cases well rather than have a "big idea" to solve everything.
 
