@@ -65,6 +65,43 @@ exit is a function that immediately terminates the program. Make sure to flush a
 exit(0); // exits the program
 ```
 
+### String Builder
+
+```
+init_string_builder :: (builder: *String_Builder, buffer_size := -1)
+```
+This function initializes the `String Builder` .
+
+```
+free_buffers :: (builder: *String_Builder)
+```
+This function deallocates the `String Builder` memory.
+
+```
+append :: (builder: *String_Builder, s: *u8, length: s64)
+append :: (builder: *String_Builder, s: string)
+append :: (builder: *String_Builder, byte: u8)
+```
+Appends a string to the buffer. Used to concatenate multiple strings together, for example, when in a loop.
+
+```
+print_to_builder :: (builder: *String_Builder, format_string: string, args: ..Any) -> bool
+```
+Prints out the items to the String_Builder. Has a format similar to the `print` function. Here is an example use case:
+
+```
+builder: String_Builder;
+
+number := 42;
+print_to_builder(*builder, "My name is: %1 %2. My favorite number is: %3\n", "Issac", "Newton", number);
+print("String_Builder output is: [%]\n", builder_to_string(*builder));
+```
+
+```
+builder_to_string :: (builder: *String_Builder, allocator := context.allocator, extra_bytes_to_prepend := 0) -> string
+```
+Takes the `String_Builder` contents and returns a string.
+
 ## File
 ### Open and read the entire file
 Elementary example to open and read the entire file.
