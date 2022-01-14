@@ -72,6 +72,7 @@ f1 :: () => 1000;
 f2 :: (a)=> a + 1;
 print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
+`#run` cannot return struct values or return multidimensional arrays. Only single dimensional arrays and plain old data can be returned from a run direction. In order to modify more complex data structures with `#run`, consider using the `#no_reset` directive.
 
 ### `#code` directive
 
