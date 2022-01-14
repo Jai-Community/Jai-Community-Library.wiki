@@ -53,6 +53,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Basic multi-threading support (threads, mutexes)
 * Inline Assembly
 * Lambda Expressions (no closures)
+* Notes (similar to Java annotations)
 
 ### What will NOT be in Jai
 * No Makefiles
