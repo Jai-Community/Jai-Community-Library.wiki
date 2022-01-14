@@ -42,7 +42,7 @@ As the example above shows, the `#symmetric` keyword allows someone to create a 
 
 ### Operator Overloading Examples
 
-Here is an example of using `operator []`.
+Here is an example of using `operator []`. The `operator []` is a read-only operator overload, i.e. only `b := object[index]` is supported, but `object[index] = b` does not exist. There is no `operator []=`.
 ```
 Obj :: struct {
   array: [10] int;
