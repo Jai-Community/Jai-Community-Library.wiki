@@ -857,7 +857,7 @@ block_2 :: #asm { movdqu y:, block_1.x; }
 
 ### Assembly Feature Flag Tagging
 
-This is a feature flag tagging introduced in beta 0.0.084. When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. TODO: need a better description of this!
+When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. All the assembly feature flag options can be found in `Machine_X64.jai`. Flag options includes flags such as `AVX` (Advanced Vector Extensions), `MMX` (MMX instructinos), `SSE3` (SSE3 instructions), and many other instructions.
 ```
 #asm AVX, AVX2 {
 
@@ -865,7 +865,7 @@ This is a feature flag tagging introduced in beta 0.0.084. When you make a block
 ```
 
 ### Passing Registers through Macro Arguments
-As of beta 0.0.090, Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
+Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
 ```
 add_regs :: (c: __reg, d: __reg) #expand {
   #asm {
