@@ -52,6 +52,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Context based allocation and Temporary Storage
 * Basic multi-threading support (threads, mutexes)
 * Inline Assembly
+* Lambda Expressions (no closures)
 
 ### What will NOT be in Jai
 * No Makefiles
