@@ -521,7 +521,7 @@ main :: () {
 
 ## Temporary Storage
 
-`Temporary Storage` is linear allocator with a pointer to the start of free memory. If there is a request for memory, it advances the pointer and returns the result. If it runs out of memory, it asks the OS for more RAM. In `Temporary Storage`, you cannot free individual items,rather all allocated items are freed at once when `reset_temporary_storage` is called.
+`Temporary Storage` is linear allocator with a pointer to the start of free memory. If there is a request for memory, it advances the pointer and returns the result. If it runs out of memory, it asks the OS for more RAM. In `Temporary Storage`, you cannot free individual items, rather all allocated items are freed all at once when `reset_temporary_storage` is called.
 
 The appropriate time to call `reset_temporary_storage` depends from application to application. In a game loop, you could reset temporary storage at either the beginning or end of a game loop:
 
