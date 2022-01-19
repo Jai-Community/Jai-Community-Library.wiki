@@ -37,6 +37,7 @@
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
+   * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
