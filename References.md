@@ -1,33 +1,33 @@
 # Community Libraries
 
- * **GUI/UI**
+### **GUI/UI**
    * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
- * **Graphics**
+### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [Im3d](https://github.com/ostef/jai-im3d) - Stefan's bindings for Im3d.
    * [Raylib](https://github.com/kevinw/raylib-jai) - bindings for Raylib, a minimal gamedev library.
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
- * **Cryptography**
+### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
- * **Networking**
+### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
    * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library
    * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
- * **Databases**
+### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
- * **Math & Physics**
+### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
- * **File formats**
+### **File formats**
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
    * [INI](https://github.com/smari/jai-ini) - INI file reader/writer.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
- * **Utilities**
+### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
    * [jai-string](https://github.com/onelivesleft/jai-string) - onelivesleft's String library.
@@ -37,12 +37,12 @@
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
- * **Testing**
+### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
- * **Algorithms**
+### **Algorithms**
    * [Boolean Satisfiability Solver](https://github.com/danieltan1517/sat_solver) - Boolean Satisfiability Solver with DPLL algorithm
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
- * **Artificial Intelligence**
+### **Artificial Intelligence**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine + GUI
 
 # Example code
