@@ -7,6 +7,9 @@ If you want to get in at the deep end, there are excellent and far more detailed
 Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
 
 Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
+
+Note: Even though you can overload `+=`, `-=`, `*=`, etc., you cannot overload `operator =`. Overloading `operator =` can cause a lot of confusion in which one may think one is just assigning a variable, but is accidentally calling `operator =`, causing a massive slowdown in the code.
+
 ```
 Vector3 :: struct { x: float; y: float; z: float;} // Vector3 of {x,y,z}
 
