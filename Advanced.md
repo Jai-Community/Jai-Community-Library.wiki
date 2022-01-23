@@ -703,6 +703,8 @@ f(3);
 
 `#symmetric` keyword allows someone to swap the 1st and 2nd parameters in a two parameter function. Useful in the case of operator overloading.
 
+`#this` keyword returns the procedure, struct type, or data scope that contains it, as a compile-time constant.
+
 `#type` keyword tells the compiler that the next following syntax is a type. Useful for resolving ambiguous type grammar.
 
 `#type_info_none` directive marks a struct such that the struct will not generate the type information.
