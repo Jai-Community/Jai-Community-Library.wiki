@@ -92,6 +92,10 @@ Just like C, Jai has pointers with the same exact functionality as C, just using
 ### Arrays
 Arrays in C are equivalent to pointers, and arrays in C do not come with a count. In order to add a count to a C array, you either need to create a struct and pass the count to an array struct or pass an extra count parameter to a function. In Jai, however, arrays are objects with a pointer to the data as well as a count of how many objects are in an array.
 
+### Malloc, New, Placement New
+In C++, `new` is a keyword indicating a call to a heap allocation routine. In Jai, `New` is **not** a keyword built into the language, but rather regular function that does heap allocation. In Jai, you can change the way memory is allocated by passing a different context to the function. In C++, you can do a placement new, i.e. overload the `operator new` in order to change the behavior of the `new` keyword. In Jai, there is no such thing as a `operator new`.
+
+
 ### No Makefiles
 C/C++ compilers do not have a way to specify how to build a program, and are reliant on outside systems foreign to the language to build the language, such as Makefiles, Ninja, and CMake. All these build systems are clunky, need to use a different system for different operating systems, and building a large program can be incredibly messy. In Jai, all you would ever need to compile your code is the compiler itself, no external dependencies.
 
