@@ -8,8 +8,6 @@ Jai supports operator overloading. Operators that can be overloaded include: `+`
 
 Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
 
-Note: Even though you can overload `+=`, `-=`, `*=`, etc., you cannot overload `operator =`. Overloading `operator =` can cause a lot of confusion in which one may think one is just assigning a variable, but is accidentally calling `operator =`, causing a massive slowdown in the code.
-
 ```
 Vector3 :: struct { x: float; y: float; z: float;} // Vector3 of {x,y,z}
 
@@ -69,6 +67,12 @@ operator *= :: (obj: *Obj, scalar: int) {
 o : Obj;
 o *= 100;
 ```
+
+### Operators that you can NOT overload
+`operator =` can **not** be overloaded. Although you can overload `+=`, `-=`, `*=`, etc., you cannot overload `operator =`. Overloading `operator =` can cause a lot of confusion in which one may think one is just assigning a variable, but is accidentally calling `operator =`, causing a massive slowdown in the code.
+
+`operator new` can **not** be overloaded. `New` in Jai is a regular function call, not a keyword built into the language. You can change the context of the `New` function, and that is the way you can change the allocator.
+
 
 ## Polymorphism
 
