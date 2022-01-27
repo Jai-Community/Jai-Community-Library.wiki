@@ -804,6 +804,10 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 
 `.z` is the AVX512F is in the feature set, zmmword (512-bit)
 
+### List of All the Assembly Instructions
+Here is a list of all possible assembly instructions supported: https://www.felixcloutier.com/x86/index.html
+Note: This list is based on the my best knowledge. This list could possibly be incorrect, but as far as I know, this is a correct list.
+
 ### Current Assembly Limitations
 There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block.
 
