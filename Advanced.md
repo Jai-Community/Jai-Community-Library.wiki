@@ -809,7 +809,7 @@ Here is a list of all possible assembly instructions supported: https://www.feli
 Note: This list is based on the my best knowledge. This list could possibly be incorrect, but as far as I know, this is a correct list.
 
 ### Current Assembly Limitations
-There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block.
+There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block. There is no `nop` instruction in the inline assembly.
 
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
