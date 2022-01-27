@@ -898,7 +898,8 @@ main :: () {
 
 ### SIMD Vector Inline Assembly Example
 
-These are some basic SIMD Vector Code for a few 32-bit floats together at the same time. `.x` means to adding 4 floats at the same time, while `.y` indicates adding 8 floats together at the same time.
+### SIMD Floating Point Addition
+These are some basic SIMD Vector Code for adding few 32-bit floats together at the same time. `.x` means to adding 4 floats at the same time, while `.y` indicates adding 8 floats together at the same time.
 
 This example uses `addps.x` to add 4 32-bit floats together at the same time.
 ```
@@ -926,4 +927,33 @@ print("array before: %\n",array); // outputs 1, 2, 3, 4, 5, 6, 7, 8
     movups.y [ptr], v;
 }
 print("array after: %\n", array); // outputs 2, 4, 6, 8, 10, 12, 14, 16
+```
+
+### SIMD Integer Addition
+These are some basic SIMD Vector Code for adding 8-bit integers together at the same time. `.x` indicates a 128-bit vector lane, and since 128/8 is 16, this piece of code is adding 16 8-bit integers all at once. We use `paddb`, or add packed integers assembly instruction to add all the integers together.
+```
+a: [16] u8;
+b: [16] u8;
+c: [16] u8;
+
+// initialize 
+for i: 0..15 {
+  a[i] = xx i;
+  b[i] = xx (i+1);
+}
+
+ptr1 := a.data;
+ptr2 := b.data;
+ptr3 := c.data;
+
+#asm AVX, AVX2 {
+  movdqa.x v1:, [ptr1]; // v1 = [a]
+  movdqa.x v2:, [ptr2]; // v2 = [b]
+  paddb.x  v3:, v1, v2; // v3 = v1 + v2
+  movdqa.x [ptr3],  v3; // [c] = v3
+}
+
+print("a=%\n", a);
+print("b=%\n", b);
+print("c=%\n", c);
 ```
