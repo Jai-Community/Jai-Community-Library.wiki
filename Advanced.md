@@ -930,7 +930,7 @@ print("array after: %\n", array); // outputs 2, 4, 6, 8, 10, 12, 14, 16
 ```
 
 ### SIMD Integer Addition
-These are some basic SIMD Vector Code for adding 8-bit integers together at the same time. `.x` indicates a 128-bit vector lane, and since 128/8 is 16, this piece of code is adding 16 8-bit integers all at once. We use `paddb`, or add packed integers assembly instruction to add all the integers together.
+These are some basic SIMD Vector Code for adding 8-bit integers together at the same time. `.x` indicates a 128-bit vector lane, and since 128/8 is 16, this piece of code is adding 16 8-bit integers all at once. We use `paddb`, or add packed integers assembly instruction to add all the integers together using SIMD.
 ```
 a: [16] u8;
 b: [16] u8;
@@ -947,10 +947,10 @@ ptr2 := b.data;
 ptr3 := c.data;
 
 #asm AVX, AVX2 {
-  movdqa.x v1:, [ptr1]; // v1 = [a]
-  movdqa.x v2:, [ptr2]; // v2 = [b]
+  movdqu.x v1:, [ptr1]; // v1 = [a]
+  movdqu.x v2:, [ptr2]; // v2 = [b]
   paddb.x  v3:, v1, v2; // v3 = v1 + v2
-  movdqa.x [ptr3],  v3; // [c] = v3
+  movdqu.x [ptr3],  v3; // [c] = v3
 }
 
 print("a=%\n", a);
