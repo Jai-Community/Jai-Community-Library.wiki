@@ -50,8 +50,6 @@ get_time :: () -> float
 ```
 Gets the time in seconds. `get_time` can be used to measure the performance of a piece of code.
 ```
-#import "Time";
-
 secs := get_time();
 funct(); // do some work.
 secs = get_time() - secs;
