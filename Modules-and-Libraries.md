@@ -28,8 +28,6 @@ Prints out to the console output.
 
 The following are the heap allocation routines found inside the Jai `Basic` module. By default, they function basically the same as in C or C++; when you allocate, you also need to free. `alloc` in Jai is the same as `malloc` in C. `alloc` returns a pointer to uninitialized memory. `New` in Jai is the same as `new` in C++.
 ```
-#import "Basic";
-
 a := alloc(size_of(int));  // dynamically heap allocates 8 bytes, alloc returns *void
 b := New(int);             // dynamically allocate an int
 c := NewArray(10, int);    // dynamically allocates an int array of size 10, type of array is "[] int"
@@ -37,8 +35,6 @@ c := NewArray(10, int);    // dynamically allocates an int array of size 10, typ
 
 These are the corresponding memory freeing routines associated with allocation.
 ```
-#import "Basic";
-
 free(a);       // frees dynamically allocated int variable "a"
 free(b);       // frees dynamically allocated int variable "b"
 array_free(c); // frees dynamically allocated array "c"
