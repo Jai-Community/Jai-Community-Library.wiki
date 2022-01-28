@@ -5,7 +5,7 @@
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [Im3d](https://github.com/ostef/jai-im3d) - Stefan's bindings for Im3d.
-   * [Raylib](https://github.com/kevinw/raylib-jai) - bindings for Raylib, a minimal gamedev library.
+   * [Raylib](https://github.com/kujukuju/raylib-jai) - bindings for Raylib, a minimal gamedev library.
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
 ### **Cryptography**
