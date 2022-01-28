@@ -43,6 +43,9 @@
 ### **Algorithms**
    * [Boolean Satisfiability Solver](https://github.com/danieltan1517/sat_solver) - Boolean Satisfiability Solver with DPLL algorithm
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
+   * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
+### **Physics**
+   * [Box2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
 ### **Artificial Intelligence**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine + GUI
 
