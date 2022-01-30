@@ -37,6 +37,9 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
+### `#insert_internal` directive
+`#insert_internal` directive functions exactly like `#insert`, except it also allows code to access variables in the local scope.
+
 ### `#run` directive
 The `#run` directive is used to perform compile time execution and metaprogramming. If you want to run a function at compile time, type in `#run function();` to run a function named `function` at compile time. Compile time execution runs the code in an interpreted bytecode mode.  Any snippet of code can be run at compile-time, from a video playing sound, to a metaprogram that grabs compile information from a build server then compiles to code, to just about anything limited by your imagination.
 ```
