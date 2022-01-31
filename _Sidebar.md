@@ -65,3 +65,4 @@
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
    3. [Other Guides and Documentation](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#other-guides-and-documentation)
    4. [Tooling Ecosystem](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#tooling-ecosystem)
+   5. [Resources](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#resources)
