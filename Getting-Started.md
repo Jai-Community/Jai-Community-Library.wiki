@@ -1056,6 +1056,29 @@ Here's the error generated:
 Error: Too many nested macro expansions. (The limit is 1000.)
 ```
 
+If you want to make a recursive macro, compute the `if` at compile-time with a compile-time `#if`.
+```
+/*
+// This version of the macro fails to compile since the 'if' is a runtime 'if'
+factorial :: (n: int) -> int #expand {
+  if n <= 1 return 1;
+  else {
+    return n * factorial(n-1);
+  }
+}
+*/
+
+// This code works and compiles.
+factorial :: (n: int) -> int #expand {
+  #if n <= 1 return 1;
+  else {
+    return n * factorial(n-1);
+  }
+}
+
+x := factorial(5);
+print("factorial of 5 = %\n", x);
+```
 
 
 ## Structures
