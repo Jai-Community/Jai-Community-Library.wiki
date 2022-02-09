@@ -1030,6 +1030,34 @@ main :: () {
 }
 ```
 
+### Nested Macros
+Macros can be nested. You call a macro within another macro. There is a macro limit, meaning there is a limit to how many macro calls you can generate. If you call a macro recursively (e.g. creating a fibonacci macro to call fibonacci recursively), this results in a compiler error that you hit a macro limit. The macro limit is by default 1000.
+```
+macro :: () #expand {
+  print("This is a macro\n");
+  nested_macro();
+
+  nested_macro :: () #expand {
+    print("This is a nested macro\n");
+  }
+
+}
+```
+The following recursive fibonacci macro calls results in a compiler error, saying you hit the macro limit.
+```
+fibonacci :: () #expand {
+  fibonacci();
+}
+
+fibonacci();
+```
+Here's the error generated:
+```
+Error: Too many nested macro expansions. (The limit is 1000.)
+```
+
+
+
 ## Structures
 
 Frequently, you will need to represent something more complicated than a single number or text string, or a list of the same. Things in reality will tend to have multiple dimensions of conflicting types, such as a person who has a name, an age, a location, and a favorite animal. Using structures, we might define such a person like this:
