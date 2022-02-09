@@ -548,6 +548,17 @@ if grade >= 97 {
   print("You grade is a F\n");
 }
 ```
+Here is the static compile-time version of `#if` statements.
+```
+CONSTANT :: 3;
+#if CONSTANT == 0 {
+
+} else #if CONSTANT == 1 {
+
+} else #if CONSTANT == 2 {
+
+}
+```
 
 ### ifx Ternary Operator Statement
 Just like C++, Jai has its own ternary operator statement. `ifx` allows a programmer to condense a simple `if` statement down to a single line statement. The syntax of `ifx` is `ifx` followed by a condition statement, the value assigned if the condition is true, `else`, and finally the value assign if the condition is false.
