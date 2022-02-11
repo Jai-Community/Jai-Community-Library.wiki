@@ -67,6 +67,12 @@ b := New(int);             // dynamically allocate an int
 c := NewArray(10, int);    // dynamically allocates an int array of size 10, type of array is "[] int"
 ```
 
+You can cache align a heap allocation by passing an `alignment` parameter to `New`. For example, if you need your heap allocation to be 64-bit cache aligned, you can do:
+```
+array := NewArray(500, int, alignment=64);
+```
+to make the array 64-bit cache aligned.
+
 These are the corresponding memory freeing routines associated with allocation.
 ```
 free(a);       // frees dynamically allocated int variable "a"
