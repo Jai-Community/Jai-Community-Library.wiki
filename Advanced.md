@@ -758,8 +758,27 @@ __system_entry_point :: (argc: s32, argv: **u8) -> s32 #c_call {
 So, you can see that this procedure does take a `s32` and a `**u8`, and returns a `s32`. It is also marked as `#c_call`, and is exported as `main` so the OS can find it.
 This procedure is responsible for initializing the `context`, `temporary_storage`, and the `__command_line_arguments` array by calling `__jai_runtime_init`, defined right before. It then calls `__program_main`, which is the `main` you've defined, after pushing the newly created context.
 
+## Cache Alignment
+The `#align` directive is used to align struct member fields relative to the start of the struct. If you have a member field that is `#align 64`, and the base of the struct is also aligned 64, then the member field will also be aligned 64. If you make a member field `#align 32`, the member field will be aligned 32, and `#align 16` will make a member field aligned 16. This directive is useful if you are working with cache-sensitive data structures that required alignment in a particular way.
 
+If the base of the struct is **not** aligned correctly, the struct member will not align correctly since the base of the struct is not aligned correctly. `#align` assumes that the base of the struct is aligned correctly.
 
+Here is an example of how to use the `#align` directive:
+```
+Accumulator :: struct {
+  // make the 'accumulation' variable 64-bit cache-aligned
+  accumulation: [2][256] s16 #align 64;
+  computedAccumulation: s32;
+}
+```
+
+`#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment.
+
+To align the base of the struct to a particular alignment, you can change the `alignment` parameter on the `New` heap allocation function so that the struct can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
+```
+// perform heap allocation that is 64-bit aligned
+object := New(Object, alignment=64);
+```
 
 ## Inline Assembly
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
