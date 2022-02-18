@@ -774,7 +774,7 @@ Accumulator :: struct {
 
 `#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment. For example, in the following code:
 ```
-Object :: struct {member: int} #align 64
+Object :: struct {member: int} #align 64 // This has NO effect on the struct.
 ```
 This will compile, but `#align` will have no effect on the code.
 
