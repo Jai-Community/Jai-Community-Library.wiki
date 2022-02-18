@@ -772,7 +772,11 @@ Accumulator :: struct {
 }
 ```
 
-`#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment.
+`#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment. For example, in the following code:
+```
+Object :: struct {member: int} #align 64
+```
+This will compile, but `#align` will have no effect on the code.
 
 To align the base of the struct to a particular alignment, you can change the `alignment` parameter on the `New` heap allocation function so that the struct can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
 ```
