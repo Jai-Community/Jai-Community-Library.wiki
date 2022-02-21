@@ -2,6 +2,20 @@ This page covers advanced Jai language constructs and topics such as polymorphis
 
 If you want to get in at the deep end, there are excellent and far more detailed guides in the how_to/ directory that comes with the Jai compiler, as well as documentation for individual modules in the respective locations under modules/ and some advanced examples under examples/.
 
+## `void` type and return
+`void` (NOTE: **not** `void *`), is a type with a size of zero, that other types cannot cast to. There are no values of the type void. A variable can be declared a type of `void`, but it will have a size of 0.
+```
+variable: void;
+print("%\n", variable); // prints out 'void'
+```
+A function that returns void can return a void variable. This can be useful when working with polymorphic structs/functions, and you want to return an empty void from the function.
+```
+function :: () -> void {
+  variable: void;
+  return variable;
+}
+```
+`void` can also be used as a polymorphic type in e.g. `f :: ($T: Type) -> T { x: T; return x; }` as `T`: `f(void)`
 
 ## Operator Overloading
 Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
