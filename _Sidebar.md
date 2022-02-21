@@ -25,6 +25,7 @@
    12. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
    13. [Types and Type Info](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#types-and-type-info)
 3. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
+   1. [`void` Type and `return`](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#void-type-and-return)
    1. [Operator Overloading](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#operator-overloading)
    2. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
    3. [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#context)
