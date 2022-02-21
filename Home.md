@@ -15,6 +15,7 @@ Currently only members of the Jai-beta have writing access.
 
 This is still in motion, but for now there are the following chapters:
 # Outline
+# Outline
 
 0. [Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
 1. [Overview](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview)
@@ -41,6 +42,7 @@ This is still in motion, but for now there are the following chapters:
    12. [Enums](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#enumerations)
    13. [Types and Type Info](https://github.com/Jai-Community/Jai-Community-Library/wiki/Getting-Started#types-and-type-info)
 3. [Advanced](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced)
+   1. [`void` Type and `return`](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#void-type-and-return)
    1. [Operator Overloading](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#operator-overloading)
    2. [Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#polymorphism)
    3. [Context](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#context)
