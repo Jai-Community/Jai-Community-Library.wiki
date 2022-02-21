@@ -2,10 +2,7 @@
 
 This is a collection of small code-examples and snippets that might be useful in your development.
 
-## Tiny Snippets
-
-
-### Naming `#import`
+## Naming `#import`
 
 You can name modules that are imported, e.g.
 ```
@@ -24,7 +21,7 @@ math_sqrt :: (x: float64) -> float64 {...}
 ```
 
 
-### println
+## println
 Missing the `println` command? Just use
 ```
 println :: inline (msg: string, args: ..Any) {
@@ -37,7 +34,7 @@ println :: inline (arg: Any) {
 }
 ```
 
-### Swap macro
+## Swap macro
 Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, except with much better typechecking and less error prone.
 ```
 swap :: (a: Code, b: Code) #expand {
@@ -47,7 +44,7 @@ swap :: (a: Code, b: Code) #expand {
 }
 ```
 
-### Resizable Array with initial size
+## Resizable Array with initial size
 
 This reserves space for `count` number of `T`s and makes the array resizable. 
 Same signature as `NewArray`, but returning a `[..]T`.
@@ -61,7 +58,7 @@ NewResizableArray :: (count: s64, $T: Type, $initialized := true, allocator: All
 }
 ```
 
-### Pool memory
+## Pool memory
 Simple usage of `Pool` memory allocator to automatically free memory of a code block:
 ```
 #import "Basic";
@@ -91,7 +88,7 @@ pool(#code {
 print(x);
 ```
 
-### Measure code performance using a macro
+## Measure code performance using a macro
 You can take the small example that measures the performances of a piece of code, and place it into a macro.
 ```
 performance_test :: (code: Code) #expand {
@@ -102,7 +99,7 @@ performance_test :: (code: Code) #expand {
 }
 ```
 
-### Blocking Console Input
+## Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
 ```
@@ -155,7 +152,7 @@ main :: () {
   print("Here is the string from console input: %\n", str);
 }
 ```
-### Abstracting Loops
+## Abstracting Loops
 
 When you find you must perform the same loop logic in various places in your program, you may use a one-off `for_expansion` to abstract the pattern.
 
@@ -200,7 +197,7 @@ for player: active_players {
 }
 ```
 
-### Ad-Hoc print debugging
+## Ad-Hoc print debugging
 Sometimes, you want to find bugs in your program in the old-fashioned way: print debugging. Using a print and a defer print statement, you can locate the bug line quickly.
 
 ```
@@ -210,11 +207,11 @@ function_with_bug :: () {
 }
 ```
 
-### Quick and Dirty Bytecode Debugger
+## Quick and Dirty Bytecode Debugger
 Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debug main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
 
 
-### Unrolling Loops
+## Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
 ```
 unroll_for_loop :: (a: int, b: int, body: Code) #expand {
@@ -240,7 +237,7 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
-### Handling naming conflicts
+## Handling naming conflicts
 
 Suppose you have two structs in two different files/libraries with the same name, causing a name conflict. You can prefix one or both of the imports to prevent naming conflicts.
 
@@ -252,7 +249,7 @@ a: lib1.Object; // create struct "Object" from lib1
 b: lib2.Object; // create struct "Object" from lib2
 ```
 
-### Using defer to close files
+## Using defer to close files
 After opening a file-like handle, you can use `defer` to close the said handle.
 ```
 #import "File";
@@ -263,7 +260,7 @@ defer file_close(*file);
 
 ```
 
-### Adding messages to deprecated functions
+## Adding messages to deprecated functions
 You can add string messages after deprecated procedures as warnings to tell someone to use a different procedure or different set of instructions to accomplish what you want.
 
 ```
@@ -276,7 +273,7 @@ new_function :: () {
 }
 ```
 
-### Adding Import Path to Compiler
+## Adding Import Path to Compiler
 
 If you want to import custom modules in another directory than the compiler modules:
 
@@ -290,7 +287,7 @@ Compiler.set_build_options(options, workspace);
 ```
 
 
-### Using relative pointer-based strings
+## Using relative pointer-based strings
 
 ```odin
 S :: struct {
@@ -307,7 +304,7 @@ s.str.count = 3; // Bytes
 print("'%'\n", s.str); // Should print '㋡'
 ```
 
-### Bake structs
+## Bake structs
 You can't directly bake a struct at compile time; the closest you can get is to compute the struct then stash its memory representation, and then retrieve it at runtime:
 
 ```jai
@@ -347,7 +344,7 @@ main :: () {
 }
 ```
 
-### Detect if variable is on Stack
+## Detect if variable is on Stack
 
 J. Blow: _There is no “the heap”, as there are many allocators with their own heaps. If you knew what all the allocators were, you might be able to ask them if it’s in their memory (which we do not provide at this time for the default allocator)._
 _Asking if a variable is on the stack is easier. We were going to add a stack-range-reporting intrinsic, but, it’s not really necessary for stuff like this. You just take an address of a local variable at startup, and have your “is this thing on the stack” take an address of its own local variable, and ask if the target address is between those two locations._
@@ -382,9 +379,8 @@ main :: () {
 ```
 J. Blow: _The only caveat here being, if you start a new thread you need to call `init_stack_checker()` on that thread. To catch this, it’s probably good to `assert(context.stack_base != null)` inside `is_in_stack()`._
 
-## More advanced snippets
 
-### Tagged Union
+## Tagged Union
 A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
 
 We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the name of the field you want. The `types` are the field's corresponding name:
@@ -441,7 +437,7 @@ set(*tag_union, "Han Solo");
 print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
 ```
 
-### BLSR - Reset Lowest Set Bit
+## BLSR - Reset Lowest Set Bit
 `BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
 You can find more information on `BLSR` [here](https://www.felixcloutier.com/x86/blsr).
 
@@ -470,7 +466,7 @@ When we run this code, we get:
 11111000
 ```
 
-### Reversing 64-bits using Inline Assembly
+## Reversing 64-bits using Inline Assembly
 This is some code to reverse a 64-bit integer, translated from an objdump on a clang intrinsic. `movabs` can be replaced by a `mov.q`.
 
 ```
@@ -503,7 +499,7 @@ bit_reverse64  :: (x: u64) -> u64 #expand {
   return rax;
 }
 ```
-### Go style channels
+## Go style channels
 This is a super simple example of Go-style blocking channels. Note that this channel implementation is so simplistic it doesn't do any locking. It should work fine in certain situations but you may want to add locking.
 
 These channels are bounded, synchronous, blocking, and optionally buffered. To turn off buffering, set n=1. It is obviously meaningless to set n=0.
@@ -577,7 +573,7 @@ channel_reset(*d);
 print("Read from d: %\n", channel_read_all(*d));
 ```
 
-### for_each_member
+## for_each_member
 A quick helper to create some code for each member in a structure. (Not recursive)
 
 ```
@@ -633,7 +629,7 @@ Adds the following to the polymorphic serialize_structure(Player, *String_Builde
 if !serialize(s.status, builder) return false;
 if !serialize(s.health, builder) return false;
 ```
-### Interface/Trait
+## Interface/Trait
 
 ```
 #import "Basic";
@@ -698,7 +694,7 @@ main :: () {
     print("%\n", get(b, 3));
 }
 ```
-### Writing and loading dynamic libraries
+## Writing and loading dynamic libraries
 
 Build.jai:
 
@@ -769,7 +765,7 @@ dll_func :: () #foreign dll;
 dll :: #foreign_library "dll";
 ```
 
-### Object-oriented with macros
+## Object-oriented with macros
 
 The following is not to be recommended but here's a proof of the flexibility
 of the metaprogramming.
