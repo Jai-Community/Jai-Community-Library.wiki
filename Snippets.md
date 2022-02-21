@@ -155,7 +155,7 @@ main :: () {
   print("Here is the string from console input: %\n", str);
 }
 ```
-## Abstracting Loops
+### Abstracting Loops
 
 When you find you must perform the same loop logic in various places in your program, you may use a one-off `for_expansion` to abstract the pattern.
 
@@ -200,7 +200,7 @@ for player: active_players {
 }
 ```
 
-## Ad-Hoc print debugging
+### Ad-Hoc print debugging
 Sometimes, you want to find bugs in your program in the old-fashioned way: print debugging. Using a print and a defer print statement, you can locate the bug line quickly.
 
 ```
@@ -210,11 +210,11 @@ function_with_bug :: () {
 }
 ```
 
-## Quick and Dirty Bytecode Debugger
+### Quick and Dirty Bytecode Debugger
 Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debug main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
 
 
-## Unrolling Loops
+### Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
 ```
 unroll_for_loop :: (a: int, b: int, body: Code) #expand {
@@ -240,7 +240,7 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
-## Handling naming conflicts
+### Handling naming conflicts
 
 Suppose you have two structs in two different files/libraries with the same name, causing a name conflict. You can prefix one or both of the imports to prevent naming conflicts.
 
@@ -252,7 +252,7 @@ a: lib1.Object; // create struct "Object" from lib1
 b: lib2.Object; // create struct "Object" from lib2
 ```
 
-## Using defer to close files
+### Using defer to close files
 After opening a file-like handle, you can use `defer` to close the said handle.
 ```
 #import "File";
@@ -347,6 +347,39 @@ main :: () {
 }
 ```
 
+### Detect if variable is on Stack
+
+J. Blow: _There is no “the heap”, as there are many allocators with their own heaps. If you knew what all the allocators were, you might be able to ask them if it’s in their memory (which we do not provide at this time for the default allocator)._
+_Asking if a variable is on the stack is easier. We were going to add a stack-range-reporting intrinsic, but, it’s not really necessary for stuff like this. You just take an address of a local variable at startup, and have your “is this thing on the stack” take an address of its own local variable, and ask if the target address is between those two locations._
+Ville : _You could even store that address into context so that you can easily access it everywhere and point to thread own stack._
+
+```
+#import "Basic";
+
+#add_context stack_base: *void;
+
+init_stack_checker :: () #expand {
+    stack_value: u8;
+    context.stack_base = *stack_value;
+}
+
+is_in_stack :: (pointer: *void) -> bool {
+    stack_value: u8;
+    return pointer > *stack_value && pointer < context.stack_base;
+}
+
+main :: () {
+    init_stack_checker();
+
+    value: int;
+    print("value: %\n", is_in_stack(*value));
+
+    external := New(int);
+    defer free(external);
+    print("external: %\n", is_in_stack(external));
+}
+```
+J. Blow: _The only caveat here being, if you start a new thread you need to call `init_stack_checker()` on that thread. To catch this, it’s probably good to `assert(context.stack_base != null)` inside `is_in_stack()`._
 
 ## More advanced snippets
 
