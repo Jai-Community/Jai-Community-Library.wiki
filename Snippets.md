@@ -734,3 +734,51 @@ dll_func :: () #foreign dll;
 
 dll :: #foreign_library "dll";
 ```
+
+### Object-oriented with macros
+
+The following is not to be recommended but here's a proof of the flexibility
+of the metaprogramming.
+
+```odin
+#import "Basic";
+#import "Program_Print";
+#import "Compiler";
+
+INJECT_OOP :: (callerCode : Code) -> string {
+    nodes := compiler_get_nodes(callerCode);
+
+    builder : String_Builder;
+
+    assert(nodes.kind == .PROCEDURE_CALL);
+    procedureExpression := (cast(*Code_Procedure_Call) nodes).procedure_expression;
+    assert(procedureExpression.kind == .BINARY_OPERATOR);
+    print_to_builder(*builder, "using this := *`");
+    print_expression(*builder, (cast(*Code_Binary_Operator) procedureExpression).left);
+    print_to_builder(*builder, ";");
+
+    return builder_to_string(*builder);
+}
+
+Object :: struct {
+    field : int;
+
+    setField :: (value : int, callerCode := #caller_code) #expand {
+        #insert #run INJECT_OOP(callerCode);
+        if value < 10 then return;
+        field = value;
+        // Or this.field = value; (or whatever using "this").
+    }
+}
+
+main :: () {
+    object : Object;
+    print("%\n", object);
+
+    object.setField(42);
+    print("%\n", object);
+
+    object.setField(84);
+    print("%\n", object);
+}
+```
