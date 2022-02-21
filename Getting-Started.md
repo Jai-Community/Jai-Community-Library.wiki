@@ -796,6 +796,8 @@ Functions can take multiple arguments and return multiple values. Unlike languag
 function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
   // write function code here.
 }
+
+ret1, ret2 := function(arg1=1, arg2=2, arg3=3);
 ```
 Functions can be overloaded with several definitions for the same function name. The functions must differ from each other by the types and/or the number of arguments passed into it.
 ```
