@@ -77,6 +77,7 @@
       15. [Adding Import Path](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#adding-import-path-to-compiler)
       16. [Relative Pointer-Based Strings](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#using-relative-pointer-based-strings)
       17. [Bake Structs](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#bake-structs)
+      18. [Check if Variable on Stack](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#detect-if-variable-is-on-stack)
    2. [More Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#more-advanced-snippets)
       1. [Tagged Union](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#tagged-union)
       2. [`BLSR` Reset Lowest Set Bit](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#blsr---reset-lowest-set-bit)
