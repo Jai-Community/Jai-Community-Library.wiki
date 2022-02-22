@@ -17,6 +17,21 @@ function :: () -> void {
 ```
 `void` can also be used as a polymorphic type in e.g. `f :: ($T: Type) -> T { x: T; return x; }` as `T`: `f(void)`
 
+### void as a struct member
+`void` can be used as struct members. This allows you to put notes on struct members that do not take up space, or serve as markers for a `#place` directive.
+
+```
+Object :: struct {
+  member: void; @notes
+  #place member;
+  x: float;
+  #place member;
+  y: float;
+  #place member;
+  z: float;
+}
+```
+
 ## Operator Overloading
 Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
 
