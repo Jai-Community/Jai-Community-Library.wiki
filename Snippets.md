@@ -2,25 +2,6 @@
 
 This is a collection of small code-examples and snippets that might be useful in your development.
 
-## Naming `#import`
-
-You can name modules that are imported, e.g.
-```
-Math :: #import "Math";
-```
-This way you can name-space functions, e.g.
-```
-y := Math.sqrt(2.0);
-```
-which can be helpful for naming functions, so in this example, you define
-```
-// in Math module
-sqrt :: (x: float64) -> float64 {...} 
-// instead of
-math_sqrt :: (x: float64) -> float64 {...}
-```
-
-
 ## println
 Missing the `println` command? Just use
 ```
