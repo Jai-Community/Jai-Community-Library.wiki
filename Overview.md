@@ -24,7 +24,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Compiler code is proprietary, but Jonathan intends to open-source later
 * Compiler was programmed in 87,000 lines of C++ code
 * Jonathan Blow will not be self-hosting the compiler in the near future
-* Compiler is multi-threaded
+* Multi-threaded Job System Compiler, Lexing and Parsing Parallelized
 * Hand-written recursive descent top-down parser
 * Compiler front-end is primarily written by Jonathan Blow
 * Compiler has its own internal byte-code
