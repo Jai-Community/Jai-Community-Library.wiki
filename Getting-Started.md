@@ -218,7 +218,7 @@ string.
 
 ### Strings as boolean values
 
-Strings implicitly cast to boolean values that can be then used in if statements. if `str` is true, then `str` has charaters in it. If `str` is false, `str` is the empty string.
+Strings implicitly cast to boolean values that can be then used in if statements. If `str` has characters in it, then the automatic cast to `boolean` is `true`. Otherwise if `str` is an empty string, it is `false`.
 ```
 str : string = "Hello.";
 if str {
