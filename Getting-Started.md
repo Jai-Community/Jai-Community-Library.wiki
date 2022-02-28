@@ -66,20 +66,10 @@ Think of _loading_ a file as pasting the code directly into the calling file: If
 then all (exported) functions/structs/globals of `file_a` will be available in `file_b` and vice versa.
 
 ### Named `#import`
-You can name modules that are imported, e.g.
+You can name modules that are imported. A named `#import` allows you to namespace function. This allows you to resolve namespace collusions in code.
 ```
 Math :: #import "Math";
-```
-This way you can name-space functions, e.g.
-```
 y := Math.sqrt(2.0);
-```
-which can be helpful for naming functions, so in this example, you define
-```
-// in Math module
-sqrt :: (x: float64) -> float64 {...} 
-// instead of
-math_sqrt :: (x: float64) -> float64 {...}
 ```
 
 ## Variables, constants, and types
