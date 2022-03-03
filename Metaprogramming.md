@@ -38,7 +38,32 @@ unroll_for_loop(0, 10, #code {
 ```
 
 ### `#insert_internal` directive
-`#insert_internal` directive functions exactly like `#insert`, except it also allows code to access variables in the local scope.
+`#insert_internal` directive functions exactly like `#insert`, except it also allows code to access variables in the local scope. Here is an example that uses `#insert_internal` to insert a comparison code into a bubble sort. The inserted code acts like a comparison function, except without the drawbacks of function pointer callback performance cost.
+
+```
+arr: [10] int;
+for i: 0..9 
+  arr[i] = random_get() % 100;
+bubble_sort(arr, #code (a < b));
+print("%\n", arr);
+
+bubble_sort :: (arr: [] $T, compare_code: Code) #expand {
+  while true {
+    TF := true;
+    for i: 1..arr.count-1 {
+      a := arr[i-1];
+      b := arr[i];
+      if !(#insert_internal compare_code) {
+        t := arr[i];
+        arr[i] = arr[i-1];
+        arr[i-1] = t;
+        TF = false;
+      }
+    }
+    if TF break;
+  }
+}
+```
 
 ### `#run` directive
 The `#run` directive is used to perform compile time execution and metaprogramming. If you want to run a function at compile time, type in `#run function();` to run a function named `function` at compile time. Compile time execution runs the code in an interpreted bytecode mode.  Any snippet of code can be run at compile-time, from a video playing sound, to a metaprogram that grabs compile information from a build server then compiles to code, to just about anything limited by your imagination.
