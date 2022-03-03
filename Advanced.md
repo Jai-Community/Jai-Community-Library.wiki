@@ -807,6 +807,14 @@ Object :: struct {member: int} #align 64 // This has NO effect on the struct.
 ```
 This will compile, but `#align` will have no effect on the code.
 
+A global variable can be made cache aligned by applying the `#align 64` directive, just like aligning object member fields.
+```
+global_var: [100] int #align 64; // makes the global variable 64-bit cache aligned
+
+assert(cast(int)(*global_var) % 64 == 0); 
+```
+
+
 To align the base of the struct to a particular alignment, you can change the `alignment` parameter on the `New` heap allocation function so that the struct can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
 ```
 // perform heap allocation that is 64-bit aligned
