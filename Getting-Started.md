@@ -436,6 +436,10 @@ Jai supports multi-dimensional static arrays. Multi-dimensional static arrays ca
 a: [4][4] float;    // 2D static array
 b: [4][4][4] float; // 3D static array
 ```
+Multi-dimenional arrays can be initialized using the following syntax:
+```
+array: [2][2] int = .[int.[1,0], int.[0,3]];
+```
 
 ### Heap-allocated arrays
 
