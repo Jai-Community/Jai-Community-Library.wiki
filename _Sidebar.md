@@ -83,6 +83,7 @@
    22. [Interface/Trait](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#interfacetrait)
    23. [Writing & Loading dynamic libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#writing-and-loading-dynamic-libraries)
    24. [OO with Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#object-oriented-with-macros)
+   25. [Parent Type from Inner](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#recover-parent-type-of-inner-type)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
