@@ -48,7 +48,7 @@
 ### **Physics**
    * [Box2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
 ### **Artificial Intelligence**
-   * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine + GUI
+   * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine using Efficiently Updatable Neural Networks with User Interface
 
 # Example code
 
@@ -84,5 +84,6 @@
  * [Modern x64 Assembly: Beginning Assembly Programming](https://www.youtube.com/watch?v=rxsBghsrvpI&list=PLKK11Ligqitg9MOX3-0tFT1Rmh3uJp7kA)
  * [x86 and amd64 instruction reference](https://www.felixcloutier.com/x86/index.html)
  * [Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#)
+ * [Godbolt, Compiler Explorer](https://godbolt.org/)
  * [Learn OpenGL](https://learnopengl.com/)
  * [LLVM](https://llvm.org/)
