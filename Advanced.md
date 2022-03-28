@@ -903,6 +903,8 @@ byte_swap :: (input: s64) -> s64 {
 ### Assembly Memory Operands
 In x86, there are several memory operands with the format `base + index * scale + displacement`. Just like in a traditional assembly, you can indicate a memory operand by wrapping it with brackets `[]`. The ordering of the expression is rigid, and must be in the order `base + index * scale + displacement`. You cannot place the displacement first, or the base second, etc. This reduces ambiguity and confusion when fields can be ambiguous identifiers.
 
+The `scale` is limited to the number literals `8`, `4`, `2`.
+
 In this example, we demonstrate loading memory into registers.
 ```
 array: [32] u8;
