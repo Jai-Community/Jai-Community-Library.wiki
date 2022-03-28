@@ -876,6 +876,10 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
 `gpr` stands for general purpose register.
 
+`gpr.a` means that the gpr must be pinned to the register `a` (e.g. `EAX === a`)
+
+`mem` means the operation must be a memory operand (e.g. lea.q [EAX], rax)
+
 `str` stands for stack register, this is used by the fpu and mmx instructions.
 
 `vec` stands for a vector type. This is used for manipulating SIMD instructions
