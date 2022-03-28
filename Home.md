@@ -9,11 +9,11 @@ If you are a Jai beta user and want to contribute, ask for an invite in the Jai 
 The [awesome-jai](https://github.com/smari/awesome-jai) repository collected resources regarding Jai up to now.
 This Wiki will continue the effort.
 
-Currently only members of the Jai-beta have writing access.
+Only members of the Jai-beta have writing access.
 
-# Structure
+# Table of Contents
 
-This is still in motion, but for now there are the following chapters:
+Chapters:
 
 0. [Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
 1. [Overview](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview)
