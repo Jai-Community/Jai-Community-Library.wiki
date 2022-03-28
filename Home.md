@@ -13,8 +13,6 @@ Only members of the Jai-beta have writing access.
 
 # Table of Contents
 
-Chapters:
-
 0. [Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
 1. [Overview](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview)
    1. [History](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#history)
