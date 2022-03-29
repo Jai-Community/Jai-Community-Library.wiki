@@ -865,7 +865,7 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 `.z` is the AVX512F is in the feature set, zmmword (512-bit)
 
 ### List of All the Assembly Instructions
-Here is a list of all possible assembly instructions supported: https://www.felixcloutier.com/x86/index.html
+Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible assembly instructions supported: https://www.felixcloutier.com/x86/index.html
 Note: This list is based on the my best knowledge. This list could possibly be incorrect, but as far as I know, this is a correct list.
 
 ### Current Assembly Limitations
@@ -876,7 +876,9 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
 `gpr` stands for general purpose register.
 
-`gpr.a` means that the gpr must be pinned to the register `a` (e.g. `EAX === a`)
+`gpr.a` means that the gpr must be pinned to the register `a` (e.g. `EAX: gpr === a`)
+
+`imm8` is an 8 bit immediate
 
 `mem` means the operation must be a memory operand (e.g. lea.q [EAX], rax)
 
@@ -885,6 +887,10 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 `vec` stands for a vector type. This is used for manipulating SIMD instructions
 
 `omr` stands for op-mask register, only available with AVX512
+
+
+### Register Allocation
+In inline assmebly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
 
 ### Pinning a variable to a register
 The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15.
@@ -897,6 +903,17 @@ byte_swap :: (input: s64) -> s64 {
      bswap.q result;
   }
   return result;
+}
+```
+In the following example below, the multiply requires the `d` register and the `a` register for the multiply instruction. To do `z = x * y;`, pin the `x` value to register `a`, followed by pinning the `z` value to register `d`.
+```
+x: u64 = 197589578578;
+y: u64 = 895173299817;
+z: u64 = ---;
+#asm {
+   x === a; // We pin the high level var 'x' to gpr 'a' as required by mul.
+   z === d; // We pin the high level var 'z' to gpr 'd' as required by mul.
+   mul z, x, y;
 }
 ```
 
