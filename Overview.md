@@ -52,7 +52,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Struct of Arrays supported through `#insert` directives.
 * Context based allocation and Temporary Storage
 * Basic multi-threading support (threads, mutexes)
-* Inline Assembly
+* Inline Assembly with `AVX`, `AVX2`, `AVX512` SIMD instructions support
 * Lambda Expressions (no closures)
 * Notes (similar to Java annotations)
 
