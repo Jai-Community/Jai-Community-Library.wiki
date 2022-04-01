@@ -947,3 +947,68 @@ B :: struct {
     print("b: %, %\nb_cast: %, %\n", b, <<b, b_cast, <<b_cast);
 }
 ```
+
+## Optional
+
+This type allows to either have an "valid" value or a "invalid" value, either given by a `sentinel` value (e.g. `-1` for integers), or `void`.
+
+```
+Optional :: struct (Value: Type, sentinel: $Sentinel = void) {
+
+    uses_sentinel :: type_of(sentinel) != type_of(void);
+
+    #if uses_sentinel {
+        internal_value: Value = sentinel;
+    } else {
+        #assert sentinel == void;
+        internal_value: Value = ---;
+        is_valid: bool;
+    }
+
+}
+
+is_valid :: (using optional: Optional) -> bool {
+    #if uses_sentinel {
+        return internal_value != sentinel;
+    } else {
+        return is_valid;
+    }
+}
+
+get :: (optional: Optional) -> value: optional.Value, is_valid: bool #must {
+    return optional.internal_value, is_valid(optional);
+}
+
+set :: (using optional: *Optional, value: optional.Value) {
+    internal_value = value;
+    #if !uses_sentinel {
+        is_valid = true;
+    }
+}
+
+clear :: (using optional: *Optional) {
+    #if uses_sentinel {
+        internal_value = sentinel;
+    } else {
+        is_valid = false;
+    }
+}
+
+some :: (value: $Value, $sentinel: $Sentinel = void) -> Optional(Value, sentinel) {
+    optional: Optional(Value, sentinel);
+    set(*optional, value);
+    return optional;
+}
+
+none :: ($type: Type, $sentinel: $Sentinel = void) -> Optional(type, sentinel) {
+    return Optional(type, sentinel).{};
+}
+
+operator == :: (lhs: Optional, rhs: type_of(lhs)) -> bool {
+    #if uses_sentinel {
+        return lhs.internal_value == rhs.internal_value;
+    } else {
+        return lhs.is_valid == rhs.is_valid && (!lhs.is_valid || lhs.internal_value == rhs.internal_value);
+    }
+}
+```
