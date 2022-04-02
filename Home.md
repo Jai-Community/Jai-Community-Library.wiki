@@ -98,6 +98,7 @@ Only members of the Jai-beta have writing access.
    24. [OO with Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#object-oriented-with-macros)
    25. [Parent Type from Inner](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#recover-parent-type-of-inner-type)
    26. [Optional](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#optional)
+   27. [Broadcaster](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#broadcaster--eventbus)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
