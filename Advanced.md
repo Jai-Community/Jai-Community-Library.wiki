@@ -822,7 +822,7 @@ object := New(Object, alignment=64);
 ```
 
 ## Inline Assembly
-Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, the x64 platform is supported, but there are still a lot of holes in the x64 assembly instructions support.
+Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, only the x64 platform is supported. Assembly language is mainly used to generate custom CPU instructions, support SIMD, or take explicit control over the code generation when the compiler is not optimizing the code correctly. Inline assembly does not support jumping, branching, NOP, or calling functions. Use the high level constructs of Jai in order to do looping and branching.
 
 Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
 
@@ -864,12 +864,12 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 
 `.z` is the AVX512F is in the feature set, zmmword (512-bit)
 
+### Assembly Limitations
+There are no `goto`, `jump`, `nop`, or `call` instructions. You cannot call a function in the middle of an assembly block. Looping and branching can only be implemented through typical `while`, `if`, and `for` loops.
+
 ### List of All the Assembly Instructions
 Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible assembly instructions supported: https://www.felixcloutier.com/x86/index.html
 Note: This list is based on the my best knowledge. This list could possibly be incorrect, but as far as I know, this is a correct list.
-
-### Current Assembly Limitations
-There are no `goto` and no `jump` instructions in the current assembly. There are no `call` instructions, and you cannot call a function in the middle of an assembly block. There is no `nop` instruction in the inline assembly.
 
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
