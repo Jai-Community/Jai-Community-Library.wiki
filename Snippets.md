@@ -1,6 +1,8 @@
 # Snippets
 
-This is a collection of small code-examples and snippets that might be useful in your development.
+This is a miscellaneous collection of code-examples and snippets that might be useful in your development.
+
+> TODO: This section is a bit messy, and can be better organized into categories.
 
 ## println
 Missing the `println` command? Just use
