@@ -100,6 +100,7 @@ Only members of the Jai-beta have writing access.
    25. [Parent Type from Inner](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#recover-parent-type-of-inner-type)
    26. [Optional](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#optional)
    27. [Broadcaster](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#broadcaster--eventbus)
+   28. [Macro Pointer Cast](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#macro-cast-to-derived-function-overload)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
