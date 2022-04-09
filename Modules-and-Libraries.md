@@ -358,8 +358,9 @@ main :: () {
 ```
 
 ## Machine X64
-### Prefetch
 This module contains useful routines for 64-bit x86 computer architecture machines.
+
+### Prefetch
 ```
 prefetch :: (pointer: *void, $hint: Prefetch_Hint);
 ```
