@@ -371,16 +371,18 @@ The `prefetch` hint specifies where to `prefetch` the data to. The `prefetch` hi
 * `NTA` prefetches data into non-temporal cache structure and into a location close to the processor, minimizing cache pollution.
 
 Here is an example use case for prefetching:
-
+### Prefetch
 ```
 prefetch(array.data, Prefetch_Hint.T0);
 ```
 
+### Memory Fence
 ```
 mfence :: ();
 ```
 This instruction does memory fencing. Memory fence performs a serializing operation on all load-from-memory and store-to-memory instructions that were issued prior the `mfence` instruction. This serializing operation guarantees that every load and store instruction that precedes in program order the `mfence` instruction is globally visible before any load or store instruction that follows the `mfence` instruction is globally visible. 
 
+### Pause
 ```
 pause :: ();
 ```
