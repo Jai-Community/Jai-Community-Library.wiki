@@ -358,6 +358,7 @@ main :: () {
 ```
 
 ## Machine X64
+### Prefetch
 This module contains useful routines for 64-bit x86 computer architecture machines.
 ```
 prefetch :: (pointer: *void, $hint: Prefetch_Hint);
@@ -371,7 +372,6 @@ The `prefetch` hint specifies where to `prefetch` the data to. The `prefetch` hi
 * `NTA` prefetches data into non-temporal cache structure and into a location close to the processor, minimizing cache pollution.
 
 Here is an example use case for prefetching:
-### Prefetch
 ```
 prefetch(array.data, Prefetch_Hint.T0);
 ```
