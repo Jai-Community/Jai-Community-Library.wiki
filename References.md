@@ -39,6 +39,7 @@
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
+   * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
