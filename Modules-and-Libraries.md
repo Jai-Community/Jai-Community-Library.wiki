@@ -58,6 +58,13 @@ i := 0xFF;
 print("i = %\n", formatInt(i, base=16)); // prints out the number in hexadecimal
 ```
 
+### Assert
+`assert` is used as a check for if a certain condition true within the code. If an `assert` fails, it causes the program to print out an error message, print out a stack trace to help you diagnose a problem with your program, and kills your process. If the `ENABLE_ASSERT` parameter is set to false, assertions will be removed from the program.
+
+```
+assert :: inline (arg: bool, message := "", args: .. Any, loc := #caller_location);
+```
+
 ### Heap Allocation Routines
 
 The following are the heap allocation routines found inside the Jai `Basic` module. By default, they function basically the same as in C or C++; when you allocate, you also need to free. `alloc` in Jai is the same as `malloc` in C. `alloc` returns a pointer to uninitialized memory. `New` in Jai is the same as `new` in C++.
