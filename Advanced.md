@@ -369,20 +369,23 @@ The `#modify` compiler directive lets one put a block of code that is executed a
 Here is an example for how to use `#modify`.
 
 ```
-function :: (x: $T)
-#modify {
-  using Type_Info_Tag;
-  if T.type != INTEGER {
-    print("$T must be an integer!\n");
-    T = null;
-  }
+do_something :: (T: Type) -> bool {
+    type_info := cast(*Type_Info) T;
+    if type_info.type == .INTEGER  return true;
+    if type_info.type == .ENUM     return true;
+    if type_info.type == .POINTER  return true;
+    return false;
 }
-{  // rest of the function
 
+
+function :: (dest: *$T, value: T)
+#modify { return do_something(T); }
+{
+    
 }
 ```
 
-In the example above, setting `T = null` tells the compiler that `$T` must be an integer type or it will be a compile-time error.
+In the example above, returning `false` generates a compile-time error, while returning `true` tells the compiler that `$T` is a type that will be accepted at compile-time.
 
 ## Context 
 
