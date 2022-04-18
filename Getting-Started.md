@@ -154,6 +154,8 @@ Additionally, it has a number of bitwise operators:
  * `>>>` - rotate right
  * `~` - bitwise NOT (one's complement) (unary) 
 
+The bitwise operators perform an arithmetic shift, following C's rules regarding bitwise operators.
+
 Bitwise AND compares the respective bits between two numbers together. If both respective bits are 1, then the output is 1. If either respective bits are 0, then the output is zero.
 ```
   11001100
