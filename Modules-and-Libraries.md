@@ -114,6 +114,12 @@ init_string_builder :: (builder: *String_Builder, buffer_size := -1)
 This function initializes the `String Builder` .
 
 ```
+builder: String_Builder;
+builder.allocator = temp;
+```
+This line of code sets the `String_Builder`'s allocator to whatever context allocator one wants. In this case, we set it to the temporary allocator.
+
+```
 free_buffers :: (builder: *String_Builder)
 ```
 This function deallocates the `String Builder` memory.
