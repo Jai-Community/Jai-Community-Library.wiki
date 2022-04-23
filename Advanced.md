@@ -416,9 +416,6 @@ If you want to add something to your context, you use the `#add_context` compile
 ```
 
 ## Modules
-### Included modules
-
-TODO.
 
 ### External libraries
 
