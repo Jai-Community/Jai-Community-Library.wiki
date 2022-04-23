@@ -10,6 +10,11 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * The compiler expanded to around 50,000 lines of code after adding the LLVM backend, macros, operator overloading, multiple return values, unions, etc.
 * The compiler jumped to around 75,000 lines of code after adding inline assembly support
 
+### Licensing
+* Compiler is currently proprietary, and the compiler should not be distributed to anyone outside of beta testers
+* When compiler source code is released, it will have a permissive software license (e.g. BSD or MIT license)
+* Licensing to prevent `embrace, extend, extinguish` tactics of companies
+
 ### Current State
 * Possible language syntax rewrite in the future
 * Most of language features nailed down, adding minor improvements
