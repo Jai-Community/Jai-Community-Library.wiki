@@ -1326,6 +1326,14 @@ var := A|B|C|D;
 print("%\n", var); // wil print out "A|B|C|D"
 ```
 
+You can assign enum flags in the following ways:
+```
+f: flags = flags.A | .B;
+f: flags = .A;
+f: flags = 1; // numbers
+f: flags = flags.A + 1;
+```
+
 ### Using on structs, unions, and enums
 Jai allows `using` keyword on `structs`, `unions`, and `enums`, importing the members into that particular scope.
 
