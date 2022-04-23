@@ -402,7 +402,7 @@ pause :: ();
 ```
 The PAUSE instruction will de-pipeline memory reads, so that the pipeline is not filled with speculative CMP instructions.
 
-### Process
+## Process
 This module deals with starting processes from within a process. It handles some basic read/write between a parent and child process, but does not do much that is complex.
 
 ```
