@@ -1,4 +1,4 @@
-This is a basic summary of the Jai Programming Language history, compiler internals, and language features. This section answers basic questions like: What is Jai about? Why should I use Jai? Who is this programming language for?
+This is a basic summary of the Jai Programming Language history, compiler internals, and language features.
 
 ### History
 * Jonathan Blow started working on the compiler in 2014 as a C++ replacement
