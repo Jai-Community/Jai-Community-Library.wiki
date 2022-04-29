@@ -285,3 +285,6 @@ function :: (array: [$N] int) {
 
 [Polymorphic Procedures, part 2](https://www.youtube.com/watch?v=7Fsy2WaxLOY&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&index=13)
 * `#body_text` has been removed from the language. Use `#insert` directives.
+
+[Demo: Operator Overloading](https://www.youtube.com/watch?v=cpPsfcxP4lg)
+* Procedures can no longer be called using `a 'cross' b`. This feature has been removed.
