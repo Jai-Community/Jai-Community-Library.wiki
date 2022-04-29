@@ -260,9 +260,6 @@ The LLVM backend options contains many compiler options for optimizing code, tur
 ```
 The `-O3`, `-O2`, `-O1` optimization levels for LLVM can be changed by setting the `code_gen_optimization_level` field to 3, 2, 1 respectively. For example, `target_options.llvm_options.code_gen_optimization_level = 2` will set the LLVM options to `-O2`.
 
-Debug Options can be passed directly to LLVM's `cl::ParseCommandLineOptions()` function through
-the field `debug_options`.
-
 A more comprehensive set of compiler options and details can be found under `Compiler.jai`.
 
 ## Compiler message loop
