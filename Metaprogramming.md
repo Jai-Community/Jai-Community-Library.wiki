@@ -142,6 +142,27 @@ When a program is compiled, `#run` directives can access and modify globals. By 
 print("%\n", array); // at runtime, array = [1,2,3,4] with the #no_reset directive
 ```
 
+## `#placeholder` directive
+
+`#placeholder` marks an identifier as defined by the metaprogram. This can be used to hint the compiler that the identifier is being generated in a compile time metaprogram.
+```
+// jai first.jai -- SOA
+main :: () {
+   print("Var is %, is a constant? %\n", Var, is_constant(Var));
+}
+
+#placeholder Var;
+
+#run {
+   #import "Compiler";
+   options := get_build_options();
+
+   add_build_string("Var :: true;");
+}
+
+#import "Basic";
+```
+
 ## Default metaprogram
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
