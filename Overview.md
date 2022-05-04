@@ -61,6 +61,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Inline Assembly with `AVX`, `AVX2`, `AVX512` SIMD instructions support
 * Lambda Expressions (no closures)
 * Notes (similar to Java annotations)
+* Pointer auto-dereferencing
 
 ### What will NOT be in Jai
 * No Makefiles
