@@ -876,7 +876,7 @@ funct :: (a: int = 0) {
 
 }
 
-f(); // a is passed 0
+funct(); // a is passed 0
 ```
 If a default parameter is used, parameters following `a` need to be explicitly passed to `a`.
 ```
@@ -1161,7 +1161,7 @@ bob.location.x = 64.14;
 bob.location.y = -21.92;
 print("% is aged % and is currently at %\n", bob.name, bob.age, bob.location);
 ```
-You'll notice here that location, which is of type `Vector2`, is also a structure. `Vector2` is one of Jai's many built in vector types.
+You'll notice here that location, which is of type `Vector2`, is also a structure. `Vector2` is a vector that is part of the Jai `Math` module.
 
 It's worth noting that unlike C/C++, when you have a pointer to a structure, you don't need special syntax to dereference properties. The same `.` notation just works:
 ```
