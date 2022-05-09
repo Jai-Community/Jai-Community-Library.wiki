@@ -1354,12 +1354,12 @@ Enum :: enum {
 }
 
 using Enum;
-e := .A;
+e := A;
 if e == {
-case .A; print("e=A\n");
-case .B; print("e=B\n");
-case .C; print("e=C\n");
-case .D; print("e=D\n");
+case A; print("e=A\n");
+case B; print("e=B\n");
+case C; print("e=C\n");
+case D; print("e=D\n");
 }
 ```
 `using` can used on structs to do a C++ inheritance-like feature. By putting `using a: A;` on the `B` struct, `B` can implicitly cast to `A` as follows:
