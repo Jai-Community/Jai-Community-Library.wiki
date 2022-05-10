@@ -142,7 +142,7 @@ When a program is compiled, `#run` directives can access and modify globals. By 
 print("%\n", array); // at runtime, array = [1,2,3,4] with the #no_reset directive
 ```
 
-## `#placeholder` directive
+### `#placeholder` directive
 
 `#placeholder` marks an identifier as defined by the metaprogram. This can be used to hint the compiler that the identifier is being generated in a compile time metaprogram.
 ```
