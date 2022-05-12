@@ -41,6 +41,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
+   * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
