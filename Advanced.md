@@ -888,6 +888,24 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
 `omr` stands for op-mask register, only available with AVX512
 
+Here are some valid assembly language syntax declaration examples:
+```
+#asm {
+  var: gpr; // declared a general purpose register named 'var'
+  mov var, 1; // assign var = 1
+}
+
+#asm {
+  // declared a general purpose register named 'var', and mov 1 into it
+  mov var: gpr, 1; // assign var = 1
+}
+
+#asm {
+  // implicitly declare 'var' without specifying the type
+  mov var:, 1;
+}
+```
+
 
 ### Register Allocation
 In inline assmebly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
