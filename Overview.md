@@ -188,16 +188,16 @@ Both support operator overloading.
 
 ## Differences
 ### Mutable Variables
-Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `x: mut int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
+Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `mut x: int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
 
 ### Borrow Checker
-Rust is a "big idea" language that uses static compile-time formal verification in an attempt to prevent all bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
+Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
 
 ### Unsafe
-Rust allows programmers to deliberately turn off the borrow checker to temporarily bend the rules in order to do what you want. Jai does not have this feature, since Jai encourages context-based allocation and temporary storage.
+Rust allows programmers to deliberately turn off some safety features to temporarily bend the rules in order to do what you want. To deliberately turn off some safety features, you need to mark up and liter the code with `unsafe` blocks. This method can be terrible when producing software such as video games, in which you may need to mark up large amounts of your program as unsafe and throw out a large portion of Rust safety features. Jai does not have this feature, since Jai encourages context-based allocation and temporary storage.
 
 ### Pointers
-Rust allows pointers, but only in unsafe blocks or only when using smart pointers or reference counted pointers. Jai follows the C pointer model which allows pointers all the time.
+Rust allows raw pointers, but only in unsafe blocks or only when using smart pointers or reference counted pointers. Jai follows the C pointer model which allows pointers all the time.
 
 ### Package Manager
 Cargo is the package manager for Rust. Jai does not have a package manager.
