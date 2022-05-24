@@ -1058,3 +1058,28 @@ print("a=%\n", a);
 print("b=%\n", b);
 print("c=%\n", c);
 ```
+
+## Deprecated
+You can mark up a function using the keyword `deprecated`. Here is an example use case:
+```
+old_function :: () #deprecated {
+
+}
+```
+If `old_function` is called anywhere in code, the compiler will generate a `deprecated` warning.
+
+### Adding messages to deprecated functions
+You can add string messages after deprecated procedures as warnings to tell someone to use a different procedure or different set of instructions to accomplish what you want.
+
+```
+old_function :: () #deprecated "please use the new_function :: () instead" {
+
+}
+
+new_function :: () {
+
+}
+```
+
+
+
