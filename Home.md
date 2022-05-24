@@ -63,6 +63,7 @@ Only members of the Jai-beta have writing access.
    9. [Running Tests](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#running-tests)
    10. [Enforcing House Rules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#enforcing-house-rules)
    11. [Generating and Using LLVM Bitcode](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#generating-and-using-llvm-bitcode)
+   12. [Deprecated](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#deprecated)
 5. [Modules and Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries)
    1. [Preload](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#preload)
    2. [Basic](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#basic)
