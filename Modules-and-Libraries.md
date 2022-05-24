@@ -18,6 +18,14 @@ args := get_command_line_arguments();
 ```
 
 ## Basic
+This module contains the "basic" things you probably want in a program. This module is a bit arbitrary in what is put in here. This module will not contain heavyweight libraries such as graphics or GUIs. Here is a brief summary of what can be found in here:
+* print functions
+* assert
+* heap allocation routines
+* exit
+* String Builder
+* time routines
+
 
 ### Print
 The `print` function is defined in `modules/Basic`, and is used to write strings directly to standard output or console.
@@ -150,6 +158,8 @@ builder_to_string :: (builder: *String_Builder, allocator := context.allocator, 
 Takes the `String_Builder` contents and returns a string.
 
 ## Array
+This module contains ways to manipulate `arrays`, and especially dynamically allocated arrays.
+
 ```
 array_copy :: (array: [] $T) -> [] T;
 ```
@@ -204,6 +214,8 @@ if TF {
 ```
 
 ## String
+This module contains string manipulation routines.
+
 ```
 compare :: (a: string, b: string) -> int
 ```
@@ -240,7 +252,7 @@ Checks if the two strings are equal given no case sensitivity.
 ## Time
 
 ## Random
-
+This module deals with random number generation.
 ```
 random_seed :: (new_seed: u32)
 ```
@@ -262,6 +274,7 @@ random_get :: () -> u32
 Returns a 32 bit unsigned integer. This is a random number between 0 and 4,294,967,295.
 
 ## Math
+This module deals with mathematical operations, such as multiplying `2x2`, `3x3`, and `4x4` matrices, with an emphasis on game programming related math.
 
 Here is a list of scalar constants. A lot of these constants are self-explainatory based on the name.
 ```
