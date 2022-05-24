@@ -231,19 +231,6 @@ defer file_close(*file);
 
 ```
 
-## Adding messages to deprecated functions
-You can add string messages after deprecated procedures as warnings to tell someone to use a different procedure or different set of instructions to accomplish what you want.
-
-```
-old_function :: () #deprecated "please use the new_function :: () instead" {
-
-}
-
-new_function :: () {
-
-}
-```
-
 ## Adding Import Path to Compiler
 
 If you want to import custom modules in another directory than the compiler modules:
@@ -256,7 +243,6 @@ Basic.array_add(*import_path, "/my/own/path/modules");
 options.import_path = import_path;
 Compiler.set_build_options(options, workspace);
 ```
-
 
 ## Using relative pointer-based strings
 
