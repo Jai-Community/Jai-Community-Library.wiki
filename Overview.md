@@ -18,7 +18,6 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### Current State
 * Possible language syntax rewrite in the future
 * Most of language features nailed down, adding minor improvements
-* Working on compiler robustness, inline assembly, compiler optimization, and optimizing compilation speed
 * Language will be ready when Jonathan Blow releases Sokoban
 
 ### Performance
