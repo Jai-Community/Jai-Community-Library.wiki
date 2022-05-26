@@ -5,7 +5,8 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Jonathan Blow is creating a 3D `Sokoban` video game (still in development) to test the robustness and usability of Jai
 * `Sokoban` is a 3D game around 250,000 lines of Jai code
 * The closed beta started around January 2020
-* After 1 year, the beta is over 100 members
+* During the 1st year, the beta grew to over 100 members
+* The beta is currently around over 200 members
 * The compiler was around 10,000 lines of code in the initial stages of 2014
 * The compiler expanded to around 50,000 lines of code after adding the LLVM backend, macros, operator overloading, multiple return values, unions, etc.
 * The compiler jumped to around 75,000 lines of code after adding inline assembly support
