@@ -25,6 +25,7 @@ This module contains the "basic" things you probably want in a program. This mod
 * exit
 * String Builder
 * time routines
+* sleep
 
 
 ### Print
@@ -64,6 +65,12 @@ print("v = %\n", formatStruct(v,
 
 i := 0xFF;
 print("i = %\n", formatInt(i, base=16)); // prints out the number in hexadecimal
+```
+
+### Sleep
+`sleep_milliseconds` puts the computer to sleep for `x` milliseconds.
+```
+sleep_milliseconds :: (milliseconds: u32);
 ```
 
 ### Assert
