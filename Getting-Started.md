@@ -846,6 +846,47 @@ function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
 
 ret1, ret2 := function(arg1=1, arg2=2, arg3=3);
 ```
+
+You can ignore some or all of the return values of a function with multiple return values, unless the return value is tagged with a `#must` directive. You can only get the return values in the order that you return the values, meaning in order to get the second returned value, you need to get the first value.
+
+```
+function :: () -> int, int, int {
+
+}
+
+a := function(); // get only the first value in the function
+a, b := function(); // get the first and second value in the function
+a, b, c := function(); // get all the return values.
+```
+
+### Named and default return values
+A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
+```
+function :: () -> a: int, b: int {
+  a: int = 100;
+  b: int = 200;
+  return a, b;
+}
+```
+
+Jai functions can have default return values. A default return value, similar to a default function argument, is a value provided in a function that is automatically assigned by the compiler if the caller of the function doesn’t provide a value. 
+```
+function :: (var: bool) -> a: int = 100, b: int = 200 {
+  if var == true then
+    return; // 100, 200 are automatically returned by default
+  else
+    return 1_000_000; //
+}
+
+a, b := function(true);
+print("(%, %)\n", a, b); // prints out '(100, 200)'
+
+a, b := function(false);
+print("(%, %)\n", a, b); // prints out '(1000000, 200)'
+
+```
+
+### Overloading
 Functions can be overloaded with several definitions for the same function name. The functions must differ from each other by the types and/or the number of arguments passed into it.
 ```
 function :: (x: int) {
