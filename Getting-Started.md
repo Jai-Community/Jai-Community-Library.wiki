@@ -1184,7 +1184,7 @@ print("factorial of 5 = %\n", x);
 
 ## Structures
 
-Frequently, you will need to represent something more complicated than a single number or text string, or a list of the same. Things in reality will tend to have multiple dimensions of conflicting types, such as a person who has a name, an age, a location, and a favorite animal. Using structures, we might define such a person like this:
+Frequently, you will need to represent something more complicated than a single number or text string, or a list of the same. Things in reality will tend to have multiple dimensions of different types, such as a person who has a name, an age, a location, and a favorite animal. Using structures, we might define such a person like this:
 ```
 Person :: struct {
     name            : string;
