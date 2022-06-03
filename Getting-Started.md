@@ -932,7 +932,7 @@ funct(b=8, c=0);
 A function can take variadic number of arguments, or a variable number of arguments into a function. Consider the `print` function inside the Basic module. Notice that it can take in either 1 argument, 2 arguments, or 3 arguments:
 ```
 #import "Basic";
-x, y, z, w := 0, 1, 2, 3, 4;
+x, y, z, w := 0, 1, 2, 3;
 print("Hello!\n"); //
 print("x=%\n", x);
 print("x=%, y=%, z=%, w=%\n", x, y, z, w);
