@@ -273,7 +273,7 @@ print :: (fmt: string, param: ..Any) {
 ```
 The print function takes in a variable number of type `Any` parameters at compile time, and the type information is available at runtime.
 
-The `Any` Type is a tuple of two values: the type info and the pointer to the value.
+The `Any` Type is a struct of two values: the type info and the pointer to the value.
 ```
 Any :: struct {
   type: *Type_Info;
