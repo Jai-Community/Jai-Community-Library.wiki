@@ -949,7 +949,7 @@ var_args(1,2,3,4,5,6,7);
 
 args := int.[1,2,3,4,5,6,7];
 var_args(..args);    // same as doing var_args(1,2,3,4,5,6,7);
-var_args(args=args); // same as doing var_args(1,2,3,4,5,6,7);
+var_args(args=..args); // same as doing var_args(1,2,3,4,5,6,7);
 ```
 In variadic functions, the variadic arguments are passed to the function as an array, and arrays can be passed to variadic functions by adding a `..` to the array identifier.
 
