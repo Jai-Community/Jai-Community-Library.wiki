@@ -657,14 +657,14 @@ It's worth noting that this will iterate from 1 to 10 _inclusive_, or, as mathem
 
 Often, rather than iterating over a sequence of numbers, you'll want to iterate over an array. Then you simply state the array name as the set. For instance:
 ```
-my_array := .[5, 10, 15, 20, 25, 30];
+my_array := u8.[5, 10, 15, 20, 25, 30];
 for my_array {
     print("We got a %\n", it);
 }
 ```
 In addition to `it`, Jai also defines `it_index` by default, which contains the index of the item.
 ```
-foods := .["Burek", "Pho", "Khachapuri", "Empanadas", "Jjajangmyeon"];
+foods := string.["Burek", "Pho", "Khachapuri", "Empanadas", "Jjajangmyeon"];
 print("Top five dishes:\n");
 for foods {
     print(" %. %\n", it_index, it);
