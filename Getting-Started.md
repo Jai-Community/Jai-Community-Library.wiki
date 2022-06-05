@@ -1347,7 +1347,7 @@ my_enum :: enum s16 { // This enum is a signed s16
 ```
 
 ### Enum Flags
-An enum flag is an enumerator where each individual bit is an individual flag value of true or false. The next value in an enum flag is bit shifted to the right rather than incremented as in enums.
+An enum flag is an enumerator where each individual bit is an individual flag value of true or false. The next value in an enum flag is bit shifted to the left rather than incremented as in enums.
 ```
 flags :: enum_flags u32 {
   A; // A = 0b00_01
