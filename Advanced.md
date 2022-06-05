@@ -89,8 +89,9 @@ print("o[0] = %\n", o[0]);
 Here is an example of using `operator *=`.
 ```
 operator *= :: (obj: *Obj, scalar: int) {
-  for *a : obj.array
+  for *a : obj.array {
     <<a *= scalar;
+  }
 }
 
 o : Obj;
