@@ -1435,7 +1435,7 @@ Types are a first class type in Jai. You can do the things with a type that you 
 
 ```
 var: Type = int;
-print("%\n", var); // prints "int". since var=int.
+print("%\n", var); // prints "s64". since var=int and int is a synonym for s64.
 var = Vec3;
 print("%\n", var); // print "Vec3", since var=Vec3.
 ```
@@ -1444,7 +1444,7 @@ You can compare types for equality. The type matches another type in cases when 
 ```
 var: Type = int;
 if var == int then {
-  print("var = %\n", var);
+  print("var = %\n", var); prints "var = s64"
 }
 ```
 
