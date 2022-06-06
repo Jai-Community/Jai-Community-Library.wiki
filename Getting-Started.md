@@ -682,7 +682,7 @@ for i: 0..5 {  // This for loop prints out 0, 1, 2 then breaks out of the loop
 In the example above, the for loop loops three times, printing out 0, 1, 2, then the break statement stops the iteration.
 
 The `break` statement can also be used to break out of an outer loop through the syntax: break `var`, where `var` is the variable
-name in the for loop. You can only `break` out of an outer `for` loop. You cannot break out of an outer `while` loop.
+name in the for loop. Here is the syntax for using `break` to `break` from an outer `for` loop.
 ```
 for i: 0..5 {  
   for j: 0..5 {
@@ -718,6 +718,25 @@ for i: 0..5 {
 }
 ```
 The example above prints out (0,0), (0,1), (0,2), (0,3)... (2,5), (4,0), (4,1), (4,2)...(5,5). The for-loop skips all the value pairs starting with a 3, since the continue skips all the instructions after the continue statement.
+
+### Breaking out of an outer `while` loop
+
+`break` and `continue` can also be used to modify the control flow of a `while` loop, not just a `for` loop. As you can see in the example below, `condition` is used to label a `while` loop. There is a nested loop inside of the outer loop. `break condition` is being used to break out of an outer `while` loop when the control flow is in the inner loop.
+```
+x := 0;
+while condition := x < 10 {
+  y := 0;
+  while y < 3 {
+    print("x=%, y=%\n", x, y);
+    y += 1;
+    if x > 3
+      break condition; // break out of an outer while loop
+  }
+
+  x += 1;
+}
+```
+
 
 ### `remove` statement
 The remove statement is used to remove an element from a dynamic array [..] without needing to rewrite the entire for loop into a while loop. The remove statement assumes an unordered remove, the remove swaps the current element that is being iterated on with the last element, and then removes the last element. The remove statement happens in constant time O(1).
