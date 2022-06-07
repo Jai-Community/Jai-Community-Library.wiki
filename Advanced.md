@@ -33,7 +33,7 @@ Object :: struct {
 ```
 
 ## Operator Overloading
-Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. 
+Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. Unlike C++, operator overloading in Jai does not have a concept of references.
 
 Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
 
@@ -103,6 +103,7 @@ o *= 100;
 
 `operator new` can **not** be overloaded. `New` in Jai is a regular function call, not a keyword built into the language. You can change the context of the `New` function, and that is the way you can change the allocator.
 
+`operator []=` can **not** be overloaded. There is only `operator []` that allows one to read from an object.
 
 ## Polymorphism
 
