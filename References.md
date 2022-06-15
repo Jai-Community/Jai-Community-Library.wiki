@@ -3,6 +3,7 @@ Libraries and Modules written by the Jai Beta Community.
 
 ### **GUI/UI**
    * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
+   * [XCB](https://github.com/Breush/lava-jai-bindings/tree/master/Xcb) - XCB bindings for linux windowing.
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [Im3d](https://github.com/ostef/jai-im3d) - Stefan's bindings for Im3d.
@@ -10,6 +11,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [Raylib-Jai](https://github.com/shiMusa/Raylib-Jai) - auto-generated bindings for Raylib 4
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
+   * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
+   * [ShaderC](https://github.com/Breush/lava-jai-bindings/tree/master/Shaderc) - To compile GLSL shaders into SPIR-V at runtime.
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
 ### **Networking**
@@ -42,6 +45,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
+   * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
