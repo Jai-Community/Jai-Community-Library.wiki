@@ -21,6 +21,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
+   * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
@@ -41,6 +42,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
+   * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
