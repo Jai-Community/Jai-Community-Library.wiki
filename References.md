@@ -17,6 +17,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
 ### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
+   * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings.
    * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library
    * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
@@ -25,6 +26,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
+   * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.
 ### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
 ### **File formats**
