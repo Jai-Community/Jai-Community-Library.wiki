@@ -980,6 +980,22 @@ When you make a block with assembly feature flag tagging, the compiler will erro
 }
 ```
 
+### Assembly Feature Flag Check
+`x86` does not have a single set of instructions. Rather, there are feature flags that tell someone whether or not a particular set of instructions is present or not. There is a helper function in `Machine_x64` module that helps you find out what instructions are available to you on a particular machine.
+
+```
+cpu_info := get_cpu_info();
+if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
+  #asm AVX2 {
+    // Here the pxor gets the 256-bit .y version, since that is the default operand size with AVX. In an AVX512
+    // block, the default operand size would be the 512-bit .z.
+    pxor v1:, v1, v1;
+  }
+} else {
+  // AVX2 is not available on this processor, we have to run our fallback path...
+}
+```
+
 ### Passing Registers through Macro Arguments
 Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
 ```
