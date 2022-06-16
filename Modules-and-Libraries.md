@@ -422,6 +422,21 @@ pause :: ();
 ```
 The PAUSE instruction will de-pipeline memory reads, so that the pipeline is not filled with speculative CMP instructions.
 
+### Get CPU Info and Check Feature
+These set of instructions get the CPU info and checks whether a particular assembly instruction is available.
+```
+cpu_info := get_cpu_info();
+if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
+  #asm AVX2 {
+    // Here the pxor gets the 256-bit .y version, since that is the default operand size with AVX. In an AVX512
+    // block, the default operand size would be the 512-bit .z.
+    pxor v1:, v1, v1;
+  }
+} else {
+  // AVX2 is not available on this processor, we have to run our fallback path...
+}
+```
+
 ## Process
 This module deals with starting processes from within a process. It handles some basic read/write between a parent and child process, but does not do much that is complex.
 
