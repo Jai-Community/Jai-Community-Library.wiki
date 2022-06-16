@@ -10,6 +10,7 @@ This module is automatically loaded into your program by default. This is the mi
 * Stack Trace
 * Temporary Storage
 * Array Views and Resizable Arrays
+* Source Code Location Information
 
 ### Getting Commandline Arguments
 This small example gets the commandline arguments as string array `[] string`.
