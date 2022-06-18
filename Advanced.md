@@ -458,7 +458,7 @@ Once you have the code compiling and your program running, you need to check the
 
 #### Callbacks
 
-We use two keywords to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C ABI.
+We use two directives to specify callback types: `#type` and `#c_call`.  `#type` lets us specify the expected parameters of the callback (rather than just using a `*void`), and `#c_call` tells the compiler to use the C ABI.
 
 * We need to specify a `void` return type if that's the case.
 * When we write an actual callback procedure to use with our definition, we need to push a new context inside it.
