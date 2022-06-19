@@ -747,7 +747,7 @@ f(3);
 ## Program entry point details
 
 As you've seen, the entry point of your program is called `main`, it returns `void` and does not take any arguments.
-But, wait, shouldn't it be a `main :: (argc : s32, argv : **u8) -> s32` like in other languages instead ? Well not in Jai! Jai has an intermediate step, where it initialize a few things such as the context, and the command line arguments are cached in the `__command_line_arguments` array.  
+But, wait, shouldn't it be a `main :: (argc : s32, argv : **u8) -> s32` like in other languages instead ? Well not in Jai! Jai has an intermediate step, where it initializes a few things such as the context, and the command line arguments are cached in the `__command_line_arguments` array.  
 The actual entry point of your program is called `__system_entry_point`, and can be found in `modules/Runtime_Support.jai`:  
 
 ```
