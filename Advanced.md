@@ -1078,7 +1078,7 @@ print("c=%\n", c);
 ```
 
 ## Deprecated
-You can mark up a function using the keyword `deprecated`. Here is an example use case:
+You can mark up a function using the directive `deprecated`. Here is an example use case:
 ```
 old_function :: () #deprecated {
 
