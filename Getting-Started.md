@@ -1122,13 +1122,23 @@ max :: (a: int, b: int) -> int #expand {
 ```
 Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements. You cannot backtick `continue`, `break`, or `remove` statements.
 ```
-macro :: () -> int #expand {
-  if `a < `b {
+function :: () -> string {
+  a := 0;
+  b := 100;
+  c := macro();
+  return "none";
+
+  macro :: () -> int #expand {
     `defer print("Defer inside macro\n");
-    `return "Backtick return macro";
+    if `a < `b {
+      `return "Backtick return macro"; // return a value from the "function"
+    }
+    return 1;
   }
-  return 1;
 }
+
+s := function();
+print("%\n", s); // s = "Backtick return macro"
 ```
 
 ### Passing Inline Assembly Registers through Macro Arguments
