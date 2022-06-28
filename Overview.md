@@ -75,6 +75,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No coroutines (e.g. no Go-style channels)
 * No package managers
 * No sum types/tagged unions
+* No reference types
 
 ---
 
