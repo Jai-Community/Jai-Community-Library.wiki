@@ -658,6 +658,8 @@ f(3);
 
 `#add_context` adds a declaration to a context.
 
+`#as` indicates that a struct can implicitly cast to one of its members. It is similar to `using`, except #as does not also import the names. `#as` works on non-struct-typed members. For example, you can make a struct with a float member, mark that #as, and pass that struct implicitly to any procedure taking a float argument.
+
 `#asm` specifies that the next statements in a block are inline assembly.
 
 `#assert` does a compile-time assert. This is useful for debugging compile-time meta-programming bugs.
