@@ -1458,6 +1458,25 @@ funct1 :: (using a: A) {
 }
 ```
 
+### #as compiler directive
+`#as` indicates that a struct can implicitly cast to one of its members. It is similar to using, except #as does not also import the names. #as works on non-struct-typed members. For example, you can make a struct with a float member, mark that #as, and pass that struct implicitly to any procedure taking a float argument.
+
+```
+num: Number;
+
+// pass 'num' to the function as an int
+function(num);
+
+Number :: struct {
+  #as a: int;
+}
+
+function :: (a: int) {
+  // do something here...
+}
+```
+
+
 ## Types and Type Info
 
 Types are a first class type in Jai. You can do the things with a type that you would with any other variable. You can get the type of some variable using `type_of`. The `Type` from `type_of` is a `Type`.
