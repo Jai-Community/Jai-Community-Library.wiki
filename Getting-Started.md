@@ -49,7 +49,7 @@ By the way, comments are useful:
 
 _Modules_ are stored in the compiler directory under `jai/modules/`.
 Modules can be imported via `#import "ModuleName";`. 
-You can create your own module but simply putting it in `jai/modules/`.
+You can create your own module by simply putting it in `jai/modules/`.
 This can also be done inside a folder `jai/modules/YourModuleFolder/`. In this case, you need to have a `module.jai` inside the folder.
 Modules can be assigned to identifiers e.g. `Math :: #import "Math";`. Then everything inside the module will be namespaced with the given name, e.g. `Math.sqrt(...)`.
 Additional modules from other directories can be imported via the `-import_dir "Path/To/Module"` flag, e.g. to load a `module.jai` in the same folder:
