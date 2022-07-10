@@ -1225,7 +1225,7 @@ specialize :: (
 }
 ```
 
-##MACRO - Modify Require
+## MACRO - Modify Require
 
 Require a polymorphic function to take parameters of a specific type.
 
