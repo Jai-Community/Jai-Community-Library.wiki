@@ -1224,3 +1224,23 @@ specialize :: (
     return res;
 }
 ```
+
+##MACRO - Modify Require
+
+Require a polymorphic function to take parameters of a specific type.
+
+```
+ModifyRequire :: (t: Type, kind: Type_Info_Tag) #expand {
+    `return (cast(*Type_Info)t).type == kind, tprint("T must be %", kind);
+}
+
+foo :: (t: $T) #modify ModifyRequire(T, .ENUM) {
+}
+
+Bar :: enum {
+    ASD;
+}
+
+foo(123); // triggers `Error: #modify returned false: T must be ENUM`
+foo(Bar.ASD);
+```
