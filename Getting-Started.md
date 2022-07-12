@@ -1001,7 +1001,7 @@ function :: () {
 ### Inlined Functions
 Functions can be inlined through adding `inline` to the function declaration. `inline` replaces the function call with the actual body of the function. Unlike C or C++, `inline` in Jai is not just a suggestion to inline a function, but forces the compiler to attempt to inline a function.
 
-**As of beta `0.1.031`:** The compiler does *not* inline the functions by default. It has to be activated by setting the build option `Build_Options.enable_bytecode_inliner` to `true`!
+**Note (beta `0.1.031`):** The compiler does **not** inline the functions by default. It has to be activated by setting the build option `Build_Options.enable_bytecode_inliner` to `true`!
 
 A function can be inlined from the function definition as follows:
 ```
