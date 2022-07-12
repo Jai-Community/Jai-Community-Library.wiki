@@ -1248,7 +1248,7 @@ foo(Bar.ASD);
 ## Build-script with inlining enabled
 
 The following is a minimal build-script that enables inlining (via `inline`).
-Compile your program, e.g. `main.jai`, via `jai build.jai -- main.jai`.
+Compile your program, e.g. `main.jai`, via `jai build.jai -- main`.
 
 ```
 #import "Basic";
