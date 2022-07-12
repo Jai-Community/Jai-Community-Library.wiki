@@ -92,6 +92,8 @@
    26. [Optional](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#optional)
    27. [Broadcaster](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#broadcaster--eventbus)
    28. [Macro Pointer Cast](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#macro-cast-to-derived-function-overload)
+   29. [Macro modify-require](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#macro---modify-require)
+   30. [Build-script to enable inlining](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#build-script-with-inlining-enabled)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
