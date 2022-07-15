@@ -424,7 +424,7 @@ print("array has % number of elements\n", array.count);
 
 ### Using Arrays as boolean values
 
-Arrays implicitly convert to boolean values, and can be used in if statements to check if the array has elements.
+Arrays implicitly convert to boolean values, and can be used in if statements to check if the array has elements. If an array has at least one element in the array, the boolean value of the array is `true`. If the array has zero elements, the boolean value of the array is `false`.
 ```
 array: [..] int;
 if array {
