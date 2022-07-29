@@ -241,7 +241,7 @@ ends_with :: (str: string, suffix: string) -> bool #must;
 
 ```
 // concatenating and spliting strings
-join :: (inputs: string, separator := "", before_first := false, after_last := false) -> string;
+join :: (inputs: .. string, separator := "", before_first := false, after_last := false) -> string;
 split :: (str: string, separator: string) -> [] string;
 ```
 Joins all the string inputs together to form a larger string. For example: `join("a","b","c","d")` outputs "abcd".
