@@ -191,7 +191,7 @@ function_with_bug :: () {
 ```
 
 ## Quick and Dirty Bytecode Debugger
-Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debug main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
+Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debugger main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
 
 
 ## Unrolling Loops
