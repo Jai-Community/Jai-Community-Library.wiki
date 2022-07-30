@@ -60,6 +60,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [Box2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
 ### **Artificial Intelligence**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine using Efficiently Updatable Neural Networks with User Interface
+### **Scientific**
+   * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 
 # Example code
 
