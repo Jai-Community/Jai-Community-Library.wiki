@@ -301,7 +301,7 @@ This is to say, you cannot just throw away information without being explicit ab
 
 Either way, if you do `b = cast,trunc(u16) a;` or `b = cast,no_check(u16) a;`, the new value of `b` is 9216, thereby truncating the bits you don't care about. This will speed up your code, so it can be good if you have a way to be certain that you'll not exceed the bounds, but if you're not careful something strange might happen.
 
-It's worth noting that you can turn off bounds checking at compile time (see Metaprogramming section) if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
+It's worth noting that you can turn off bounds checking at run time (see Metaprogramming section) if you want your build to run at maximum speed, with the penalty of possible accidental truncation.
 
 In many cases, you want to just cast but you don't really care what the receiving type is. For these situations there is an autocast operator, `xx`, which you can use to cast while glossing over the details:
 ```
