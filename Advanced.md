@@ -676,6 +676,8 @@ f(3);
 
 `#compiler` is a function that interfaces with the compiler as a library. The function works with compiler internals.
 
+`#compile_time` is a boolean value that evaluates to `true` during compile time and `false` during runtime.
+
 `#cpp_method` directive allows one to specify a C++ calling convention.
 
 `#cpp_return_type_is_non_pod` directive allows one to specify that the return type of a function is a C++ class, for calling convention purposes.
