@@ -740,6 +740,8 @@ f(3);
 
 `#this` keyword returns the procedure, struct type, or data scope that contains it, as a compile-time constant.
 
+`#through` keyword allows fall-through behavior in a if-case statement.
+
 `#type` keyword tells the compiler that the next following syntax is a type. Useful for resolving ambiguous type grammar.
 
 `#type_info_none` directive marks a struct such that the struct will not generate the type information.
