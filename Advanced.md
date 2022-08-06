@@ -1,7 +1,5 @@
 This page covers advanced Jai language constructs and topics such as polymorphism, inline assembly, and context are covered under the advanced section. This section assumes you already understand the basic language constructs covered in the `Getting Started` section.
 
-If you want to get in at the deep end, there are excellent and far more detailed guides in the how_to/ directory that comes with the Jai compiler, as well as documentation for individual modules in the respective locations under modules/ and some advanced examples under examples/.
-
 ## `void` type and return
 `void` (NOTE: **not** `void *`), is a type with a size of zero, that other types cannot cast to. There are no values of the type void. A variable can be declared a type of `void`, but it will have a size of 0.
 ```
