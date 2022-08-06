@@ -4,12 +4,10 @@ Welcome to the Jai-Community-Library Wiki!
 This is the place to learn about Jai.
 Content will be developed by the community for the community.
 
-If you are a Jai beta user and want to contribute, ask for an invite in the Jai Secret Beta Discord!
+If you are a Jai beta user and want to contribute, ask for an invite in the Jai Secret Beta Discord! Only members of the Jai-beta have writing access.
 
 The [awesome-jai](https://github.com/smari/awesome-jai) repository collected resources regarding Jai up to now.
 This Wiki will continue the effort.
-
-Only members of the Jai-beta have writing access.
 
 # Table of Contents
 
