@@ -163,6 +163,18 @@ main :: () {
 #import "Basic";
 ```
 
+### `#compile_time` directive
+This directive evaluates to true if code is running at compile-time. When not running at compile-time, this evaluates to false. It does not evaluate to a constant. This directive can be used to distinguish between code designed to run at compile time and code to be run during runt time. The `#compile_time` directive is not a constant, and therefore cannot be used as a constant.
+
+```
+if #compile_time {
+  #run print("compile time.\n");
+} else {
+  print("not compile time.\n");
+}
+```
+
+
 ## Default metaprogram
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
