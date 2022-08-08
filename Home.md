@@ -1,5 +1,5 @@
 # Welcome
-Welcome to the Jai-Community-Library Wiki!
+Welcome to the Jai Community Library Wiki!
 
 This is the place to learn about Jai.
 Content will be developed by the community for the community.
