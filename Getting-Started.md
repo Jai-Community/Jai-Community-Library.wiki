@@ -1432,31 +1432,6 @@ case C; print("e=C\n");
 case D; print("e=D\n");
 }
 ```
-`using` can used on structs to do a C++ inheritance-like feature. By putting `using a: A;` on the `B` struct, `B` can implicitly cast to `A` as follows:
-```
-A :: struct {
-  data: int;
-}
-
-B :: struct {
-  using a: A;
-}
-
-function :: (a: A) {
-  print("Calling f :: (a: A)\n");
-}
-
-b: B;
-function(b); // here, B implicitly casts to A
-```
-
-`using` can be applied to a function parameter.
-```
-funct1 :: (using a: A) {
-  // note that using a allows us to access 'data' directly without doing a.data
-  print("a.data=%\n", data);
-}
-```
 
 ### #as compiler directive
 `#as` indicates that a struct can implicitly cast to one of its members. It is similar to using, except #as does not also import the names. #as works on non-struct-typed members. For example, you can make a struct with a float member, mark that #as, and pass that struct implicitly to any procedure taking a float argument.
