@@ -7,7 +7,6 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [Im3d](https://github.com/ostef/jai-im3d) - Stefan's bindings for Im3d.
-   * [Raylib](https://github.com/kujukuju/raylib-jai) - bindings for Raylib, a minimal gamedev library.
    * [Raylib-Jai](https://github.com/shiMusa/Raylib-Jai) - auto-generated bindings for Raylib 4
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
@@ -45,6 +44,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.
+   * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple http server written in jai.
    * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
