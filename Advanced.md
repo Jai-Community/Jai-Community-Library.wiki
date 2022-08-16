@@ -595,15 +595,15 @@ Node :: struct {
   name: string;
 }
 
-node  := New(Node, allocator=__temporary_allocator);
-array := NewArray(10, int, __temporary_allocator);
+node  := New(Node, allocator=temp);
+array := NewArray(10, int, temp);
 ```
 
 ### Resizable Array w/ Temporary Allocator
 You can set the resizable array to use the temporary allocator by setting the `.allocator` field to `__temporary_allocator`.
 ```
 array: [..] int;
-array.allocator = __temporary_allocator;
+array.allocator = temp;
 ```
 
 ### Push Temporary Allocator
