@@ -671,6 +671,14 @@ for 1..10 print("Number %\n", it);
 ```
 It's worth noting that this will iterate from 1 to 10 _inclusive_, or, as mathematicians might put it, _[1, 10]_.
 
+Sometimes, you want the index to be a non `s64` type. In the following example, `i` is casted to a `s8` type:
+```
+for i: 0..cast(s8)255 {
+  // casts i to s8.
+  print("%\n", i);
+}
+```
+
 Often, rather than iterating over a sequence of numbers, you'll want to iterate over an array. Then you simply state the array name as the set. For instance:
 ```
 my_array := u8.[5, 10, 15, 20, 25, 30];
