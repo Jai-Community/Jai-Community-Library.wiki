@@ -70,6 +70,24 @@ Math :: #import "Math";
 y := Math.sqrt(2.0);
 ```
 
+### `import file, dir, string`
+You can import a specific `file`, `dir`, and `string` based on what you prefer. 
+
+```
+module :: #import, file "themodule/module.jai";
+```
+This loads a file with a known filename, without searching the `import_path`.
+
+```
+module :: #import, dir "files/directory";
+```
+This loads a directory-style module from a specific path.
+
+```
+#import, string "factorial :: (x: int) -> int { if x <= 1 return 1; return x*factorial(x-1);}";
+```
+This loads a specific string into your program. This string must be known at parse time, meaning it cannot import runtime code created by `#run` directives.
+
 ## Variables, constants, and types
 
 Variables are defined using the `:=` operator, which allows you to specify a type and a value for your new variable. Specifically:
