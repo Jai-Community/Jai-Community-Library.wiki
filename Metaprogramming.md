@@ -188,7 +188,6 @@ Jai does not operate like most other compilers that use a series of wacky comman
 ```
 jai main.jai -x64     // this compiles the program with the fast x64 backend
 jai main.jai -llvm    // this compiles the program with the llvm backend
-jai main.jai -debug   // this compiles the program in debug mode w/ llvm backend
 jai main.jai -release // this compiles the program in release mode w/ llvm backend -O2 optimization
 ```
 
