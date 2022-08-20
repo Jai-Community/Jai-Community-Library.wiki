@@ -265,6 +265,7 @@ This article compares the current state of the Jai Programming Language against 
 [Macros and Iteration](https://www.youtube.com/watch?v=QX46eLqq1ps)
 * `for_expansion` no longer has the function signature `for_expansion :: (obj: *Object, code: Code, a: bool, b: bool)`. It now has the function signature `for_expansion :: (obj: *Object, code: Code, flags: For_Flags)`.
 * Macros can return values
+* `#insert_internal` has been deprecated, and will be removed from the compiler.
 
 [Structs with Parameters](https://www.youtube.com/watch?v=2IBr0XZOPsk)
 * Structs and Function Polymorphism concepts have been unified together
