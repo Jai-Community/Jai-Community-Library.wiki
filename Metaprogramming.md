@@ -37,30 +37,28 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
-### `#insert_internal` directive
-`#insert_internal` directive functions exactly like `#insert`, except it also allows code to access variables in the local scope. Here is an example that uses `#insert_internal` to insert a comparison code into a bubble sort. The inserted code acts like a comparison function, except without the drawbacks of function pointer callback performance cost.
+### `#insert, scope` directive
+`#insert, scope` allows code to access variabes inside the local macro scope. Here is an example that uses `scope` to insert a comparison code into a bubble sort. The inserted code acts like a comparison function, except without the drawbacks of function pointer callback performance cost. Since the code is inserted at compile time, there should be a lot less overhead in the outputted assembly.
 
 ```
 arr: [10] int;
-for i: 0..9 
-  arr[i] = random_get() % 100;
+// initialize the array to something...
+
+
 bubble_sort(arr, #code (a < b));
-print("%\n", arr);
+print("sorted array: %\n", arr);
 
 bubble_sort :: (arr: [] $T, compare_code: Code) #expand {
-  while true {
-    TF := true;
+  for 0..arr.count-1 {
     for i: 1..arr.count-1 {
       a := arr[i-1];
       b := arr[i];
-      if !(#insert_internal compare_code) {
+      if !(#insert,scope() compare_code) {
         t := arr[i];
         arr[i] = arr[i-1];
         arr[i-1] = t;
-        TF = false;
       }
     }
-    if TF break;
   }
 }
 ```
