@@ -700,8 +700,6 @@ f(3);
 
 `#insert` directive inserts a piece of compile-time generated code into a function or a struct.
 
-`#insert_internal` directive functions similar to `#insert`, except it also allows `code` to access variables in the local scope. 
-
 `#intrinsic` directive marks a function that is handled specifically by the compiler. 
 
 `#load` takes `Jai` code files written by the programmer and adds the files to your project.
