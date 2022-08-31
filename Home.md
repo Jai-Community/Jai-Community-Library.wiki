@@ -74,6 +74,7 @@ This Wiki will continue the effort.
    9. [SIMP](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#simp)
    10. [Machine x64](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#machine-x64)
    11. [Process](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#process)
+   12. [Threads](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#threads)
 6. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
    1. [`println`](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#println)
    2. [Swap Macro](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#swap-macro)
