@@ -828,6 +828,8 @@ object := New(Object, alignment=64);
 ## Inline Assembly
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, only the x64 platform is supported. Assembly language is mainly used to generate custom CPU instructions, support SIMD, or take explicit control over the code generation when the compiler is not optimizing the code correctly. Inline assembly does not support jumping, branching, NOP, or calling functions. Use the high level constructs of Jai in order to do looping and branching.
 
+When entering an `#asm` block, there is a ton of upfront glue instruction code before and after the `#asm` block.
+
 Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
 
 Here is an excerpt of atomic swap from the `Atomics` module that uses assembly language:
