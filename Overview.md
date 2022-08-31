@@ -19,11 +19,13 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### Current State
 * Possible language syntax rewrite in the future
 * Most of language features nailed down, adding minor improvements
+* Focused on language semantics, code optimization not implemented yet
 * Language will be ready when Jonathan Blow releases Sokoban
 
 ### Performance
 * The goal is to compile 1M lines of code in <1s (from scratch, without delta builds).
 * Official compilation speed of the compiler is 250,000 lines of code per second using the x64 backend, according to the CHANGELOG of beta 0.0.045 (using Sokoban as a benchmark)
+* Around ~20% slower than C (but will get better in the future).
 
 ### Compiler Internals
 * Compiler code is proprietary, but Jonathan intends to open-source later
