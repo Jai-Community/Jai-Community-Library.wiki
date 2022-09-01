@@ -1080,6 +1080,23 @@ print("a=%\n", a);
 print("b=%\n", b);
 print("c=%\n", c);
 ```
+### Fetch and Add
+
+The fetch-and-add instruction increments the contents of a memory location by a specified value. This is a translation of a C++ fetch add from `Godbolt`. This operation is normally used in concurrency. More information on this can be found at: [Fetch-and-Add](https://en.wikipedia.org/wiki/Fetch-and-add)
+
+```
+// fetch and add.
+fetch_and_add :: (val: *int) #expand {
+  #asm {
+    mov incr: gpr, 1;
+    xadd.q [val], incr;
+  }
+}
+
+global_variable: int;
+fetch_and_add(*global_variable);
+```
+
 
 ## Deprecated
 You can mark up a function using the directive `deprecated`. Here is an example use case:
