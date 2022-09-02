@@ -1097,6 +1097,24 @@ global_variable: int;
 fetch_and_add(*global_variable);
 ```
 
+### Creating your own Print function in Assembly Language
+
+By pinning the `gpr` and the interrupt instruction `int`, you can create your own `print` function.
+```
+print :: (str: string) {
+  len := str.count;
+  msg := str.data;
+  #asm {
+    mov edx: gpr === d, len;
+    mov ecx: gpr === c, msg;
+    mov ebx: gpr === b, 1;
+    mov eax: gpr === a, 4;
+    int 0x80;
+  }
+}
+
+print("Hello World!\n"); // prints "Hello World!\n".
+```
 
 ## Deprecated
 You can mark up a function using the directive `deprecated`. Here is an example use case:
