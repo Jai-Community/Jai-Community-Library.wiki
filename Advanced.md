@@ -1001,7 +1001,7 @@ if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
 ```
 
 ### Passing Registers through Macro Arguments
-Registers can be passed through macro arguments, giving you the power of macros while using inline assembly.
+Registers can be passed through macro arguments, giving you the power of macros while using inline assembly. `__reg` cannot be returned as values from macros, only passed in as arguments.
 ```
 add_regs :: (c: __reg, d: __reg) #expand {
   #asm {
