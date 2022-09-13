@@ -466,6 +466,99 @@ process_wait :: (p: Process);
 ```
 This function waits until the child process is killed.
 
+## GetRect
+
+Here is a simple `GetRect` program that creates and draws buttons to the screen:
+```
+main :: () {
+  win := create_window(800, 600, "Window");
+  window_width, window_height := get_render_dimensions(win);
+  set_render_target(win);
+  ui_init();
+  while eventloop := true {
+    Input.update_window_events();
+    for Input.get_window_resizes() {
+      update_window(it.window);
+      if it.window == win {
+        window_width  = it.width;
+        window_height = it.height;
+      }
+    }
+
+    mouse_pressed := false;
+    for event: Input.events_this_frame {
+      if event.type == .QUIT then {
+        break eventloop;
+      }
+      getrect_handle_event(event);
+    }
+
+    current_time := get_time();
+    render(win, current_time);
+    sleep_milliseconds(10);
+    reset_temporary_storage();
+  }
+}
+
+render :: (win: Window_Type, current_time: float64) #expand {
+  // background.
+  clear_render_target(.35, .35, .35, 1);
+  defer swap_buffers(win);
+
+  // update ui
+  width, height := get_render_dimensions(win);
+  ui_per_frame_update(win, width, height, current_time);
+
+  // create a button in the top left hand corner.
+  k := height * 0.10;
+  r := get_rect(5.0, (xx height) - 5.0 - k, 8.5*k, k);
+  if button(r, "Button 0") {
+    print("Button 0\n");
+  }
+
+  r.y -= k + 5.0;
+
+  if button(r, "Button 1") {
+    print("Button 1\n");
+
+  }
+
+}
+
+#import "Basic";
+#import "Simp";
+#import "Window_Creation";
+```
+In the event loop, you need to call `getrect_handle_event(event);`, and before rendering to the screen, you need to call `  ui_per_frame_update(win, width, height, current_time);`, where `win` is the window, `width` is the window width, `height` is the height, and `current_time` is the current time calculated.
+
+The example above draws a window to the screen with two buttons: `Button 0` and `Button 1`. When the if statement is true, it means the button has been pressed. The code for handling the button pressed should execute inside the `if` statement.
+
+### Dropdown Menu
+In this render function, we create a `Dropdown` menu. At the end of the rendering, you need to call `draw_popups`. Any change to the index value of the dropdown menu happens after the `draw_popups` function.
+```
+render :: (win: Window_Type, current_time: float64) #expand {
+  // background.
+  clear_render_target(.35, .35, .35, 1);
+  defer swap_buffers(win);
+
+  // update ui
+  width, height := get_render_dimensions(win);
+  ui_per_frame_update(win, width, height, current_time);
+
+  // create a button in the top left hand corner.
+  k := height * 0.10;
+  r := get_rect(5.0, (xx height) - 5.0 - k, 8.5*k, k);
+
+  ARRAY :: string.["Item 0", "Item 1", "Item 2"];
+
+  dropdown(r, ARRAY, *val); // val is global
+
+  defer draw_popups();
+}
+
+val: s32 = 0;
+```
+
 ## Threads
 This module deals with Threads. The general items covered in this module include:
 * Threads
