@@ -528,6 +528,8 @@ render :: (win: Window_Type, current_time: float64) #expand {
 #import "Basic";
 #import "Simp";
 #import "Window_Creation";
+#import "GetRect";
+Input :: #import "Input";
 ```
 In the event loop, you need to call `getrect_handle_event(event);`, and before rendering to the screen, you need to call `  ui_per_frame_update(win, width, height, current_time);`, where `win` is the window, `width` is the window width, `height` is the height, and `current_time` is the current time calculated.
 
