@@ -54,7 +54,6 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
-   * [Boolean Satisfiability Solver](https://github.com/danieltan1517/sat_solver) - Boolean Satisfiability Solver with DPLL algorithm
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
 ### **Physics**
