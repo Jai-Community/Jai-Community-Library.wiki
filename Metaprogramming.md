@@ -221,6 +221,9 @@ build :: () {
 
 For a more detailed description of Workspaces, there is a great guide in the `how_to` called `how_to/400_workspaces.jai`.
 
+### add_build_string
+This function adds a string as a piece of code to the program. Do all sorts of complex string manipulation to create complex metaprogramming code, then add it to your build in string format. The first argument is a string, second argument is the workspace you want to add it to.
+
 ## Build options
 To get the build options for the compiler, create a workspace with the function `compiler_create_workspace` and call `get_build_options` on the workspace created under `compiler_create_workspace`. Here is an example `build` function that demonstrates this:
 ```
