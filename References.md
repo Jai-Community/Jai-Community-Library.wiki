@@ -90,6 +90,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
  * [tree-sitter-jai](https://github.com/Pyromuffin/tree-sitter-jai)
  * [Vim syntax](https://github.com/rluba/jai.vim)
+ * [Notepad++ Syntax Highlighting](https://github.com/cookednick/jai_npp)
  * VS Code support:
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
