@@ -55,7 +55,9 @@ This is done by executing the following commands in a terminal:
 Check with `jai -version`:  
 Version: beta 0.1.039, built on 17 September 2022.
 
-Remark: WSL on Windows with Ubuntu doesn't have this problem on a 64 bit machine.
+Remark:  
+1) WSL on Windows with Ubuntu doesn't have this problem on a 64 bit machine.
+2) For Simp or other OpenGL modules you need to install libgl-dev.
 
 ## Hello, World!
 
