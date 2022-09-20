@@ -976,6 +976,28 @@ print("(%, %)\n", a, b); // prints out '(1000000, 200)'
 
 ```
 
+### Recursion
+
+Just like any other imperative programming language, you can have recursive functions:
+```
+factorial :: (a: int) -> int {
+  if a <= 1
+    return a;
+  return a * factorial(a - 1);
+}
+```
+
+### `#this` directive
+
+`#this` refers to the current function/struct in the current scope. This is the same factorial function that performs in the same exact way as the recursive definition, except using `#this` instead of calling `factorial` directly.
+```
+factorial :: (a: int) -> int {
+  if a <= 1
+    return a;
+  return a * #this(a - 1);
+}
+```
+
 ### Overloading
 Functions can be overloaded with several definitions for the same function name. The functions must differ from each other by the types and/or the number of arguments passed into it.
 ```
