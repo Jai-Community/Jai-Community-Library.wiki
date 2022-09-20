@@ -1,5 +1,7 @@
 This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, `Math`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
 
+A more detailed understanding of the modules can be found by looking through the module code, examples, and experimenting around with the libraries yourself.
+
 ## Preload
 This module is automatically loaded into your program by default. This is the minimal code the compiler needs to compile your program. Here is a list of things found inside preload:
 * Type Info Structs
