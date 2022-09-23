@@ -919,7 +919,7 @@ Here are some valid assembly language syntax declaration examples:
 In inline assmebly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
 
 ### Pinning a variable to a register
-The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15.
+The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15 (representing SIMD registers from `xmm0` to `xmm15`.
 
 ```
 byte_swap :: (input: s64) -> s64 {
@@ -1003,7 +1003,7 @@ if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
 ```
 
 ### Passing Registers through Macro Arguments
-Registers can be passed through macro arguments, giving you the power of macros while using inline assembly. `__reg` cannot be returned as values from macros, only passed in as arguments.
+Registers can be passed through macro arguments, giving you the power of macros while using inline assembly. `__reg` cannot be returned as values from macros, only passed in as arguments. `__reg` can represent any of the assembly datatypes, like `gpr`, `vec`, `str`, or `omr`.
 ```
 add_regs :: (c: __reg, d: __reg) #expand {
   #asm {
