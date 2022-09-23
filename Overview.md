@@ -262,7 +262,7 @@ This article compares the current state of the Jai Programming Language against 
 
 [Data-Oriented Demo: SOA, composition](https://www.youtube.com/watch?v=ZHqFrNyLlpA)
 * SOA (Structure of Arrays) have been removed from the language. This has been replaced by a more generalized metaprogramming system involving `#insert` directive. See [SOA](https://jai.community/t/struct-of-arrays-soa/136).
-* `using` is still in the language
+* `using` has been modified to only pull in a struct into a namespace. The "inherited" `structs` do not alias for base structs anymore, to get this aliasing effect, you need to do `using #as Object`.
 
 [Macros and Iteration](https://www.youtube.com/watch?v=QX46eLqq1ps)
 * `for_expansion` no longer has the function signature `for_expansion :: (obj: *Object, code: Code, a: bool, b: bool)`. It now has the function signature `for_expansion :: (obj: *Object, code: Code, flags: For_Flags)`.
