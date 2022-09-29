@@ -1590,3 +1590,12 @@ is_complex_number :: (T: *Type_Info) -> bool {
 ```
 In this example, if the struct is of the name `Complex`, where `Complex` is any type of struct with the name `Complex`, the function will return `true`.
 
+## Identifier Backslash
+You can add a backslash followed by multiple spaces in between identifier names. The ability to add backslashes followed by multiple spaces is for purely aesthetic purposes.
+```
+helloworld := 0;
+hello\   world += 1; // add 1 to "helloworld".
+```
+
+
+
