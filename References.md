@@ -88,7 +88,8 @@ Libraries and Modules written by the Jai Beta Community.
 # Tooling ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
- * [jai-lsp](https://github.com/Pyromuffin/jai-lsp)
+ * [jai-lsp by Pyromuffin](https://github.com/Pyromuffin/jai-lsp)
+ * [jai-lsp by Sl3dge78](https://github.com/Sl3dge78/jai_lsp)
  * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
  * [tree-sitter-jai](https://github.com/Pyromuffin/tree-sitter-jai)
  * [Vim syntax](https://github.com/rluba/jai.vim)
