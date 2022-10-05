@@ -1,5 +1,7 @@
 This section covers some of the default modules and libraries that currently come shipped with the Jai Compiler, such as `Basic`, `String`, `Time`, `Random`, `Math`, etc. Community libraries are not covered in this section (but if an overwhelming majority find a particular community library useful, we could possibly include that here too).
 
+The `modules` that come with the Jai compiler are providing people with tools that most people would want, that is not trivial.
+
 A more detailed understanding of the modules can be found by looking through the module code, examples, and experimenting around with the libraries yourself.
 
 ## Preload
