@@ -72,7 +72,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [Cavy](https://github.com/smari/Cavy) - a simple multithreaded web server.
  * [Mara](https://github.com/smari/Mara) - a simple Gopher server.
 
-# Other guides and documentation
+# Other Guides and Documentation
 
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
  * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
@@ -85,7 +85,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [The Way to Jai - A gradual guide to discover and learn the Jai programming language](https://github.com/Ivo-Balbaert/The_Way_to_Jai)
 
 
-# Tooling ecosystem
+# Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
  * [jai-lsp by Pyromuffin](https://github.com/Pyromuffin/jai-lsp)
