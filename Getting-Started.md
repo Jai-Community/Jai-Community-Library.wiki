@@ -1,6 +1,6 @@
 # Getting Started
 
-This is a guide to help you get started with Jai. It assumes that you've done at least some programming before, and will often state the differences between Jai and languages such as C or C++. This section covers basic things such as variables, types, flow control, and looping. More advanced topics such as polymorphism, inline assembly, and context are covered under the advanced section.
+This is a guide to help you get started with Jai. It assumes that you've done at least some programming before, and will often state the differences between Jai and languages such as C or C++. This section covers basic things such as variables, types, flow control, and looping. More advanced topics such as polymorphism, inline assembly, and contextju are covered under the advanced section.
 
 ## Running Jai
 
@@ -1211,14 +1211,13 @@ macro :: (c: Code) #expand {
 ```
 Just like regular functions, you can return values from macros.
 ```
-function :: () -> string { 
-  c := max(2,3);
-  
-  max :: (a: int, b: int) -> int #expand {
-    if a > b then return a;
-    return b;
-  }
+max :: (a: int, b: int) -> int #expand {
+  if a > b then return a;
+  return b;
+}
 
+function :: () -> string { 
+  c := max(2,3); // c = 3
   return "done";
 }
 ```
