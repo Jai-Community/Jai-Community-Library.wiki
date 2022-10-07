@@ -1190,12 +1190,13 @@ macro :: () #expand {
   // This is a macro
 }
 ```
-Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros like Lisp: local variables are available locally, and if the macro refers to something unknown in the outer scope, mark the variable with a backtick "\`".
+Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros in Lisp: local variables are available locally, and if the macro refers to something in the outer scope, mark the variable with a backtick "\`".
 ```
 a := 0;
 macro(); //call the macro
 
 macro :: () #expand {
+  a := "No backtick"; // local variable, does not pollute the outer scope.
   `a += 10; // add 10 to the "a" variable found in the outer scope.
 }
 ```
@@ -1210,9 +1211,15 @@ macro :: (c: Code) #expand {
 ```
 Just like regular functions, you can return values from macros.
 ```
-max :: (a: int, b: int) -> int #expand {
-  if a > b then return a;
-  return b;
+function :: () -> string { 
+  c := max(2,3);
+  
+  max :: (a: int, b: int) -> int #expand {
+    if a > b then return a;
+    return b;
+  }
+
+  return "done";
 }
 ```
 Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements. You cannot backtick `continue`, `break`, or `remove` statements. Backticking return values means the macro returns from the outer scope. In this example, the backticked return from the macro return a string value from the outer `function`.
