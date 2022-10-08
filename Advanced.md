@@ -84,6 +84,23 @@ o : Obj;
 print("o[0] = %\n", o[0]);
 ```
 
+Here is an example of using `operator []=`.
+```
+Obj :: struct {
+  array: [10] int;
+}
+
+operator [] :: (obj: Obj, i: int, item: int) #expand {
+  obj.array[i] = item;
+}
+
+o : Obj;
+o[0] = 10;
+print("o[0] = %\n", o[0]);
+```
+
+
+
 Here is an example of using `operator *=`.
 ```
 operator *= :: (obj: *Obj, scalar: int) {
@@ -100,8 +117,6 @@ o *= 100;
 `operator =` can **not** be overloaded. Although you can overload `+=`, `-=`, `*=`, etc., you cannot overload `operator =`. Overloading `operator =` can cause a lot of confusion in which one may think one is just assigning a variable, but is accidentally calling `operator =`, causing a massive slowdown in the code.
 
 `operator new` can **not** be overloaded. `New` in Jai is a regular function call, not a keyword built into the language. You can change the context of the `New` function, and that is the way you can change the allocator.
-
-`operator []=` can **not** be overloaded. There is only `operator []` that allows one to read from an object.
 
 ## Polymorphism
 
