@@ -213,6 +213,14 @@ array_reserve :: (array: *[..] $T, desired_items: s64);
 Reserves a certain amount of elements in an array.
 
 ## File
+### Open and write the entire file
+Elementary example to open and write the entire file.
+```
+write_entire_file :: inline (name: string, data: string) -> bool;
+write_entire_file :: (name: string, data: *void, count: int) -> bool;
+write_entire_file :: (name: string, builder: *String_Builder, do_reset := true) -> bool;
+```
+
 ### Open and read the entire file
 Elementary example to open and read the entire file.
 ```
