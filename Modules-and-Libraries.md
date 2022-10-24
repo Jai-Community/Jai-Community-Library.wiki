@@ -573,6 +573,26 @@ render :: (win: Window_Type, current_time: float64) #expand {
 val: s32 = 0;
 ```
 
+### Setting GetRect Theme
+
+There are many `GetRect` color theming options available. Here's how you can set theme easily.
+
+```
+setup_getrect_theme :: (theme: Default_Themes) #expand {
+  proc := default_theme_procs[theme];
+  getrect_theme = proc();
+  button_theme := *getrect_theme.button_theme;
+  button_theme.label_theme.alignment = .Left;
+
+  slider_theme := *getrect_theme.slider_theme;
+  slider_theme.foreground.alignment = .Left;
+  set_default_theme(getrect_theme);
+}
+
+//when you want to set the theme call the follow procedure:
+setup_getrect_theme(.Grayscale);
+```
+
 ## Threads
 This module deals with Threads. The general items covered in this module include:
 * Threads
