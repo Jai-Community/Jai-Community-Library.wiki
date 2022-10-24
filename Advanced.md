@@ -911,6 +911,8 @@ The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
 `omr` stands for op-mask register, only available with AVX512
 
+`vec&` and `vec&*` stands for `AVX512` `EVEX` bit masking. The `&` operator is the merging operator while `&*` operator is the zeroing operator.
+
 Here are some valid assembly language syntax declaration examples:
 ```
 #asm {
