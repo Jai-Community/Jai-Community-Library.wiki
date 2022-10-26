@@ -56,11 +56,12 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Algorithms**
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
+   * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
 ### **Physics**
    * [Box2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
 ### **Artificial Intelligence**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
-   * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
+   * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 
