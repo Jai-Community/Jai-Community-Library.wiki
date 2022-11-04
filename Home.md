@@ -7,7 +7,7 @@ Content will be developed by the community for the community.
 If you are a Jai beta user and want to contribute, ask for an invite in the Jai Secret Beta Discord! Only members of the Jai-beta have writing access.
 
 The [awesome-jai](https://github.com/smari/awesome-jai) repository collected resources regarding Jai up to now.
-This Wiki will continue the effort.
+This Wiki continues the effort: see page [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References).
 
 # Table of Contents
 
