@@ -534,7 +534,6 @@ Resizable_Array :: struct {
   data : *void;           // array data
   allocated: s64;         // total space used by the resizable array
   allocator: Allocator;   // the allocator in use by the resizable array
-  allocator_data: *void;
 }
 ```
 The resizable array functions similar to C++ `std::vector`, but with the added bonus that they use your current context's allocator. Contexts are explained in a different section ─ for now, just know that this is pretty great.
