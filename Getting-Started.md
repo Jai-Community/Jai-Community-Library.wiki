@@ -719,7 +719,7 @@ It's worth noting that this will iterate from 1 to 10 _inclusive_, or, as mathem
 
 Sometimes, you want the index to be a non `s64` type. In the following example, `i` is casted to a `s8` type:
 ```
-for i: 0..cast(s8)255 {
+for i: 0..cast(u8)255 {
   // casts i to s8.
   print("%\n", i);
 }
