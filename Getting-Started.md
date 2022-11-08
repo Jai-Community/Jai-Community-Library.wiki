@@ -248,6 +248,16 @@ E :: 0xFFFF_FF_FF;      // This is inconsistent and weird, but legal.
 F :: 16_777_216;
 ```
 
+### Strings
+Strings are a datatype representing a sequence of characters, where each character is a byte, or `u8`. Here is the definition for a string:
+```
+string :: struct {
+  count: int;
+  data: *u8;
+}
+```
+The `count` represents the length of the string, while `data` is the pointer to the data. String has the same definition as array view.
+
 ### Multi-line String
 Multi-line strings can be declared first by typing in the identifier, followed by an assign statement, `#string`, following by a token indicator for the end of the string, followed by the multi-line string.
 
@@ -579,7 +589,7 @@ Array_View_64 :: struct {
   data : *u8;  // pointer to element array data
 }
 ```
-Both Static Arrays and Dynamic Arrays are autocasted to Array Views if the array view is a parameter.
+Both Static Arrays and Dynamic Arrays are autocasted to Array Views if the array view is a parameter. Because strings are array views with `u8`,  both share the same definition.
 
 ## Loops and Branching
 ### `if` statements
