@@ -971,7 +971,7 @@ function :: () -> a: int, b: int {
 Jai functions can have default return values. A default return value, similar to a default function argument, is a value provided in a function that is automatically assigned by the compiler if the caller of the function doesn’t provide a value. 
 ```
 function :: (var: bool) -> a: int = 100, b: int = 200 {
-  if var == true then
+  if var then
     return; // 100, 200 are automatically returned by default
   else
     return 1_000_000; //
