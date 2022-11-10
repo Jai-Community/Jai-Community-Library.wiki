@@ -1050,7 +1050,7 @@ funct(b=8, c=0);
 ```
 
 ### Varargs Function
-A function can take variadic number of arguments, or a variable number of arguments into a function. Consider the `print` function inside the Basic module. Notice that it can take in either 1 argument, 2 arguments, or 3 arguments:
+A function can take a variadic number of arguments, or a variable number of arguments into a function. Consider the `print` function inside the Basic module. Notice that it can take in either 1 argument, 2 arguments, 4 arguments, or indeed any number of arguments:
 ```
 #import "Basic";
 x, y, z, w := 0, 1, 2, 3;
