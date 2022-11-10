@@ -1191,7 +1191,7 @@ print("3, ");
 This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements execute in reverse. Things deferred first will be executed last.
 
 ## Macros
-The Jai Programming Language implements hygenic macros. Hygenic macros do not cause any accidental captures of identifiers. Hygenic macros modify variables only when explicitly allowed. Unlike the C programming language in which a macro is completely arbitrary, hygenic macros are more controlled, better supported by the compiler, and come with much better typechecking.
+The Jai Programming Language implements hygienic macros. Hygienic macros do not cause any accidental captures of identifiers. Hygienic macros modify variables only when explicitly allowed. Unlike the C programming language in which a macro is completely arbitrary, hygienic macros are more controlled, better supported by the compiler, and come with much better typechecking.
 
 Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
 ```
@@ -1199,7 +1199,7 @@ macro :: () #expand {
   // This is a macro
 }
 ```
-Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygenic macros in Lisp: local variables are available locally, and if the macro refers to something in the outer scope, mark the variable with a backtick "\`".
+Macros are similar to inline functions in that the compiler inlines the code with the macro functionality. Anything with a backtick is something the macro refers to in the outer scope. In this language, macros work like hygienic macros in Lisp: local variables are available locally, and if the macro refers to something in the outer scope, mark the variable with a backtick "\`".
 ```
 a := 0;
 macro(); //call the macro
