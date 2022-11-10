@@ -923,7 +923,7 @@ dfs :: (t: *Tree, body: Code, flags: For_Flags) #expand {
 ```
 
 ## Functions
-A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all the most trivial programs can define additional functions.
+A function is a group of statements that together perform a task. Every program has at least one function, which is main(), and all but the most trivial programs can define additional functions.
 
 This is an example of how to declare a function with the name `function`:
 ```
