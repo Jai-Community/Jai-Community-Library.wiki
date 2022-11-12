@@ -1193,7 +1193,7 @@ This will print out the text "1, 2, 3, 4, 5, ". Note that deferred statements ex
 ## Macros
 The Jai Programming Language implements hygienic macros. Hygienic macros do not cause any accidental captures of identifiers. Hygienic macros modify variables only when explicitly allowed. Unlike the C programming language in which a macro is completely arbitrary, hygienic macros are more controlled, better supported by the compiler, and come with much better typechecking.
 
-Macros can be created by adding the `#expand` keyword to the end of the function declaration before the curly brackets.
+Macros can be created by adding the `#expand` directive to the end of the function declaration before the curly brackets.
 ```
 macro :: () #expand {
   // This is a macro
