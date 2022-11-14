@@ -28,6 +28,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.
 ### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
+   * [Linalg](https://github.com/ostef/linalg) - Linear algebra library with vectors, matrices and quaternions.
 ### **File formats**
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
