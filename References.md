@@ -51,6 +51,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
+   * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
