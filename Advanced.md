@@ -249,7 +249,7 @@ Foo :: struct(
   fun: (T) -> T
   // ...
 ) {
-  // everything here can be chaged 
+  // everything here can be changed 
   // (as long as it's not a constant via :: ) at run-time 
   // and stays in memory
 
