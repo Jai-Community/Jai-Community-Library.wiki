@@ -150,7 +150,7 @@ Sometimes, however, this way of restricting the type of `x` is too strict. It is
 ```
 x : $T/Foo
 ```
-Here, we know that `x` has the fields of `Foo` and we can treat it as such. This does **not** mean `x` is a `Foo`! It can simply incorporate a `Foo` via e.g. `using f: Foo;`. This enables also component bases systems where each struct via `using _c: SomeComponent;`
+Here, we know that `x` has the fields of `Foo` and we can treat it as such. This does **not** mean `x` is a `Foo`! It can simply incorporate a `Foo` via e.g. `using f: Foo;`. This enables also component based systems where each struct links via `using _c: SomeComponent;`
 
 In all of these cases, it is possible to re-use the polymorphic types, e.g. `T`, once the compiler could figure what they were. Examples of that are further below.
 
