@@ -68,6 +68,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### What will NOT be in Jai
 * No Makefiles
 * No header files
+* No preprocessor
 * No constructors or destructors
 * No RAII (Resource acquisition is initialization)
 * No exceptions
