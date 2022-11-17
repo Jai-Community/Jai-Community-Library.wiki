@@ -35,6 +35,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [INI](https://github.com/smari/jai-ini) - INI file reader/writer.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
+   * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
 ### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
@@ -52,6 +53,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
    * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
+   * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
