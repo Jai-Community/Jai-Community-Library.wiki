@@ -545,7 +545,7 @@ A minimal example of how to build a dynamic library (`.dll`) and how to load it 
 TODO.
 
 ## Module Parameters
-The `#module_parameters` directive can be used to declare parameters that the user can be set when importing a module. Default values can be provided so that the user does not have to know about these parameters in order to import.
+The `#module_parameters` directive can be used to declare parameters that the user can set when importing a module. Default values can be provided so that the user does not have to know about these parameters in order to import.
 
 When creating a `module`, you can use `#module_parameters` to create user parameters that can be set by the user. Let's create a module called `module.jai` in a folder called `Module`.
 ```
