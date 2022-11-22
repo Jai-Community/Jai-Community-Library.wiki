@@ -31,7 +31,7 @@ Object :: struct {
 ```
 
 ## Operator Overloading
-Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`. Operator overloading should be used conservatively, limited only to mathematical operations. Unlike C++, operator overloading in Jai does not have a concept of references.
+Jai supports operator overloading. Operators that can be overloaded include: `+`, `-`, `*`, `/`, `==`, `!=`, `<<`, `>>`, `&`, `|`, `[]`, `%`, `^`, `<<<`, `>>>`, `[]=`. Operator overloading should be used conservatively, limited only to mathematical operations. Unlike C++, operator overloading in Jai does not have a concept of references.
 
 Given a `Vector3` datatype, you can define an `operator +` for it. Defining `operator +` automatically defines `operator +=` and vice versa.
 
@@ -84,7 +84,7 @@ o : Obj;
 print("o[0] = %\n", o[0]);
 ```
 
-Here is an example of using `operator []=`.
+Here is an example of using and implementing `operator []=`.
 ```
 Obj :: struct {
   array: [10] int;
