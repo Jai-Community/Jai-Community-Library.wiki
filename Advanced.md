@@ -419,10 +419,6 @@ push_context my_context {
 }
 ```
 
-### Swapping out your allocator
-
-TODO.
-
 ### `#add_context`
 
 If you want to add something to your context, you use the `#add_context` compiler directive, like so:
@@ -539,10 +535,6 @@ IL_DeviceNotification :: enum s32 {
 ### Rolling your own
 
 A minimal example of how to build a dynamic library (`.dll`) and how to load it can be found in the [Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#writing-and-loading-dynamic-libraries).
-
-### Binding to other languages
-
-TODO.
 
 ## Module Parameters
 The `#module_parameters` directive can be used to declare parameters that the user can set when importing a module. Default values can be provided so that the user does not have to know about these parameters in order to import.
