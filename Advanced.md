@@ -816,7 +816,7 @@ Accumulator :: struct {
 
 `#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment. For example, in the following code:
 ```
-Object :: struct {member: int} #align 64 // This has NO effect on the struct.
+Object :: struct {member: int #align 64;}  // This has NO effect on the struct.
 ```
 This will compile, but `#align` will have no effect on the code.
 
@@ -826,9 +826,7 @@ global_var: [100] int #align 64; // makes the global variable 64-bit cache align
 
 assert(cast(int)(*global_var) % 64 == 0); 
 ```
-
-
-To align the base of the struct to a particular alignment, you can change the `alignment` parameter on the `New` heap allocation function so that the struct can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
+To align the base of an array to a particular alignment, you can change the `alignment` parameter on the `NewArray` heap allocation function so that the array can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
 ```
 // perform heap allocation that is 64-bit aligned
 object_array := NewArray(Object, alignment=64);
