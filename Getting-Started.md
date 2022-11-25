@@ -841,7 +841,7 @@ for < i: 5..0 { // This for loop prints out 5 4 3 2 1 0 in that order
 ```
 
 ### `for` loop by pointer
-To iterate an array by pointer, add a `*` in front of the `for` loop.
+To iterate an array by pointer, add a `*` in front of the `for` loop. Because you are taking a pointer to the array, you can modify the array elements. In this example, we take all the values in the array and square the elements. The resulting array should be `int.[1, 4, 9, 16, 25]`;
 ```
 array := int.[1, 2, 3, 4, 5];
 for * ele : array {
