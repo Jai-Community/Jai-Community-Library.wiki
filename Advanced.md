@@ -829,7 +829,11 @@ assert(cast(int)(*global_var) % 64 == 0);
 To align the base of an array to a particular alignment, you can change the `alignment` parameter on the `NewArray` heap allocation function so that the array can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
 ```
 // perform heap allocation that is 64-bit aligned
-object_array := NewArray(Object, alignment=64);
+N :: 100;
+object_array := NewArray(N, Object, alignment=64);  
+assert(cast(int)(*object_array[0]) % 64 == 0);      
+assert(cast(int)(*object_array[1]) % 64 == 0);
+assert(cast(int)(*object_array[10]) % 64 == 0);
 ```
 
 ## Inline Assembly
