@@ -25,7 +25,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### Performance
 * The goal is to compile 1M lines of code in <1s (from scratch, without delta builds).
 * Official compilation speed of the compiler is 250,000 lines of code per second using the x64 backend, according to the CHANGELOG of beta 0.0.045 (using Sokoban as a benchmark)
-* Code generated is around ~20% slower than C (but will get better in the future).
+* Optimized Code generated is around ~20% slower than C (but will get better in the future).
 
 ### Compiler Internals
 * Compiler code is proprietary, but Jonathan intends to open-source later
@@ -39,6 +39,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * x64 backend was developed by Jonathan Blow and his compiler team
 * x64 backend does fast but naive code generation, without any code optimization
 * LLVM backend does better code optimization, but has slower compilation speed
+* LLVM backend produces significantly better code generation than x64 backend
 
 ### Features
 * Imperative, general purpose programming language
