@@ -927,7 +927,7 @@ Here are some valid assembly language syntax declaration examples:
 
 
 ### Register Allocation
-In inline assmebly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
+In inline assembly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
 
 ### Pinning a variable to a register
 The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15 (representing SIMD registers from `xmm0` to `xmm15`.
@@ -990,7 +990,7 @@ block_2 :: #asm { movdqu y:, block_1.x; }
 
 ### Assembly Feature Flag Tagging
 
-When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. All the assembly feature flag options can be found in `Machine_X64.jai`. Flag options includes flags such as `AVX` (Advanced Vector Extensions), `MMX` (MMX instructinos), `SSE3` (SSE3 instructions), and many other instructions.
+When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. All the assembly feature flag options can be found in `Machine_X64.jai`. Flag options includes flags such as `AVX` (Advanced Vector Extensions), `MMX` (MMX instructions), `SSE3` (SSE3 instructions), and many other instructions.
 ```
 #asm AVX, AVX2 {
 
@@ -998,7 +998,7 @@ When you make a block with assembly feature flag tagging, the compiler will erro
 ```
 
 ### Assembly Feature Flag Check
-`x86` does not have a single set of instructions. Rather, there are feature flags that tell someone whether or not a particular set of instructions is present or not. There is a helper function in `Machine_x64` module that helps you find out what instructions are available to you on a particular machine.
+`x86` does not have a single set of instructions. Rather, there are feature flags that tell someone whether or not a particular set of instructions is present or not. There is a helper function in `Machine_X64` module that helps you find out what instructions are available to you on a particular machine.
 
 ```
 cpu_info := get_cpu_info();
