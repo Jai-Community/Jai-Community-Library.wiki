@@ -367,7 +367,7 @@ Bare minimum code to open and close a window in Simp
 #import "Window_Creation";
 #import "System";
 #import "Basic";
-Simp :: #import "Simp";
+simp :: #import "Simp";
 #import "Input";
 
 main :: () {
@@ -376,9 +376,9 @@ main :: () {
   render_width  : s32 = 1920;
   render_height : s32 = 1080;
 
-  win := create_window(window_width, window_height, "A Window");
+  win := create_window(window_width, window_height, "Xiangqi");
+  simp.set_render_target(win);
   quit := false;
-  Simp.simp_init(win, window_width, window_height, render_width, render_height);
   while !quit {
     update_window_events();
     for get_window_resizes() {
@@ -387,17 +387,18 @@ main :: () {
             window_height = it.height;
             render_width  = window_width;
             render_height = window_height;
-            Simp.update_window(win, window_width, window_height, render_width, render_height);
+            simp.update_window(win);
         }
     }
 
+    simp.clear_render_target(0.15555, 0.15555, 0.15555, 1.0);
     for events_this_frame {
         if it.type == .QUIT then 
           quit = true;
     }
 
     sleep_milliseconds(10);
-    Simp.swap_buffers(win);
+    simp.swap_buffers(win);
     reset_temporary_storage();
   }
 }
