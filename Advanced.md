@@ -805,18 +805,20 @@ The `#align` directive is used to align struct member fields relative to the sta
 
 If the base of the struct is **not** aligned correctly, the struct member will not align correctly since the base of the struct is not aligned correctly. `#align` assumes that the base of the struct is aligned correctly.
 
-Here is an example of how to use the `#align` directive:
+Here is an example of how to use the `#align` directive on a struct member:
 ```
 Accumulator :: struct {
-  // make the 'accumulation' variable 64-bit cache-aligned
+  // make the 'accumulation' struct member variable is 64-bit cache-aligned
   accumulation: [2][256] s16 #align 64;
   computedAccumulation: s32;
 }
 ```
 
-`#align x` cannot be applied directly to a struct. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment. For example, in the following code:
+`#align x` cannot be applied directly to a struct. It can only be applied to struct members. If you want to align an array of structs to the appropriate alignment, add appropriate padding to pad the struct to the desired alignment. For example, in the following code:
 ```
-Object :: struct {member: int #align 64;}  // This has NO effect on the struct.
+Object :: struct {
+  member: int;
+} #align 64  // This has NO effect on the struct
 ```
 This will compile, but `#align` will have no effect on the code.
 
@@ -831,9 +833,7 @@ To align the base of an array to a particular alignment, you can change the `ali
 // perform heap allocation that is 64-bit aligned
 N :: 100;
 object_array := NewArray(N, Object, alignment=64);  
-assert(cast(int)(*object_array[0]) % 64 == 0);      
-assert(cast(int)(*object_array[1]) % 64 == 0);
-assert(cast(int)(*object_array[10]) % 64 == 0);
+assert(cast(int)(*object_array[0]) % 64 == 0);  
 ```
 
 ## Inline Assembly
