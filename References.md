@@ -67,6 +67,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
+### **Compilation**
+   * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.
 
 # Example code
 
