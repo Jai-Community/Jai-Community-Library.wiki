@@ -404,6 +404,12 @@ main :: () {
 }
 ```
 
+This makes `SIMP` draw objects with opacity.
+```
+simp.set_shader_for_color(true);
+```
+
+
 ## Machine X64
 This module contains useful routines for 64-bit x86 computer architecture machines.
 
