@@ -647,8 +647,6 @@ test :: () {
 
 When you want to run a test, put a `#run test();`;
 
-You can see a more detailed example of this pseudo-code being used in the following code: https://github.com/danieltan1517/sat_solver/blob/master/build.jai.
-
 ## Enforcing house rules
 
 The compile-time metaprogram can be used to do all sorts of arbitrary custom compile-time error checking and code modification. The compile-time metaprogram can be used to enforce `house rules`. Because these `house rules` apply only to specific instances, it does not make sense to build `house rules` into a general purpose compiler.
