@@ -179,7 +179,7 @@ Metaprogramming can be used to do many things, such as arbitrary code and correc
 
 This default metaprogram can be changed by adding `-meta` followed by the file name of the metaprogram to replace the default. Here is an example for how to change the default metaprogram:
 ```
-jai my_file.jai ---meta Metaprogram
+jai my_file.jai --- meta Metaprogram
 ```
 or:  
 
