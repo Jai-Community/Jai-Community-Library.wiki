@@ -177,7 +177,7 @@ if #compile_time {
 
 Metaprogramming can be used to do many things, such as arbitrary code and correctness checking, auto-generating code to place into one's program, etc. Behind the scenes, the compiler internally runs `another` metaprogram at startup to compile the first workspace. This default metaprogram does things such as setting up the working directory for the compiler, setting the default name of the output executable based on command-line arguments, and changing between debug and release build based on command-line arguments.
 
-This default metaprogram can be changed by adding `-meta` followed by the file name of the metaprogram to replace the default. Here is an example for how to change the default metaprogram:
+This default metaprogram can be changed by adding `--- meta` followed by the file name of the metaprogram to replace the default, say `Metaprogram`. Here is an example for how to change the default metaprogram:
 ```
 jai my_file.jai --- meta Metaprogram
 ```
@@ -186,8 +186,7 @@ or:
 ```
 jai my_file.jai --- import_dir "modules_folder" meta Metaprogram
 ```
-where Metaprogram is a module, either in the default jai/modules folder or in a dedicated modules_folder. 
-Usa a folder Metaprogram, containing a file module.jai: this has to contain a `build()` and a `#run build()`. 
+where Metaprogram is a module, either in the default `jai/modules` folder or in a dedicated `modules_folder`. To make this module, create a folder Metaprogram, containing a file module.jai: this has to contain a `build()` and a `#run build()`. You can use modules/Minimal_Metaprogram as a start.
 
 Jai does not operate like most other compilers that use a series of wacky command-line arguments in order to specify the program. Rather, Jai uses a metaprogram that does a compiler message loop to specify flags for the compiler. The flags are given to you as a struct. Here are a few helpful commandline arguments that can be useful when you are still programming at an ad hoc stage and do not want to write a formal metaprogram:
 ```
