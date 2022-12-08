@@ -458,32 +458,28 @@ if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
 ```
 
 ## Process
-This module deals with starting processes from within a process. It handles some basic read/write between a parent and child process, but does not do much that is complex.
+This module deals with starting, ending, writing to, and reading from processes.
 
 ```
-os_run_command :: (args: .. string, working_directory := "", capture_and_return_output := false, print_captured_output := false, timeout_ms := 0) -> (successfully_launched: bool, exit_code: u32 = 0, output_string := "", error_string := "", timeout_reached := false);
+create_process :: (process: *Process, args: .. string, working_directory := "", capture_and_return_output := false, arg_quoting := Process_Argument_Quoting.QUOTE_IF_NEEDED, kill_process_if_parent_exits := true) -> success: bool;
 ```
-This function runs a command based on an array of strings that you send it.
+
+This function creates a process.
 
 ```
-process_is_valid :: (p: Process) -> bool;
+write_to_process :: (process: *Process, data: [] u8) -> success: bool, bytes_written: int;
 ```
-Checks if the process is valid.
+This function writes an array of bytes to a process.
 
 ```
-process_close :: (p: Process) -> exit_code:s32;
+read_from_process :: (process: *Process, output_buffer: [] u8, error_buffer: [] u8, timeout_ms := -1) -> success: bool, output_bytes: int, error_bytes: int;
 ```
-Closes the process. Returns the exit code of the process.
+This function reads an array of bytes from a process.
 
 ```
-read_entire_pipe :: (fd: s32, builder: *String_Builder, print_result: bool) -> success: bool;
+run_command :: (args: .. string, working_directory := "", capture_and_return_output := false, print_captured_output := false, timeout_ms := -1, arg_quoting := Process_Argument_Quoting.QUOTE_IF_NEEDED) -> (process_result: Process_Result, output_string := "", error_string := "", timeout_reached := false);
 ```
-Reads the output of the pipe.
-
-```
-process_wait :: (p: Process);
-```
-This function waits until the child process is killed.
+This function runs a process within the program. Arguments are passed to the function through the `args` parameter.
 
 ## GetRect
 
