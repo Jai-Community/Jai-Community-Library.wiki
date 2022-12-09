@@ -370,7 +370,7 @@ if message.kind == .IMPORT {
 ```
 
 ### Phase Message
-This message triggers each time it advances through the various phases of compiler defined in the Compilation_Phase enum.
+This message triggers each time it advances through the various phases of compiler defined in the Message_Phase enum.
 ```
 message := compiler_wait_for_message();
 if message.kind == .PHASE {
@@ -379,7 +379,7 @@ if message.kind == .PHASE {
 }
 
 ```
-The phases of the compiler described in the Compilation_Phase enum are: 
+The phases of the compiler described in the Message_Phase enum are: 
 ```
 phase: enum u32 {
   ALL_SOURCE_CODE_PARSED        :: 0;
