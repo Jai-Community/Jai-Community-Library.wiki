@@ -580,8 +580,8 @@ To obtain command-line arguments from compile-time, we can use `args := target_o
 
 To toggle between debug and release build from the command-line, do the following for debug and release:
 ```
-jai build.jai - debug
-jai build.jai - release
+jai build.jai -- debug
+jai build.jai -- release
 ```
 
 ### Recommended debug options
