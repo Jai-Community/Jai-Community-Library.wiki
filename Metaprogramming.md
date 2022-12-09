@@ -509,25 +509,25 @@ Metaprogram `build.jai`:
 The main program `main.jai`:
 
 ```
+dog :: () {
+  print("dog\n");
+} @fruit
+
+banana :: () {
+  print("banana\n");
+} @fruit
+
 apple :: () {
   print("apple\n");
-} @note
-
-bannana :: () {
-  print("bannana\n");
-} @note
+} @fruit
 
 cherry :: () {
   print("cherry\n");
-} @note
-
-dog :: () {
-  print("dog\n");
-} @note
+} @fruit
 
 elephant :: () {
   print("elephant\n");
-} @note
+} @fruit
 
 #import "Basic";
 
