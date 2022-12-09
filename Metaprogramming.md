@@ -738,11 +738,9 @@ misra_checks :: (message: *Message) {
 Create a `main.jai` to test that our compile-time metaprogram can correctly check for pointer indirection.
 ```
 main :: () {
-  main :: () {
   a: *int;
   b := *a;
   c := *b; // Too many levels of pointer indirection! c is of Type (***int)
-}
 }
 ```
 
