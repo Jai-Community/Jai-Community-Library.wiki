@@ -251,7 +251,7 @@ The `Build_Options` struct contains many build options such as enabling/disablin
 ### Simple Build Options for highly optimized code
 This snippet creates a highly optimized build. Optimized builds take a long time, but are around twice as fast as an unoptimized build.
 ```
-set_optimization_level(target_options, 2, 0); // same as clang -O2
+set_optimization_level(*target_options, 2, 0); // same as clang -O2
 ```
 ### Target Build Options
 
