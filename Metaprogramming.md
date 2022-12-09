@@ -551,7 +551,7 @@ build_release :: () {
 
 #run build_debug(); // change this to 'build_release' to do the release build
 ```
-Import the `Basic` and `Compiler` module, then create `build_debug` and `build_release` functions. Put your choice of compiler options inside the `build_debug` and `build_release` functions respectively. Finally, run the specific build you want by doing `#run build();`.
+Import the `Basic` and `Compiler` module, then create `build_debug` and `build_release` functions. Put your choice of compiler options inside the `build_debug` and `build_release` functions respectively. Finally, run the specific build you want by doing `#run build_debug() or `#run build_release();`.
 
 ### Obtain Compiler Command-line Arguments
 To obtain command-line arguments from compile-time, we can use `args := target_options.compile_time_command_line;`. From there, we can use the compiler command-line to toggle between debug and release build.
