@@ -628,14 +628,14 @@ main :: () {
 
 ```
 
-In our `build.jai`, we use `os_run_command` inside the `#import "Process"` module to run the executable, and check the error code. If the error code matches the expected error code, we report success, else report error.
+In our `build.jai`, we use `run_command` inside the `#import "Process"` module to run the executable, and check the error code. If the error code matches the expected error code, we report success, else report error.
 ```
 #import "Process";
 test :: () {
   EXE_NAME := ... // put the name of the executable here...
   EXE_PATH := tprint("%1/%2", #filepath, EXE_NAME);
   file_to_test := "my_test_file.txt";
-  success, exit_code := os_run_command(EXE_PATH, file_to_test);
+  success, exit_code := run_command(EXE_PATH, file_to_test);
   if !success then
     print("Error. test failed.\n");
   if exit_code matches expected_exit_code, then
