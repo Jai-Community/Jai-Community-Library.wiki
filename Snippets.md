@@ -394,6 +394,8 @@ set(*tag_union, "Han Solo");
 print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
 ```
 
+The above implementation has a drawback in that it cannot be used in combination with `if #complete`, which is handy if you'd like to ensure you update various places in your code when you add a new type to your Tagged_Union. This can be supported by replacing the `tag : Type;` member with a `kind : Kind;` enum member, which can be generated (in the `#insert -> string` block in the main struct) to have members corresponding to the passed Types in the types struct parameter. Using `if #complete` is more flexible than some custom macro that could be implemented since the cases can be handled in any order and can use `#through` to fallthrough into each other.
+
 ## BLSR - Reset Lowest Set Bit
 `BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
 You can find more information on `BLSR` [here](https://www.felixcloutier.com/x86/blsr).
