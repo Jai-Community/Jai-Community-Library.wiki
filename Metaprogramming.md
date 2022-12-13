@@ -89,6 +89,23 @@ compute_pi :: () -> float {
   return pi*4.0;
 }
 ```
+Here's another alternative way to write the same functionality. Both are the same, just different syntactic sugar.
+```
+PI :: #run -> float {
+  // calculate pi using the leibniz formula.
+  n := 1.0;
+  s := 1.0;
+  pi := 0.0;
+
+  for 0..10000 {
+    pi +=  1.0 / (s*n);
+    n += 2.0;
+    s = -s;
+  }
+  return pi*4.0;
+}
+```
+
 Any arbitrary set of `#run` directives may be executed, even values that depend on one another. Circular dependencies (e.g. where a depends on b and b depends on a) will result in a compiler error.
 ```
 a := #run f1();
