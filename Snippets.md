@@ -16,6 +16,23 @@ swap :: (a: Code, b: Code) #expand {
 }
 ```
 
+### Using relative pointer-based strings
+
+```odin
+S :: struct {
+    str : string~s8;
+    utf8 : [5]u8;
+}
+
+s : S;
+s.utf8 = .[0xE3, 0x8B, 0xA1, 0, 0];
+
+write_relative_pointer(u8, *s.str.data, *s.utf8); // In module Basic
+s.str.count = 3; // Bytes
+
+print("'%'\n", s.str); // Should print '㋡'
+```
+
 ### Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
@@ -55,7 +72,7 @@ main :: () {
     str := input();
 }
 ```
-Don't forget to remove the CR at the end of lines.
+Don't forget to remove the carriage return (e.g. `\r`, CR) at the end of lines.
 
 If you want a blocking input in the Linux console, this is the corresponding Linux console input example:
 ```
@@ -84,6 +101,9 @@ function_with_bug :: () {
 
 ### Quick and Dirty Bytecode Debugger
 Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debugger main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
+
+
+## Metaprogramming
 
 ### Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
@@ -122,23 +142,6 @@ Basic.array_add(*import_path, ..options.import_path);
 Basic.array_add(*import_path, "/my/own/path/modules");
 options.import_path = import_path;
 Compiler.set_build_options(options, workspace);
-```
-
-### Using relative pointer-based strings
-
-```odin
-S :: struct {
-    str : string~s8;
-    utf8 : [5]u8;
-}
-
-s : S;
-s.utf8 = .[0xE3, 0x8B, 0xA1, 0, 0];
-
-write_relative_pointer(u8, *s.str.data, *s.utf8); // In module Basic
-s.str.count = 3; // Bytes
-
-print("'%'\n", s.str); // Should print '㋡'
 ```
 
 ### Bake structs
