@@ -229,17 +229,6 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
-## Using defer to close files
-After opening a file-like handle, you can use `defer` to close the said handle.
-```
-#import "File";
-
-file := file_open("my_file.txt");
-defer file_close(*file);
-// do something with the file.
-
-```
-
 ## Adding Import Path to Compiler
 
 If you want to import custom modules in another directory than the compiler modules:
