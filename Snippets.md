@@ -347,6 +347,8 @@ main :: () {
 ```
 J. Blow: _The only caveat here being, if you start a new thread you need to call `init_stack_checker()` on that thread. To catch this, it’s probably good to `assert(context.stack_base != null)` inside `is_in_stack()`._
 
+## Assembly Language
+
 ### BLSR - Reset Lowest Set Bit
 `BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
 You can find more information on `BLSR` [here](https://www.felixcloutier.com/x86/blsr).
@@ -432,6 +434,8 @@ can be translated into:
 ```
 The `movd` assembly instruction transfers `value` into the xmm0 vector register, and `pbroadcastw` takes the `xmm0` and broadcasts it to the rest of the values.
 
+## Concurrency
+
 ### Go style channels
 This is a super simple example of Go-style blocking channels. Note that this channel implementation is so simplistic it doesn't do any locking. It should work fine in certain situations but you may want to add locking.
 
@@ -505,6 +509,8 @@ print("Read from d: %\n", channel_read(*d));
 channel_reset(*d);
 print("Read from d: %\n", channel_read_all(*d));
 ```
+
+## Function and Struct Polymorphism
 
 ### Tagged Union
 A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
