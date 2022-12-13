@@ -4,8 +4,10 @@ This is a miscellaneous collection of code-examples and snippets that might be u
 
 > TODO: This section is a bit messy, and can be better organized into categories.
 
+## Functions / Macros
+
 ### Swap macro
-Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, except with much better typechecking and less error prone.
+Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, in C, except with much better typechecking and less error prone.
 ```
 swap :: (a: Code, b: Code) #expand {
   t := (#insert a);
@@ -68,6 +70,8 @@ main :: () {
 }
 ```
 
+## Debugging
+
 ### Ad-Hoc print debugging
 Sometimes, you want to find bugs in your program in the old-fashioned way: print debugging. Using a print and a defer print statement, you can locate the bug line quickly.
 
@@ -80,7 +84,6 @@ function_with_bug :: () {
 
 ### Quick and Dirty Bytecode Debugger
 Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debugger main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
-
 
 ### Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
