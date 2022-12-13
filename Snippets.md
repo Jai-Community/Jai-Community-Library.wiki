@@ -14,61 +14,6 @@ swap :: (a: Code, b: Code) #expand {
 }
 ```
 
-## Resizable Array with initial size
-
-This reserves space for `count` number of `T`s and makes the array resizable. 
-Same signature as `NewArray`, but returning a `[..]T`.
-
-```
-NewResizableArray :: (count: s64, $T: Type, $initialized := true, allocator: Allocator = .{}, alignment: s32 = -1) -> [..]T {
-    arr := NewArray(count, T, initialized, allocator, alignment); // ! alloc
-    res := resizable(arr);
-    res.count = 0;
-    return res;
-}
-```
-
-## Pool memory
-Simple usage of `Pool` memory allocator to automatically free memory of a code block:
-```
-#import "Basic";
-Pool :: #import "Pool";
-
-pool :: (code: Code) #expand {
-    _pool: Pool.Pool;
-    Pool.set_allocators(*_pool);
-    
-    {
-        push_allocator(Pool.pool_allocator, *_pool);
-        #insert code;
-    }
-
-    print("The pool contains % bytes.\n", _pool.memblock_size - _pool.bytes_left);
-    print("Releasing the pool now.\n");
-    Pool.release(*_pool);
-}
-```
-Can be used via
-```
-x: string; // define variables that need to out-live the pool outside
-pool(#code {
-    // your code here
-    x = "some allocated data";
-});
-print(x);
-```
-
-## Measure code performance using a macro
-You can take the small example that measures the performances of a piece of code, and place it into a macro.
-```
-performance_test :: (code: Code) #expand {
-  secs := get_time();
-  #insert code; // do some work.
-  secs = get_time() - secs;
-  print("Piece of code took % seconds\n", secs);
-}
-```
-
 ## Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
@@ -120,50 +65,6 @@ main :: () {
   bytes_read := read(STDIN_FILENO, buffer.data, buffer.count-1);
   str := to_string(buffer.data, bytes_read);
   print("Here is the string from console input: %\n", str);
-}
-```
-## Abstracting Loops
-
-When you find you must perform the same loop logic in various places in your program, you may use a one-off `for_expansion` to abstract the pattern.
-
-For example, let's say we have `players`, a buffer array of `Player` structs, and as players join over the network this array gets populated while `player_count` is incremented.  You will want to loop over the connected players in various places in your code, and each time you do you must use the same loop logic, which will be one of these:
-
-```jai
-// option (a)
-
-for player_index: 0 .. player_count - 1 {
-    player := players[player_index];
-    // ...
-}
-
-
-// option (b)
-
-for player, player_index: players {
-    if player_index >= player_count  break;
-    // ...
-}
-```
-
-Neither of these options are especially nice; there's more noise than we'd like, and both take two lines to set up (allowing for the possibility of a mistaken omission, particularly with the second option).  
-
-We can use a `for_expansion` to clean this up:
-
-```jai
-active_players: struct {};
-for_expansion :: (_: *type_of(active_players), body: Code, flags: For_Flags) #expand {
-    for `it, `it_index: players {
-        if it_index >= player_count  break;
-        #insert body;
-    }
-}
-```
-
-Now, any time we want to loop over the active players we simply do this:
-
-```jai
-for player: active_players {
-    // ...
 }
 ```
 
