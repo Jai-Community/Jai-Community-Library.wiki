@@ -131,6 +131,63 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
+### for_each_member
+A quick helper to create some code for each member in a structure. (Not recursive)
+
+```
+// %1          = member name
+// type_of(%1) = member type
+for_each_member :: ($T: Type, format: string) -> string
+{
+    builder: String_Builder;
+    defer free_buffers(*builder);
+
+    struct_info := cast(*Type_Info_Struct) T;
+    assert(struct_info.type == Type_Info_Tag.STRUCT);
+
+    for struct_info.members 
+    {
+        if it.flags & .CONSTANT continue;
+
+        print_to_builder(*builder, format, it.name);
+    }
+
+    return builder_to_string(*builder);
+}
+```
+
+Usage:
+```
+serialize_structure :: (s: $T, builder: *String_Builder) -> success: bool
+{
+    #insert #run for_each_member(type_of(s), "if !serialize(s.%1, builder) return false;\n" );
+    return true;
+}
+serialize  :: (to_serialize: int, builder: *String_Builder) -> success: bool { return true; } // @Placeholder
+serialize  :: (to_serialize: u16, builder: *String_Builder) -> success: bool { return true; } // @Placeholder
+
+main :: ()
+{
+    Player :: struct
+    {
+        status: u16;
+        health: int;
+    }
+    p: Player;
+    
+    builder: String_Builder;
+    defer free_buffers(*builder);
+
+    success := serialize_structure(p, *builder);
+}
+```
+
+Adds the following to the polymorphic serialize_structure(Player, *String_Builder) function
+```
+if !serialize(s.status, builder) return false;
+if !serialize(s.health, builder) return false;
+```
+
 ### Adding Import Path to Compiler
 
 If you want to import custom modules in another directory than the compiler modules:
@@ -184,6 +241,77 @@ main :: () {
 }
 ```
 
+### Writing and loading dynamic libraries
+
+Build.jai:
+
+```
+// build.jai
+#import "Basic";
+#import "Compiler";
+
+build :: ()
+{
+    // Build the dll
+    {
+        w := compiler_create_workspace();
+        options := get_build_options(w);
+        options.output_type = .DYNAMIC_LIBRARY;
+        options.output_executable_name = "dll";
+        set_build_options(options, w);
+
+        compiler_begin_intercept(w);
+        add_build_file("dll.jai", w);
+        while true {
+            message := compiler_wait_for_message();
+            if !message || message.kind == .COMPLETE  break;
+        }
+        compiler_end_intercept(w);
+    }
+
+    // Build the exe after 
+    {
+        w := compiler_create_workspace();
+        options := get_build_options(w);
+        set_build_options(options, w);
+        add_build_file("main.jai", w);
+    }
+
+    set_build_options_dc(.{do_output=false});
+}
+
+#run build();
+```
+
+dll.jai:
+
+```
+//dll.jai
+#import "Basic";
+
+// Add #c_call and push a fresh context here if you plan on calling this from another language
+#program_export dll_func :: ()
+{
+    print("Hello Sailor");
+}
+```
+
+main.jai
+
+```
+//main.jai
+#import "Basic";
+
+main :: ()
+{
+    dll_func();
+}
+
+dll_func :: () #foreign dll;
+
+dll :: #foreign_library "dll";
+```
+
 ### Detect if variable is on Stack
 
 J. Blow: _There is no “the heap”, as there are many allocators with their own heaps. If you knew what all the allocators were, you might be able to ask them if it’s in their memory (which we do not provide at this time for the default allocator)._
@@ -218,66 +346,6 @@ main :: () {
 }
 ```
 J. Blow: _The only caveat here being, if you start a new thread you need to call `init_stack_checker()` on that thread. To catch this, it’s probably good to `assert(context.stack_base != null)` inside `is_in_stack()`._
-
-
-### Tagged Union
-A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
-
-We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the name of the field you want. The `types` are the field's corresponding name:
-```
-Tag_Union :: struct(fields: [] string, types: []Type) {
-  tag: Type;
-  #insert -> string {
-    builder: String_Builder;
-    defer free_buffers(*builder);
-    count := fields.count - 1;
-    print_to_builder(*builder, "union {\n");
-    for i: 0..count {
-      print_to_builder(*builder, "  %1: %2;\n", fields[i], types[i]);
- 
-    }
-    print_to_builder(*builder, "}\n");
-    result := builder_to_string(*builder);
-    return result;
-  }
-}
-```
-And define a `set` function for the Tagged Union:
-```
-set :: (u: *$Tag/Tag_Union, value: $T) {
-  #insert -> string {
-    count := u.fields.count - 1;
-    for i: 0..count {
-      if T == Tag.types[i] {
-        code :: #string END
-           u.tag = type_of(value);
-           u.% = value;
-        END
-        return sprint(code, Tag.fields[i]);
-      }
-    }
-    assert(false, "Invalid value: %\n", T);
-    return "assert(false)";
-  }
-}
-```
-With both of these definitions, we can define and use a tagged union as follows:
-```
-fields :: string.["int_a", "float_b", "string_c"];
-types  :: Type.[int, float, string];
-
-tag_union: Tag_Union(fields, types);
-set(*tag_union, 10);
-print("tag_union.int_a=% tag_union.tag=%\n", tag_union.int_a, tag_union.tag);
-
-set(*tag_union, 3.14);
-print("tag_union.float_b=% tag_union.tag=%\n", tag_union.float_b, tag_union.tag);
-
-set(*tag_union, "Han Solo");
-print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
-```
-
-The above implementation has a drawback in that it cannot be used in combination with `if #complete`, which is handy if you'd like to ensure you update various places in your code when you add a new type to your `Tagged_Union`. This can be supported by replacing the `tag : Type;` member with a `kind : Kind;` enum member, which can be generated (in the `#insert -> string` block in the main struct) to have members with names corresponding to the names in the `types` struct parameter (using the `type_to_string` function in the `Basic` module). Using `if #complete` is more flexible than some custom macro that could be implemented since the cases can be handled in any order and can use `#through` to fallthrough into each other.
 
 ### BLSR - Reset Lowest Set Bit
 `BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
@@ -438,62 +506,66 @@ channel_reset(*d);
 print("Read from d: %\n", channel_read_all(*d));
 ```
 
-### for_each_member
-A quick helper to create some code for each member in a structure. (Not recursive)
+### Tagged Union
+A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
 
+We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the name of the field you want. The `types` are the field's corresponding name:
 ```
-// %1          = member name
-// type_of(%1) = member type
-for_each_member :: ($T: Type, format: string) -> string
-{
+Tag_Union :: struct(fields: [] string, types: []Type) {
+  tag: Type;
+  #insert -> string {
     builder: String_Builder;
     defer free_buffers(*builder);
-
-    struct_info := cast(*Type_Info_Struct) T;
-    assert(struct_info.type == Type_Info_Tag.STRUCT);
-
-    for struct_info.members 
-    {
-        if it.flags & .CONSTANT continue;
-
-        print_to_builder(*builder, format, it.name);
+    count := fields.count - 1;
+    print_to_builder(*builder, "union {\n");
+    for i: 0..count {
+      print_to_builder(*builder, "  %1: %2;\n", fields[i], types[i]);
+ 
     }
-
-    return builder_to_string(*builder);
+    print_to_builder(*builder, "}\n");
+    result := builder_to_string(*builder);
+    return result;
+  }
 }
 ```
-
-Usage:
+And define a `set` function for the Tagged Union:
 ```
-serialize_structure :: (s: $T, builder: *String_Builder) -> success: bool
-{
-    #insert #run for_each_member(type_of(s), "if !serialize(s.%1, builder) return false;\n" );
-    return true;
-}
-serialize  :: (to_serialize: int, builder: *String_Builder) -> success: bool { return true; } // @Placeholder
-serialize  :: (to_serialize: u16, builder: *String_Builder) -> success: bool { return true; } // @Placeholder
-
-main :: ()
-{
-    Player :: struct
-    {
-        status: u16;
-        health: int;
+set :: (u: *$Tag/Tag_Union, value: $T) {
+  #insert -> string {
+    count := u.fields.count - 1;
+    for i: 0..count {
+      if T == Tag.types[i] {
+        code :: #string END
+           u.tag = type_of(value);
+           u.% = value;
+        END
+        return sprint(code, Tag.fields[i]);
+      }
     }
-    p: Player;
-    
-    builder: String_Builder;
-    defer free_buffers(*builder);
-
-    success := serialize_structure(p, *builder);
+    assert(false, "Invalid value: %\n", T);
+    return "assert(false)";
+  }
 }
 ```
+With both of these definitions, we can define and use a tagged union as follows:
+```
+fields :: string.["int_a", "float_b", "string_c"];
+types  :: Type.[int, float, string];
 
-Adds the following to the polymorphic serialize_structure(Player, *String_Builder) function
+tag_union: Tag_Union(fields, types);
+set(*tag_union, 10);
+print("tag_union.int_a=% tag_union.tag=%\n", tag_union.int_a, tag_union.tag);
+
+set(*tag_union, 3.14);
+print("tag_union.float_b=% tag_union.tag=%\n", tag_union.float_b, tag_union.tag);
+
+set(*tag_union, "Han Solo");
+print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
 ```
-if !serialize(s.status, builder) return false;
-if !serialize(s.health, builder) return false;
-```
+
+The above implementation has a drawback in that it cannot be used in combination with `if #complete`, which is handy if you'd like to ensure you update various places in your code when you add a new type to your `Tagged_Union`. This can be supported by replacing the `tag : Type;` member with a `kind : Kind;` enum member, which can be generated (in the `#insert -> string` block in the main struct) to have members with names corresponding to the names in the `types` struct parameter (using the `type_to_string` function in the `Basic` module). Using `if #complete` is more flexible than some custom macro that could be implemented since the cases can be handled in any order and can use `#through` to fallthrough into each other.
+
+
 ### Interface/Trait
 
 Below, you will find two approaches to implementing interfaces/traits in Jai. The first one is manual, the second one will use macros.
@@ -674,79 +746,6 @@ Tweet :: struct {
       }
    );
 }
-```
-
-
-
-### Writing and loading dynamic libraries
-
-Build.jai:
-
-```
-// build.jai
-#import "Basic";
-#import "Compiler";
-
-build :: ()
-{
-    // Build the dll
-    {
-        w := compiler_create_workspace();
-        options := get_build_options(w);
-        options.output_type = .DYNAMIC_LIBRARY;
-        options.output_executable_name = "dll";
-        set_build_options(options, w);
-
-        compiler_begin_intercept(w);
-        add_build_file("dll.jai", w);
-        while true {
-            message := compiler_wait_for_message();
-            if !message || message.kind == .COMPLETE  break;
-        }
-        compiler_end_intercept(w);
-    }
-
-    // Build the exe after 
-    {
-        w := compiler_create_workspace();
-        options := get_build_options(w);
-        set_build_options(options, w);
-        add_build_file("main.jai", w);
-    }
-
-    set_build_options_dc(.{do_output=false});
-}
-
-#run build();
-```
-
-dll.jai:
-
-```
-//dll.jai
-#import "Basic";
-
-// Add #c_call and push a fresh context here if you plan on calling this from another language
-#program_export dll_func :: ()
-{
-    print("Hello Sailor");
-}
-```
-
-main.jai
-
-```
-//main.jai
-#import "Basic";
-
-main :: ()
-{
-    dll_func();
-}
-
-dll_func :: () #foreign dll;
-
-dll :: #foreign_library "dll";
 ```
 
 ## Object-oriented with macros
