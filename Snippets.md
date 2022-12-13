@@ -312,6 +312,57 @@ dll_func :: () #foreign dll;
 dll :: #foreign_library "dll";
 ```
 
+### Build-script with inlining enabled
+
+The following is a minimal build-script that enables inlining (via `inline`).
+Compile your program, e.g. `main.jai`, via `jai build.jai -- main`.
+
+```
+#import "Basic";
+#import "Compiler";
+
+#run build();
+
+build :: () {
+    w := compiler_create_workspace("Target Program");
+    if !w {
+        print("Workspace creation failed.\n");
+        return;
+    }
+    
+    options := get_build_options(w);
+
+    args := options.compile_time_command_line;
+    print("\nargs: %\n", args);
+    filename := args[0];
+
+    options.output_executable_name = filename;
+    
+    // activate inlining
+    options.enable_bytecode_inliner = true;
+    
+    set_build_options(options, w);
+
+    compiler_begin_intercept(w);
+    add_build_file(sprint("%.jai", filename), w);
+    message_loop();
+    compiler_end_intercept(w);
+
+    set_build_options_dc(.{do_output=false});
+}
+
+message_loop :: () {
+    while true {
+        message := compiler_wait_for_message();
+
+        if message.kind == {
+            case .COMPLETE;
+                break;
+        }
+    }
+}
+```
+
 ### Detect if variable is on Stack
 
 J. Blow: _There is no “the heap”, as there are many allocators with their own heaps. If you knew what all the allocators were, you might be able to ask them if it’s in their memory (which we do not provide at this time for the default allocator)._
@@ -1135,53 +1186,3 @@ foo(123); // triggers `Error: #modify returned false: T must be ENUM`
 foo(Bar.ASD);
 ```
 
-## Build-script with inlining enabled
-
-The following is a minimal build-script that enables inlining (via `inline`).
-Compile your program, e.g. `main.jai`, via `jai build.jai -- main`.
-
-```
-#import "Basic";
-#import "Compiler";
-
-#run build();
-
-build :: () {
-    w := compiler_create_workspace("Target Program");
-    if !w {
-        print("Workspace creation failed.\n");
-        return;
-    }
-    
-    options := get_build_options(w);
-
-    args := options.compile_time_command_line;
-    print("\nargs: %\n", args);
-    filename := args[0];
-
-    options.output_executable_name = filename;
-    
-    // activate inlining
-    options.enable_bytecode_inliner = true;
-    
-    set_build_options(options, w);
-
-    compiler_begin_intercept(w);
-    add_build_file(sprint("%.jai", filename), w);
-    message_loop();
-    compiler_end_intercept(w);
-
-    set_build_options_dc(.{do_output=false});
-}
-
-message_loop :: () {
-    while true {
-        message := compiler_wait_for_message();
-
-        if message.kind == {
-            case .COMPLETE;
-                break;
-        }
-    }
-}
-```
