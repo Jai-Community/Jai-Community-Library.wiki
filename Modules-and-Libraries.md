@@ -142,6 +142,17 @@ secs = get_time() - secs;
 print("funct :: () took % seconds\n", secs);
 ```
 
+### Measure code performance using a macro
+You can take the small example that measures the performances of a piece of code, and place it into a macro.
+```
+performance_test :: (code: Code) #expand {
+  secs := get_time();
+  #insert code; // do some work.
+  secs = get_time() - secs;
+  print("Piece of code took % seconds\n", secs);
+}
+```
+
 
 ### exit function
 exit is a function that immediately terminates the program. Make sure to flush and close any open files and networking sockets you are using before exiting the program.
