@@ -9,11 +9,20 @@ Missing the `println` command? Just use
 ```
 println :: inline (msg: string, args: ..Any) {
     print(msg, ..args);
-    print("\n");
+    #if OS == .WINDOWS {
+      print("\r\n");
+    } else #if OS == .LINUX {
+      print("\n");
+    }
 }
 
 println :: inline (arg: Any) {
-    print("%\n", arg);
+    print("%", arg);
+    #if OS == .WINDOWS {
+      print("\r\n");
+    } else #if OS == .LINUX {
+      print("\n");
+    }
 }
 ```
 
