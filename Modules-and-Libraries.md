@@ -235,6 +235,21 @@ array_reserve :: (array: *[..] $T, desired_items: s64);
 ```
 Reserves a certain amount of elements in an array.
 
+
+### Resizable Array with initial size
+
+This reserves space for `count` number of `T`s and makes the array resizable. 
+Same signature as `NewArray`, but returning a `[..]T`.
+
+```
+NewResizableArray :: (count: s64, $T: Type, $initialized := true, allocator: Allocator = .{}, alignment: s32 = -1) -> [..]T {
+    arr := NewArray(count, T, initialized, allocator, alignment); // ! alloc
+    res := resizable(arr);
+    res.count = 0;
+    return res;
+}
+```
+
 ## File
 ### Open and write the entire file
 Elementary example to open and write the entire file.
