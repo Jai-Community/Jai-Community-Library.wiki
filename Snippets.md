@@ -4,7 +4,7 @@ This is a miscellaneous collection of code-examples and snippets that might be u
 
 > TODO: This section is a bit messy, and can be better organized into categories.
 
-## Swap macro
+### Swap macro
 Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, except with much better typechecking and less error prone.
 ```
 swap :: (a: Code, b: Code) #expand {
@@ -14,7 +14,7 @@ swap :: (a: Code, b: Code) #expand {
 }
 ```
 
-## Blocking Console Input
+### Blocking Console Input
 
 If you want a blocking input in the Windows console, use this:
 ```
@@ -68,7 +68,7 @@ main :: () {
 }
 ```
 
-## Ad-Hoc print debugging
+### Ad-Hoc print debugging
 Sometimes, you want to find bugs in your program in the old-fashioned way: print debugging. Using a print and a defer print statement, you can locate the bug line quickly.
 
 ```
@@ -78,11 +78,11 @@ function_with_bug :: () {
 }
 ```
 
-## Quick and Dirty Bytecode Debugger
+### Quick and Dirty Bytecode Debugger
 Jai has a simple bytecode debugger. This bytecode debugger can be accessed by doing `jai -debugger main.jai`. To debug your entire program in the bytecode debugger, you can do `#run main()`.
 
 
-## Unrolling Loops
+### Unrolling Loops
 Sometimes, one might want to unroll loops to optimize a program's execution speed so that the program does less branching. Loops can be unrolled through a mixture of `#insert` directives and macros. In this example below, we unroll a basic for loop that counts from 0 to 10.
 ```
 unroll_for_loop :: (a: int, b: int, body: Code) #expand {
@@ -108,7 +108,7 @@ unroll_for_loop(0, 10, #code {
 });
 ```
 
-## Adding Import Path to Compiler
+### Adding Import Path to Compiler
 
 If you want to import custom modules in another directory than the compiler modules:
 
@@ -121,7 +121,7 @@ options.import_path = import_path;
 Compiler.set_build_options(options, workspace);
 ```
 
-## Using relative pointer-based strings
+### Using relative pointer-based strings
 
 ```odin
 S :: struct {
@@ -138,7 +138,7 @@ s.str.count = 3; // Bytes
 print("'%'\n", s.str); // Should print '㋡'
 ```
 
-## Bake structs
+### Bake structs
 You can't directly bake a struct at compile time; the closest you can get is to compute the struct then stash its memory representation, and then retrieve it at runtime:
 
 ```jai
@@ -178,7 +178,7 @@ main :: () {
 }
 ```
 
-## Detect if variable is on Stack
+### Detect if variable is on Stack
 
 J. Blow: _There is no “the heap”, as there are many allocators with their own heaps. If you knew what all the allocators were, you might be able to ask them if it’s in their memory (which we do not provide at this time for the default allocator)._
 _Asking if a variable is on the stack is easier. We were going to add a stack-range-reporting intrinsic, but, it’s not really necessary for stuff like this. You just take an address of a local variable at startup, and have your “is this thing on the stack” take an address of its own local variable, and ask if the target address is between those two locations._
@@ -214,7 +214,7 @@ main :: () {
 J. Blow: _The only caveat here being, if you start a new thread you need to call `init_stack_checker()` on that thread. To catch this, it’s probably good to `assert(context.stack_base != null)` inside `is_in_stack()`._
 
 
-## Tagged Union
+### Tagged Union
 A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
 
 We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the name of the field you want. The `types` are the field's corresponding name:
@@ -273,7 +273,7 @@ print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.ta
 
 The above implementation has a drawback in that it cannot be used in combination with `if #complete`, which is handy if you'd like to ensure you update various places in your code when you add a new type to your `Tagged_Union`. This can be supported by replacing the `tag : Type;` member with a `kind : Kind;` enum member, which can be generated (in the `#insert -> string` block in the main struct) to have members with names corresponding to the names in the `types` struct parameter (using the `type_to_string` function in the `Basic` module). Using `if #complete` is more flexible than some custom macro that could be implemented since the cases can be handled in any order and can use `#through` to fallthrough into each other.
 
-## BLSR - Reset Lowest Set Bit
+### BLSR - Reset Lowest Set Bit
 `BLSR`, or Reset Lowest Set Bit, is an instruction that copies all bits from the source into the destination, and sets the least significant bit to zero. This is equivalent to `a &= a-1`.
 You can find more information on `BLSR` [here](https://www.felixcloutier.com/x86/blsr).
 
@@ -302,7 +302,7 @@ When we run this code, we get:
 11111000
 ```
 
-## Reversing 64-bits using Inline Assembly
+### Reversing 64-bits using Inline Assembly
 This is some code to reverse a 64-bit integer, translated from an objdump on a clang intrinsic. `movabs` can be replaced by a `mov.q`.
 
 ```
@@ -340,7 +340,7 @@ bit_reverse64  :: (x: u64) -> u64 #expand {
 There is some Intel Intrinsic SIMD code that is easy to translate into the Jai inline assembly language. However, there are some examples where this can be difficult, especially when the Intel Intrinsic does not come with a corresponding SIMD instruction. This is a list of some difficult to translate instructions, and an effective way of translating them.
 
 
-## _mm256_set1_epi32
+### _mm256_set1_epi32
 The Intel Intrinsic Instruction `_mm256_set1_epi32` initializes 256-bit vector with scalar integer values. This instruction does not corresponding to any Intel AVX instruction. 
 
 The following C++ SIMD code snippet: 
@@ -358,7 +358,7 @@ can be translated into:
 ```
 The `movd` assembly instruction transfers `value` into the xmm0 vector register, and `pbroadcastw` takes the `xmm0` and broadcasts it to the rest of the values.
 
-## Go style channels
+### Go style channels
 This is a super simple example of Go-style blocking channels. Note that this channel implementation is so simplistic it doesn't do any locking. It should work fine in certain situations but you may want to add locking.
 
 These channels are bounded, synchronous, blocking, and optionally buffered. To turn off buffering, set n=1. It is obviously meaningless to set n=0.
@@ -432,7 +432,7 @@ channel_reset(*d);
 print("Read from d: %\n", channel_read_all(*d));
 ```
 
-## for_each_member
+### for_each_member
 A quick helper to create some code for each member in a structure. (Not recursive)
 
 ```
@@ -488,11 +488,11 @@ Adds the following to the polymorphic serialize_structure(Player, *String_Builde
 if !serialize(s.status, builder) return false;
 if !serialize(s.health, builder) return false;
 ```
-## Interface/Trait
+### Interface/Trait
 
 Below, you will find two approaches to implementing interfaces/traits in Jai. The first one is manual, the second one will use macros.
 
-### Manual
+#### Manual
 
 ```
 #import "Basic";
@@ -558,7 +558,7 @@ main :: () {
 }
 ```
 
-### Macro
+#### Macro
 
 Macro definition:
 
@@ -672,7 +672,7 @@ Tweet :: struct {
 
 
 
-## Writing and loading dynamic libraries
+### Writing and loading dynamic libraries
 
 Build.jai:
 
@@ -838,7 +838,7 @@ B :: struct {
 }
 ```
 
-## Optional
+### Optional
 
 This type allows to either have an "valid" value or a "invalid" value, either given by a `sentinel` value (e.g. `-1` for integers), or `void`.
 
@@ -903,7 +903,7 @@ operator == :: (lhs: Optional, rhs: type_of(lhs)) -> bool {
 }
 ```
 
-## Broadcaster / EventBus
+### Broadcaster / EventBus
 
 The `Broadcaster` is a typical design pattern and allows to send `Event`s to it's subscribers by in turn callin their callbacks.
 
@@ -971,7 +971,7 @@ main :: () {
 }
 ```
 
-## Macro: Cast to derived function overload
+### Macro: Cast to derived function overload
 
 The `specialize` macro allows to automatically cast the pointer of a "general" struct to the specialized versions at runtime and call their overloaded functions, see the example below:
 ```
@@ -1104,7 +1104,7 @@ specialize :: (
 }
 ```
 
-## MACRO - Modify Require
+### MACRO - Modify Require
 
 Require a polymorphic function to take parameters of a specific type.
 
