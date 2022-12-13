@@ -60,6 +60,29 @@ The print function supports internationalization and localization.
 print("你好！\n"); // prints hello in Chinese.
 ```
 
+### println function
+You can create your own `println` function from the `print` function.
+```
+println :: inline (msg: string, args: ..Any) {
+    print(msg, ..args);
+    #if OS == .WINDOWS {
+      print("\r\n"); // windows
+    } else #if OS == .LINUX {
+      print("\n"); // linux
+    }
+}
+
+println :: inline (arg: Any) {
+    print("%", arg);
+    #if OS == .WINDOWS {
+      print("\r\n"); // windows
+    } else #if OS == .LINUX {
+      print("\n"); // linux
+    }
+}
+```
+
+
 ### Formatting Variables
 Just like C, Jai supports formatting variables with functions such as `formatFloat`, `formatStruct`, and `formatInt`. These are defined in `modules/Basic/Print.jai`.
 ```
