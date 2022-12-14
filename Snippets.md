@@ -2,8 +2,6 @@
 
 This is a miscellaneous collection of code-examples and snippets that might be useful in your development.
 
-> TODO: This section is a bit messy, and can be better organized into categories.
-
 ## Functions / Macros
 
 ### Swap macro
@@ -72,7 +70,7 @@ main :: () {
     str := input();
 }
 ```
-Don't forget to remove the carriage return (e.g. `\r`, CR) at the end of lines.
+Don't forget to remove the carriage return (e.g. `"\r"`, CR) at the end of lines.
 
 If you want a blocking input in the Linux console, this is the corresponding Linux console input example:
 ```
