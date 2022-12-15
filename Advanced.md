@@ -55,11 +55,11 @@ c += a;
 Adding the keyword `#symmetric` to any two parameter function causes the order of two parameters to be irrelevant. We can define `operator *` on a `Vector3` to mean scalar multiplication:
 ```
 operator *:: (a: Vector3, b: float)->Vector3 #symmetric {
-  b: Vector3;
-  b.x = a.x * b;
-  b.y = a.y * b;
-  b.z = a.z * b;
-  return b;
+  c: Vector3;
+  c.x = a.x * b;
+  c.y = a.y * b;
+  c.z = a.z * b;
+  return c;
 }
 
 a := Vector3.{3.0, 4.0, 5.0};
