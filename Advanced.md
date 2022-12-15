@@ -63,8 +63,10 @@ operator *:: (a: Vector3, b: float)->Vector3 #symmetric {
 }
 
 a := Vector3.{3.0, 4.0, 5.0};
-c := a * 3;
-c  = 3 * a;
+c: Vector3;
+c = a * 3;
+c = 3 * a;
+c *= 3;
 ```
 As the example above shows, the `#symmetric` keyword allows someone to create a `Vector3` with an `operator *` that can perform both `a * 3` and `3 * a`.
 
