@@ -1543,6 +1543,71 @@ case D; print("e=D\n");
 }
 ```
 
+`using` can contain modifiers to allow for more fine grained control over the `using`. This is useful especially when programs get larger and there are more naming conflicts. Here are some modifiers that can be applied to `using`:
+* `,only`
+* `,except` 
+* `,map`
+
+`,except` means the `using` will import all identifiers found, except the identifiers found in the name list. The identifiers in the named list will be excluded from the `using`.
+
+```
+Obj :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+function :: (using, except(x) obj: Obj) {
+  print("obj.x = %\n", obj.x); // x is excluded by the 'except', so need to access it by obj.x
+  print("obj.y = %\n", y);     // y is included in the using
+  print("obj.z = %\n", z);
+}
+```
+
+`,only` means the `using` will only apply to the names listed in the name list, and ignore everything else. The identifiers not found in the named list will be excluded from the `using`.
+
+```
+Obj :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+function :: (using, only(x) obj: Obj) {
+  print("obj.x = %\n", x);         // x is included in the only, so it can be access by only typing 'x'
+  print("obj.y = %\n", obj.y);
+  print("obj.z = %\n", obj.z);     
+}
+```
+
+`,map` takes in a function that modifies an array of strings, and maps all the function names to a different set of names of your choosing.
+```
+Obj :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+add_a_char :: (array: [] string) {
+  character := "0";
+  for *identifier: array {
+    // str = str + "0"
+    <<identifier = join(<<identifier, character);
+  }
+}
+
+function :: (using, map(add_a_char) obj: Obj) {
+  print("obj.x0 = %\n", x0); // x 
+  print("obj.y0 = %\n", y0); // y 
+  print("obj.z0 = %\n", z0);
+}
+
+#import "Basic";
+#import "String";
+```
+
+In the following example, we change all the identifiers in the struct from `x`, `y`, `z` to `x0`, `y0`, and `z0`.
+
 ### #as compiler directive
 `#as` indicates that a struct can implicitly cast to one of its members. It is similar to using, except #as does not also import the names. #as works on non-struct-typed members. For example, you can make a struct with a int member, mark that #as, and pass that struct implicitly to any procedure taking a int argument.
 
