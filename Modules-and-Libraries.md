@@ -31,6 +31,7 @@ This module contains the "basic" things you probably want in a program. This mod
 * String Builder
 * time routines
 * sleep
+* temporary allocator
 
 
 ### Print
