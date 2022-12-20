@@ -18,7 +18,6 @@ Libraries and Modules written by the Jai Beta Community.
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
    * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings.
    * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library
-   * [Socket](https://github.com/smari/jai-socket) - Basic socket library.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
    * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.
@@ -47,7 +46,6 @@ Libraries and Modules written by the Jai Beta Community.
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.
    * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple static http server written in jai.
-   * [jai-subprocess](https://github.com/smari/jai-subprocess) - Manage and communicate with subprocesses
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
