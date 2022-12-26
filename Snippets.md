@@ -1,6 +1,8 @@
-# Snippets
+# Snippets / Benchmarks
 
 This is a miscellaneous collection of code-examples and snippets that might be useful in your development.
+
+Benchmarks are code examples created by the Jai Community to stress test the Jai Compiler in terms of code generation quality. If a Jai Beta Community member feels their Jai Programming Language Project is a good stress test of the language, feel free to put up a benchmark of language. Benchmarks generally give a summary of the program, how the code generation is measured, and description of the program.
 
 ## Functions / Macros
 
@@ -1183,4 +1185,22 @@ Bar :: enum {
 foo(123); // triggers `Error: #modify returned false: T must be ENUM`
 foo(Bar.ASD);
 ```
+
+## Benchmarks
+
+### Ceij (Chess Engine in Jai)
+This Chess Engine is a state of the art open source chess AI that uses the Minimax Algorithm with Alpha Beta Pruning, just like the [Stockfish](https://en.wikipedia.org/wiki/Stockfish_(chess)). This engine uses Efficiently Updatable Neural Networks (NNUE) to evaluate chess positions, and a small handcrafted evaluation for trivial endgames. Because both use the same neural network architecture for the evaluation function, one can compare Ceij to Stockfish one-to-one. 
+
+As a bitboard chess engine, this serves to measure how well Jai can optimize bit manipulation, as well as optimizing assembly code such as `blsr` (reset lowest set bit), `bsf` (bit scan forward), `popcount`. Since neural networks use matrix multiplication, Ceij supports CPU with no special SIMD as well as CPUs with AVX2 support.
+
+***TODO: elaborate more on the performance*** <YAWN> I'm tired and heading to bed...
+
+Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
+
+
+
+
+
+
+
 
