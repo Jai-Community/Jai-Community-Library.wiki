@@ -673,6 +673,8 @@ f(3);
 
 `#bake_arguments` does a compile-time currying of a function/parameterized struct.
 
+`#bytes` directive adds binary data to a particular location.
+
 `#c_call` makes the function to use the C calling convention. Used for interacting with libraries written in C.
 
 `#char` makes the next one character string after it into a single ASCII character (e.g. #char "A").
@@ -1130,6 +1132,38 @@ print :: (str: string) {
 
 print("Hello World!\n"); // prints "Hello World!\n".
 ```
+
+## `#bytes` and adding binary data to your program
+
+The `#bytes` directive puts individual bytes into your program as machine code. This could be used to write one's own assembler.
+
+On `x86_64`, the `NOP` assembly instruction has an opcode of `0x90` (see [here](https://www.felixcloutier.com/x86/nop)). Given that inline assembly does not support NOP, and we find ourselves in a situation where we want to use NOP, we can use the bytes directive to get a NOP. Here, we use `#bytes` to add a `NOP` in between the two print statements.
+
+```
+NOP :: 0x90;
+
+print("Hello World");
+#bytes [NOP];         // put a NOP instruction in between two print statements.
+print("Hello World");
+```
+
+Since `#bytes` merely inserts binary data into the program, technically, this means that `#bytes` can do literally almost anything.
+
+```
+main :: () {
+
+  str := "Hello World!\n";
+  ptr := str.data;
+  #asm {
+    mov ecx: gpr === c, ptr;
+  }
+
+  #bytes. [0x90, 0xb8, 0x04, 0x00, 0x00, 0x0,  0xbb, 0x01, 0x00, 0x00, 0x0,
+           0xba, 0x0d, 0x00, 0x00, 0x00, 0xcd, 0x80, 0x90, 0x90, 0xb8, 0x01, 
+           0x00, 0x00, 0x00, 0xbb, 0x00, 0x00, 0x00, 0x00, 0xcd, 0x80];
+}
+```
+On `x86` Linux, this should be the `#bytes` equivalent of "Hello World!". Use `#bytes` to win an Obfuscated Jai Code Competition! :)
 
 ## Deprecated
 You can mark up a function using the directive `deprecated`. Here is an example use case:
