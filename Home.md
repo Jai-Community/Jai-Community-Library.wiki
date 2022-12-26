@@ -79,7 +79,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    12. [GetRect](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#getrect)
    13. [Threads](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#threads)
    14. [Pool](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#pool)
-6. [Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
+6. [Snippets / Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets)
    1. [Functions/Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#functions--macros)
    2. [Debugging](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#debugging)
    3. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#metaprogramming)
