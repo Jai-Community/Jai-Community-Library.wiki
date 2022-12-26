@@ -50,7 +50,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    9. [Program Entry Point Details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#program-entry-point-details)
    10. [Cache Alignment](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#cache-alignment)
    11. [Inline Assembly](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#inline-assembly)
-   12. [#bytes and adding binary data] (https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#bytes-and-adding-binary-data-to-your-program)
+   12. [#bytes and Adding binary data](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#bytes-and-adding-binary-data-to-your-program)
    13. [Deprecated](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#deprecated)
 4. [Metaprogramming](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming)
    1. [Introduction](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#introduction)
