@@ -64,6 +64,10 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Artificial Intelligence and Machine Learning**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
+
+### **Operating Systems**
+   * [theos](https://github.com/dlandahl/theos) - The Operating System. An Operating System built in Jai
+
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 ### **Compilation**
