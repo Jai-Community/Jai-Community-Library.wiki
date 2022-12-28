@@ -886,11 +886,10 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 `.z` is the AVX512F is in the feature set, zmmword (512-bit)
 
 ### Assembly Limitations
-There are no `goto`, `jump`, `nop`, or `call` instructions. You cannot call a function in the middle of an assembly block. Looping and branching can only be implemented through typical `while`, `if`, and `for` loops.
+There are no `goto`, `jump`, `nop`, or `call` instructions. You cannot call a function in the middle of an assembly block. Looping and branching can only be implemented through typical `while`, `if`, and `for` loops. You cannot modify/change the stack pointer using assembly. Modifying the stack pointer does not work robustly in Jai, so this is not supported at all.
 
 ### List of All the Assembly Instructions
-Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible assembly instructions supported: https://www.felixcloutier.com/x86/index.html
-Note: This list is based on the my best knowledge. This list could possibly be incorrect, but as far as I know, this is a correct list.
+Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible x86-64 assembly instructions supported: https://www.felixcloutier.com/x86/index.html
 
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
@@ -929,12 +928,11 @@ Here are some valid assembly language syntax declaration examples:
 }
 ```
 
-
 ### Register Allocation
 In inline assembly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
 
 ### Pinning a variable to a register
-The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `sp`, `bp`, `si`, `di`, or an integer between 0 and 15 (representing SIMD registers from `xmm0` to `xmm15`.
+The `===` operator is used to pin variables to general purpose registers. In this simplified byte swap example, result is assigned to a register. The `===` operator can be used to map to registers `a`, `b`, `c`, `d`, `bp`, `si`, `di`, or an integer between 0 and 15 (representing SIMD registers from `xmm0` to `xmm15`.
 
 ```
 byte_swap :: (input: s64) -> s64 {
