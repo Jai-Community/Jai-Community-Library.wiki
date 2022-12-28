@@ -1193,7 +1193,16 @@ This Chess Engine is a state of the art open source chess AI that uses the Minim
 
 As a bitboard chess engine, this serves to measure how well Jai can optimize bit manipulation, as well as optimizing assembly code such as `blsr` (reset lowest set bit), `bsf` (bit scan forward), `popcount`. Since neural networks use matrix multiplication, Ceij supports CPU with no special SIMD as well as CPUs with AVX2 support.
 
-***TODO: elaborate more on the performance*** <YAWN> I'm tired and heading to bed...
+As a Minimax Algorithm, this program simulates as many chess positions as possible, and evaluates the goodness of that particular position using a Neural Network. The better the Nodes per Second, the more positions it evaluates, and the faster the program is.
+
+The following data was taken from the starting position after running `Stockfish` and `ceij` engine for 1 minute using an Intel Core i5-9600K CPU with 3.70GHz.
+
+|Engine|Nodes per Second|
+|-------|-------------------|
+|Stockfish AVX2|1190739|
+|Ceij AVX2|916610|
+
+As one can see, `Stockfish` is 20% faster than `Ceij`. If one replaces the custom Jai SIMD assembly code with an [optimized C code](https://github.com/dshawul/nnue-probe) for Neural Network evaluation, Ceij can be only 5% slower than `Stockfish`. This benchmark concludes that Jai is 20% slower than C.
 
 Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
 
