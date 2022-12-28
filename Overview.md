@@ -25,7 +25,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### Performance
 * The goal is to compile 1M lines of code in <1s (from scratch, without delta builds).
 * Official compilation speed of the compiler is 250,000 lines of code per second using the x64 backend, according to the CHANGELOG of beta 0.0.045 (using Sokoban as a benchmark)
-* Optimized Code generated is around ~20% slower than C (but will get better in the future).
+* Optimized Code generated is around ~20% slower than C (see [Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#benchmarks)).
 
 ### Compiler Internals
 * Compiler code is proprietary, but Jonathan intends to open-source later
