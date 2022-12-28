@@ -1199,10 +1199,10 @@ As a Minimax Algorithm, this program simulates as many chess positions as possib
 
 The following data was taken from the starting position after running `Stockfish` and `ceij` engine for 1 minute using an Intel Core i5-9600K CPU with 3.70GHz.
 
-|Engine|Nodes per Second|
-|-------|-------------------|
-|Stockfish AVX2|1190739|
-|Ceij AVX2|916610|
+|Engine|Programming Language|Nodes per Second|
+|-------|--------|-------------------|
+|Stockfish AVX2|C++|1190739|
+|Ceij AVX2|Jai|916610|
 
 As one can see, `Stockfish` is 20% faster than `Ceij`. If one replaces the custom Jai SIMD assembly code with an [optimized C code](https://github.com/dshawul/nnue-probe) for Neural Network evaluation, Ceij can be only 5% slower than `Stockfish`. This benchmark concludes that Jai is 20% slower than C.
 
