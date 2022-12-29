@@ -1201,7 +1201,7 @@ The following data was taken from the starting position after running `Stockfish
 
 |Engine|Programming Language|Nodes per Second|
 |-------|--------|-------------------|
-|Stockfish AVX2|C++|1190739|
+|Stockfish 15 AVX2|C++|1190739|
 |Ceij AVX2|Jai|916610|
 
 As one can see, `Stockfish` is 20% faster than `Ceij`. If one replaces the custom Jai SIMD assembly code with an [optimized C code](https://github.com/dshawul/nnue-probe) for Neural Network evaluation, Ceij can be only 5% slower than `Stockfish`. This benchmark concludes that Jai is 20% slower than C.
