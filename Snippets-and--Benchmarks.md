@@ -1188,7 +1188,7 @@ foo(Bar.ASD);
 
 ## Benchmarks
 
-A set of Jai community project benchmarks.
+A set of Jai community project benchmarks. Benchmarks are code examples created by the Jai Community to stress test the Jai Compiler in terms of code generation quality. If a Jai Beta Community member feels their Jai Programming Language Project is a good stress test of the language, feel free to put up a benchmark of language. Benchmarks generally give a summary of the program, how the code generation is measured, and description of the program.
 
 ### Ceij (Chess Engine in Jai)
 This Chess Engine is a state of the art open source chess AI that uses the Minimax Algorithm with Alpha Beta Pruning, just like [Stockfish](https://en.wikipedia.org/wiki/Stockfish_(chess)). This engine uses Efficiently Updatable Neural Networks (NNUE) to evaluate chess positions, and a small handcrafted evaluation for trivial endgames. Because both use the same neural network architecture for the evaluation function, one can compare Ceij to Stockfish one-to-one. 
