@@ -2,7 +2,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 
 ### History
 * Jonathan Blow started working on the compiler in 2014 as a C++ replacement
-* Jonathan Blow is creating a 3D `Sokoban` commercial video game (still in development) to test the robustness and usability of Jai
+* Jonathan Blow is creating a 3D `Sokoban` commercial video game (still in development) to test the Jai Compiler
 * `Sokoban` is a 3D game around 250,000 lines of Jai code
 * The closed beta started around January 2020
 * During the 1st year, the beta grew to over 100 members
