@@ -983,13 +983,6 @@ Here is a basic example to do load effective address. Note that in `rax*4`, the 
 // #asm {lea.q rax, [rdx + 4*rax];} 
 ```
 
-### Cross Block `#asm` Referencing
-Cross block `#asm` referencing keeps your registers alive across the procedure. LLVM optimizations cound potentially spill them if required.
-```
-block_1 :: #asm { pxor x:, x; }
-block_2 :: #asm { movdqu y:, block_1.x; }
-```
-
 ### Assembly Feature Flag Tagging
 
 When you make a block with assembly feature flag tagging, the compiler will error if you use a feature from a feature set you haven't tagged the block with, unless the feature has been enabled globally in a build script. All the assembly feature flag options can be found in `Machine_X64.jai`. Flag options includes flags such as `AVX` (Advanced Vector Extensions), `MMX` (MMX instructions), `SSE3` (SSE3 instructions), and many other instructions.
