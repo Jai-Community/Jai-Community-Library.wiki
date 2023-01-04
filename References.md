@@ -32,7 +32,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
    * [INI](https://github.com/smari/jai-ini) - INI file reader/writer.
-   * [ContiguousJson](https://github.com/kujukuju/ContiguousJsonJai) - Json reader/writer that keeps the data in contiguous memory.
+   * [ContiguousJson](https://github.com/kujukuju/ContiguousJsonJai) - JSON reader/writer that keeps the data in contiguous memory.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
