@@ -817,7 +817,7 @@ pool :: (code: Code) #expand {
     Pool.set_allocators(*_pool);
     
     {
-        push_allocator(Pool.pool_allocator, *_pool);
+        push_allocator(Pool.pool_allocator_proc, *_pool);
         #insert code;
     }
 
