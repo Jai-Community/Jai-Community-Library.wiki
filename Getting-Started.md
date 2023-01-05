@@ -1351,6 +1351,39 @@ move_person :: (person: *Person, newlocation: Vector2) {
 ```
 As you can see there, assignment of entire structures also works; it will copy the values.
 
+### Initializing Structs
+This section will go through several different ways to initialize a struct. All the different ways are different aesthetic ways to write the same code.
+
+```
+Vec3 :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+```
+The first way we initialize a struct is the most obvious way that we have already seen in previous sections:
+```
+vec3: Vec3;
+vec3.x = 1.0;
+vec3.y = 2.0;
+vec3.z = 3.0;
+```
+`structs` can be initialized using `struct` initializers.
+```
+vec3 := Vec3.{1, 2, 3};
+```
+`struct` initializers can take in named parameters.
+```
+vec3 := Vec3.{x=1, y=2, z=3};
+```
+`struct` initializers work during runtime.
+```
+x := 1.0;
+y := 2.0;
+z := 3.0;
+vec3 := Vec3.{x=x, y=y, z=z};
+```
+
 ## Unions
 Unions are a data type that can only hold one of its non-static fields at a time. Unions have the same exactly functionality like in the C programming language.
 ```
