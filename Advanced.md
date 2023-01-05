@@ -840,6 +840,14 @@ object_array := NewArray(N, Object, alignment=64);
 assert(cast(int)(*object_array[0]) % 64 == 0);  
 ```
 
+Here is another alternative to align to a particular alignment to using `NewArray`, in case you do not want to return an array view type. `amount_to_align` is an arbitrary number, dictated by the user. `align_forward` aligns the memory in the way you specifically want.
+```
+amount_to_align := 64; 
+memory: *void = alloc(size_of(Object) + amount_to_align);
+memory = cast(*void) align_forward(cast(int)memory, amount_to_align);
+assert( (cast(int) memory) % amount_to_align == 0);
+```
+
 ## Inline Assembly
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, only the x64 platform is supported. Assembly language is mainly used to generate custom CPU instructions, support SIMD, or take explicit control over the code generation when the compiler is not optimizing the code correctly. Inline assembly does not support jumping, branching, NOP, or calling functions. Use the high level constructs of Jai in order to do looping and branching.
 
