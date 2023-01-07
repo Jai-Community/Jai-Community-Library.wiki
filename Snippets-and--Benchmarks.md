@@ -39,7 +39,7 @@ If you want a blocking input in the Windows console, use this:
 ```
 #import "Windows";
 
-kernel32 :: #foreign_system_library "kernel32";
+kernel32 :: #system_library "kernel32";
 
 stdin  : HANDLE;
 stdout : HANDLE;
