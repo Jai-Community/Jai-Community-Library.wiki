@@ -1220,6 +1220,8 @@ Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
 
 ## Troubleshooting
 
+This section discusses Jai installation problems, and ways to fix these problems.
+
 ### Solution for install problem on Linux distros
 On many 64 bit Linux platforms (Mint, Ubuntu, ...) starting the Jai compiler gives the following error message:
 
