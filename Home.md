@@ -89,6 +89,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    5. [Concurrency](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#concurrency)
    6. [Function and Struct Polymorphism](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#function-and-struct-polymorphism)
    7. [Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#benchmarks)
+   8. [Troubleshooting](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#troubleshooting)
 7. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
