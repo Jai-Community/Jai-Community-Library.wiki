@@ -463,6 +463,16 @@ bit_reverse64  :: (x: u64) -> u64 #expand {
 }
 ```
 
+### Move Aligned SIMD
+The `movaps` instruction requires a memory address that is 16-byte aligned. Align the data you want to 16-byte aligned in order to use `movaps`.
+```
+array: [16] float #align 16;
+data := array.data;
+#asm {
+  movaps.x ymm0: vec, [data];
+}
+```
+
 ### Intel Intrinsic SIMD translation
 There is some Intel Intrinsic SIMD code that is easy to translate into the Jai inline assembly language. However, there are some examples where this can be difficult, especially when the Intel Intrinsic does not come with a corresponding SIMD instruction. This is a list of some difficult to translate instructions, and an effective way of translating them.
 
