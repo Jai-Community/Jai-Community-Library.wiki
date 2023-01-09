@@ -272,6 +272,7 @@ build :: ()
     {
         w := compiler_create_workspace();
         options := get_build_options(w);
+        options.output_executable_name = "main";
         set_build_options(options, w);
         add_build_file("main.jai", w);
     }
@@ -308,7 +309,7 @@ main :: ()
 
 dll_func :: () #foreign dll;
 
-dll :: #foreign_library "dll";
+dll :: #library "dll";
 ```
 
 ### Build-script with inlining enabled
