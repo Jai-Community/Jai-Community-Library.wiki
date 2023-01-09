@@ -41,8 +41,7 @@ If you want a blocking input in the Windows console, use this:
 
 kernel32 :: #system_library "kernel32";
 
-stdin  : HANDLE;
-stdout : HANDLE;
+stdin, stdout  : HANDLE;
 
 ReadConsoleA  :: (
     hConsoleHandle: HANDLE, 
@@ -50,7 +49,7 @@ ReadConsoleA  :: (
     chars_to_read : s32,  
     chars_read : *s32, 
     lpInputControl := *void 
-) -> BOOL #foreign kernel32;
+) -> bool #foreign kernel32;
 
 input :: () -> string {
     MAX_BYTES_TO_READ :: 1024;
@@ -160,7 +159,7 @@ Usage:
 ```
 serialize_structure :: (s: $T, builder: *String_Builder) -> success: bool
 {
-    #insert #run for_each_member(type_of(s), "if !serialize(s.%1, builder) return false;\n" );
+    #insert #run for_each_member(T, "if !serialize(s.%1, builder) return false;\n" );
     return true;
 }
 serialize  :: (to_serialize: int, builder: *String_Builder) -> success: bool { return true; } // @Placeholder
