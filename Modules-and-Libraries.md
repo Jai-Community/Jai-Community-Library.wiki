@@ -637,6 +637,55 @@ render :: (win: Window_Type, current_time: float64) #expand {
 val: s32 = 0;
 ```
 
+### Scrollable Region
+Here is some basic code to set up a `scrollable region` using `GetRect`.
+
+```
+render_scrollable_region :: (win: Window_Type, current_time: float64) #expand {
+  // background.
+  slider_theme := *default_overall_theme.slider_theme;
+  slidable_region_theme := *default_overall_theme.scrollable_region_theme;
+
+  // update ui
+  width, height := get_render_dimensions(win);
+  ui_per_frame_update(win, width, height, current_time);
+
+  // create a button in the top left hand corner.
+  k := height * 0.05;
+  r := get_rect(5.0, (xx height) - 8.5*k - 5.0, 8.5*k, 8.5*k);
+
+  slidable_region_theme.region_background.shape.rounding_flags = 0;
+  region, inside := begin_scrollable_region(r, slidable_region_theme);
+  s := inside;
+  s.y = s.y + s.h - k;
+  s.h = k;
+  s.y += scroll_value;
+  index := 0;
+  
+  for count: 0..9 {
+
+    // increment index by 1
+    button(s, "Button", identifier=index);
+    index += 1;
+    s.y -= floor(k * 1.1 + 0.5);
+
+    // increment index by 1
+    boolean_value: bool = true;
+    base_checkbox(s, "Checkbox", boolean_value, identifier=index);
+    index += 1;
+    s.y -= floor(k * 1.1 + 0.5);
+
+    // increment index by 3 to prevent 'GetRect' error
+    slider(s, *values[count], 0, 10, 1, slider_theme, "", "", identifier=index);
+    index += 3;
+    s.y -= floor(k * 1.1 + 0.5);
+  }
+  end_scrollable_region(region, s.x + s.w, s.y, *scroll_value);
+
+}
+```
+As demonstrated in the code, `slider` needs to have its `identifier` incremented by 3 instead of the usual 1. Other UI elements, such as `button`, `base_checkbox`, etc. do not have such issues. This is because `slider` consists of 3 separate buttons working together to create one `slider` UI element.
+
 ### Setting GetRect Theme
 
 There are many `GetRect` color theming options available. Here's how you can set theme easily.
