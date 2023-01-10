@@ -723,6 +723,8 @@ f(3);
 
 `#no_abc` means that in this function, do not do array bounds checking
 
+`#no_call` means that the function does absolutely nothing on when calling the function.
+
 `#no_context` tells the compiler that the function does not use the context.
 
 `#no_padding` tells the compiler to do no padding when it comes to structs.
