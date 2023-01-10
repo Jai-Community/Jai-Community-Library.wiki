@@ -510,11 +510,6 @@ Channel :: struct(T: Type, n: u64) {
     unread      : u64 = 0;
 }
 
-channel_reset :: (c: Channel) {
-    c.input = 0;
-    c.output = 0;
-}
-
 channel_write :: (using c: *Channel($T, $n), data: T) {
     while unread == buffer.count sleep_milliseconds(50);
 
