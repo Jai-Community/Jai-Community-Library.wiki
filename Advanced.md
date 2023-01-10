@@ -898,6 +898,8 @@ The `lock_xchg` is the `atomic swap` assembly instruction. The `.q`, `.d`, `.w`,
 ### Assembly Limitations
 There are no `goto`, `jump`, `nop`, or `call` instructions. You cannot call a function in the middle of an assembly block. Looping and branching can only be implemented through typical `while`, `if`, and `for` loops. You cannot modify/change the stack pointer using assembly. Modifying the stack pointer does not work robustly in Jai, so this is not supported at all.
 
+If you need to call a C function with a specific ABI (Application Binary Interface), consider `#no_call`, a directive you can add to a function that does absolutely nothing on call and return.
+
 ### List of All the Assembly Instructions
 Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible x86-64 assembly instructions supported: https://www.felixcloutier.com/x86/index.html
 
