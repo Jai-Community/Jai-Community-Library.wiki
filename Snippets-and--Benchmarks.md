@@ -315,7 +315,7 @@ dll :: #library "dll";
 ### Build-script with inlining enabled
 
 The following is a minimal build-script that enables inlining (via `inline`).
-Compile your program, e.g. `main.jai`, via `jai build.jai -- main`.
+Compile your program, e.g. `main.jai`, via `jai build.jai - main`.
 
 ```
 #import "Basic";
@@ -334,7 +334,7 @@ build :: () {
 
     args := options.compile_time_command_line;
     print("\nargs: %\n", args);
-    filename := args[0];
+    filename := args[2];
 
     options.output_executable_name = filename;
     
