@@ -571,7 +571,7 @@ print("Read from d: %\n", channel_read_all(*d));
 ### Tagged Union
 A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
 
-We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the name of the field you want. The `types` are the field's corresponding name:
+We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the names of the fields you want. The `types` are the fields corresponding types:
 ```
 Tag_Union :: struct(fields: [] string, types: []Type) {
   tag: Type;
