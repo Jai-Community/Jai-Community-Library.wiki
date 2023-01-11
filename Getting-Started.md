@@ -12,7 +12,7 @@ This is a guide to help you get started with Jai. It assumes that you've done at
 3. Compile a Jai program via `jai main.jai`, given that there's a `main.jai` file in your current path.
 4. Run the generated executable.
 
-If you are having trouble, consider reading the [Troubleshooting](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#troubleshooting) section.
+If you are having installation problems, consider reading the [Troubleshooting](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#troubleshooting) section.
 
 ## Hello, World!
 
