@@ -253,17 +253,17 @@ Here are some common string operations people may use that are available in the 
 
 ```
 // string comparing functions
-equal :: (a: string, b: string) -> bool #must;
-compare :: (a: string, b: string) -> int #must;
-contains :: (str: string, substring: string) -> bool #must;
+equal :: (a: string, b: string) -> bool;
+compare :: (a: string, b: string) -> int;
+contains :: (str: string, substring: string) -> bool;
 ```
 `equal` checks if two strings are equal. Returns true if both strings are equal. Returns false if not equal. `compare` compares two strings `a` and `b`. Returns -1 if `a` is less than `b`, 1 if `a` is greater than `b`, and 0 if they are equal. Similar to `strcmp` in C. `contains` returns `true` if the string contains `substring`.
 
 
 ```
 // string begins with and ends with functions
-begins_with :: (str: string, prefix: string) -> bool #must;
-ends_with :: (str: string, suffix: string) -> bool #must;
+begins_with :: (str: string, prefix: string) -> bool;
+ends_with :: (str: string, suffix: string) -> bool;
 ```
 `begins_with` checks if a given string begins with a specified prefix. `ends_with` checks if a given string ends with a specified suffix.
 
