@@ -910,7 +910,7 @@ main ::() {
 
 ### Optional
 
-This type allows to either have an "valid" value or a "invalid" value, either given by a `sentinel` value (e.g. `-1` for integers), or `void`.
+This type allows to either have a "valid" value or an "invalid" value, either given by a `sentinel` value (e.g. `-1` for integers), or `void`.
 
 ```
 Optional :: struct (Value: Type, sentinel: $Sentinel = void) {
