@@ -81,7 +81,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No sum types/tagged unions (this functionality can be covered by parameterized structs and unions)
 * No reference types
 * No array programming
-* No UFCS (Uniform Function Call Syntax)
+* No UFCS (Uniform Function Call Syntax, dot calls, object member function)
 
 ---
 
