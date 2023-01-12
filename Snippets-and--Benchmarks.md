@@ -650,7 +650,7 @@ set :: inline (a: *$A/SomeTrait, i: int, val: int) {
 }
 
 Foo :: struct {
-    using _t: SomeTrait(#this, foo_get, foo_set);
+    using #as _t: SomeTrait(#this, foo_get, foo_set);
     data: [4]int;
 }
 foo_get :: (f: Foo, i: int) -> int {
@@ -661,7 +661,7 @@ foo_set :: (f: *Foo, i: int, val: int) {
 }
 
 Bar :: struct {
-    using _t: SomeTrait(#this, bar_get, bar_set);
+    using #as _t: SomeTrait(#this, bar_get, bar_set);
     data: [8]int;
 }
 bar_get :: (b: Bar, i: int) -> int {
