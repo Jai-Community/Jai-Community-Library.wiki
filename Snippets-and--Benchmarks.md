@@ -867,8 +867,9 @@ cast_with_offset :: ($PARENT_TYPE : Type, s : *$INNER_TYPE) -> *PARENT_TYPE
     #modify {
         offset_in_bytes := get_offset(cast(*Type_Info_Struct)PARENT_TYPE, cast(*Type_Info)INNER_TYPE);
         if (cast(*Type_Info)PARENT_TYPE).type != .STRUCT || offset_in_bytes < 0 {
-            INNER_TYPE = null;
+            return false;
         }
+        return true;
     }
 {
     offset_in_bytes := #run get_offset(cast(*Type_Info_Struct)PARENT_TYPE, cast(*Type_Info)INNER_TYPE);
@@ -895,7 +896,9 @@ B :: struct {
     using a : A;
 }
 
-#run {
+#scope_export
+
+main ::() {
     b := New(B);
     a := *b.a;
 
