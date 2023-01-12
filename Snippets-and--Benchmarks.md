@@ -975,7 +975,7 @@ operator == :: (lhs: Optional, rhs: type_of(lhs)) -> bool {
 
 ### Broadcaster / EventBus
 
-The `Broadcaster` is a typical design pattern and allows to send `Event`s to it's subscribers by in turn callin their callbacks.
+The `Broadcaster` is a typical design pattern and allows to send `Event`s to it's subscribers by in turn calling their callbacks.
 
 ```
 #import "Basic";
