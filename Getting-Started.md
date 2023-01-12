@@ -416,6 +416,7 @@ This is a list of keywords and identifiers available in the Jai Programming Lang
 | `break`, `continue`, `remove` | Used to for control flow within a loop |
 | `return` | Returns from a function |
 | `defer` | Similar to the Go Language. This statement is executed at the closing of a code block. |
+| `inline` | Forced inlining of a particular function |
 
 ## Arrays
 
