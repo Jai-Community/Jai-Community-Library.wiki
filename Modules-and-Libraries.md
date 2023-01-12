@@ -399,6 +399,17 @@ Matrix3 :: struct;
 Matrix4 :: struct;
 ```
 
+These are trigonometry functions. The functions return results in radians.
+```
+sin :: (a: float) -> float;
+cos :: (a: float) -> float;
+tan :: (a: float) -> float;
+asin :: (a: float) -> float;
+acos :: (a: float) -> float;
+atan :: (a: float) -> float;
+```
+
+
 ## GLFW
 Here is basic setup code to open up a window in GLFW.
 ```
