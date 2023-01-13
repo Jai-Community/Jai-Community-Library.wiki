@@ -114,4 +114,5 @@ Libraries and Modules written by the Jai Beta Community.
  * [Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#)
  * [Godbolt, Compiler Explorer](https://godbolt.org/)
  * [Learn OpenGL](https://learnopengl.com/)
+ * [OpenGL](https://www.opengl.org/)
  * [LLVM](https://llvm.org/)
