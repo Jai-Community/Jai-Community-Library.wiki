@@ -750,7 +750,7 @@ thread_create :: (proc: Thread_Proc, temporary_storage_size : s32 = 16384, start
 This function creates a thread using heap allocation.
 
 ```
-thread_init :: (thread: *Thread, proc: Thread_Proc, temporary_storage_size : s32 = 16384, starting_storage: *Temporary_Storage = null) -> bool {
+thread_init :: (thread: *Thread, proc: Thread_Proc, temporary_storage_size : s32 = 16384, starting_storage: *Temporary_Storage = null) -> bool;
 ```
 This function initializes a thread. This function does not start a thread, but rather just initializes data.
 
