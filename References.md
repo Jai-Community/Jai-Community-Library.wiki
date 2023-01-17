@@ -85,14 +85,14 @@ Libraries and Modules written by the Jai Beta Community.
 # Other Guides and Documentation
 
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
+ * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
  * [The Way to Jai - A gradual guide to discover and learn the Jai programming language](https://github.com/Ivo-Balbaert/The_Way_to_Jai)
+ * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
  * [Jai resources - Inductive.no](https://inductive.no/jai/)
  * Patrick's [Getting started with Jai](https://github.com/patrickgh3/jai-getting-started)
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
- * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
- * [Jai on Reddit](https://www.reddit.com/r/Jai/)
  * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
- * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
+ * [Jai on Reddit](https://www.reddit.com/r/Jai/)
 
 
 # Tooling Ecosystem
