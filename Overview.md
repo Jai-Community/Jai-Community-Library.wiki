@@ -14,7 +14,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### Licensing
 * Compiler is currently proprietary, and the compiler should not be distributed to anyone outside of beta testers
 * When compiler source code is released, it will have a permissive software license (e.g. BSD or MIT license)
-* Licensing to prevent `embrace, extend, extinguish` tactics of larger companies
+* Licensing to prevent **embrace, extend, extinguish** tactics of larger companies
 
 ### Current State
 * Possible language syntax rewrite in the future
