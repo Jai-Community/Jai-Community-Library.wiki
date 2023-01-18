@@ -915,7 +915,7 @@ a, b, c := function(); // get all the return values.
 ```
 
 ### Named and default return values
-A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
+A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. The named return values serve as comments for the programmer to remind the programmer of what the return values mean. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
 ```
 function :: () -> a: int, b: int {
   a: int = 100;
