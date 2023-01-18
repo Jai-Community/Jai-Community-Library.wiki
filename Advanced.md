@@ -661,7 +661,7 @@ f :: (x: int) {
 f(3);
 ```
 
-## Compiler directives
+## Compiler Directives
 
 `#add_context` adds a declaration to a context.
 
