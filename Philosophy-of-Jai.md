@@ -4,6 +4,13 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 ## Questions and Answers
 
+### Why are there two backends for Jai? Why not just have the LLVM backend?
+
+To paraphrase Jonathan Blow, the LLVM API is extremely difficult to use. It is programmed in some convoluted object-oriented way that makes it incredibly difficult to use the API. For all of the work LLVM does, it has a substantial overhead to it. LLVM takes forever to compile (30 minutes to an hour) and is a high friction tool. Jonathan Blow hopes to one day to be independent on LLVM, but for the time being, LLVM is useful for supporting cross-platform compiling. Compiler optimization is one of the hardest parts about developing software, and it will take a while before being able to make a backend to compete against LLVM.
+
+One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
+
+
 ### Why can't I swap values with `x,y = y,x`?
 
 You do not want to define `x, y = y, x` because when one gets too picky about what order things happen in, this causes problems for compiler optimizations.
