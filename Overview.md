@@ -1,4 +1,4 @@
-This is a basic summary of the Jai Programming Language history, compiler internals, and language features.
+This is a basic summary of the Jai Programming Language history, compiler internals, and language features. An in-depth look at the design decisions of Jai can be found in the article: [Philosophy of Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai)
 
 ### History
 * Jonathan Blow started working on the compiler in 2014 as a C++ replacement
