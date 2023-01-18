@@ -754,6 +754,11 @@ thread_start :: (thread: *Thread);
 ```
 This function starts the thread.
 
+``
+thread_deinit :: (thread: *Thread);
+```
+This function closes a thread. Call this function when you do not need a thread anymore.
+
 ### Thread Group
 A `Thread_Group` is a way of launching a bunch of threads to asynchronously respond to requests. You can initialize a thread group using the `init :: ()` function. Call `start :: ()` on the `Thread_Group` to start running the threads. When you want the threads to stop running, call `shutdown :: ()`. It is best practice to call shutdown before your program exits.
 
