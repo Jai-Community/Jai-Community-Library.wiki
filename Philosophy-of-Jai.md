@@ -21,7 +21,7 @@ It sounds aesthetically pleasing to be able to pass multiple return values to mu
 
 ### How can Jai make parallel code easier?
 
-Jon is unsure about what mechanisms to create to make parallel code easier.
+Jon is unsure about what mechanisms to create to make parallel code easier. Jai supports basic threading primitives (e.g. threads, mutexes, semaphores, etc.), but none of the other programming languages have any good ideas about handling multiple threads. All the other programming languages have terrible ideas about how to write code.
 
 ### Will Jai support Go-style Channels?
 
