@@ -1,0 +1,1 @@
+This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. The other sections address how to use the programming language, but this section will go in-depth about **why**.
