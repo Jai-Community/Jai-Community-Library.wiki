@@ -274,12 +274,6 @@ bar_fun :: (b: Bar($T)) -> int {
   return 42;
 }
 ```
-**Do not attempt to print the type:** (`beta 0.0.083`)
-```
-T :: Bar(int);   // the compiler resolves the type just fine
-print("%\n", T); // this will go into an infinite loop at run-time 
-```
-
 
 ### Arrays
 
