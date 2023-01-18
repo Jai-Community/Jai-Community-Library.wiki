@@ -132,7 +132,7 @@ Jai does NOT have member functions. There is no concept of functions "belonging"
 Jai has no concept of const. Littering your entire codebase with const everywhere just makes the code messier and more noisy. The concept of const can get confusing, and it does not help the compiler with anything.
 
 ### Volatile Keyword
-This keyword is NOT inside the Jai Programming Language.
+This keyword is NOT inside the Jai Programming Language. Volatile is a confusing concept that means many different things and has an ambiguous use case.
 
 ### Macros
 C/C++ macros are merely textual substitutions. C/C++ macros are powerful, but heavily error-prone, play terribly with the debugger, and lack any coherent structure. Jai macros are hygenic macros, meaning macros are better structured and checked by the compiler.
@@ -180,7 +180,7 @@ Jai is less dogmatic about the "correct way" to write a program, and tries to pr
 Java regularly uses and requires exceptions to handle files, read from a network socket, etc for flow control. Jai does not have exceptions at all. Exceptions are not a Jai language feature.
 
 ### Volatile Keyword
-This keyword is NOT inside the Jai Programming Language.
+This keyword is NOT inside the Jai Programming Language. Volatile is a confusing concept that means many different things and has an ambiguous use case.
 
 ---
 # Rust
