@@ -47,7 +47,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    5. [Module Parameters](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#module-parameters)
    6. [Temporary Storage](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#temporary-storage)
    7. [Stack Trace](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#stack-trace)
-   8. [Compiler directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#compiler-directives)
+   8. [Compiler Directives](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#compiler-directives)
    9. [Program Entry Point Details](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#program-entry-point-details)
    10. [Cache Alignment](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#cache-alignment)
    11. [Inline Assembly](https://github.com/Jai-Community/Jai-Community-Library/wiki/Advanced#inline-assembly)
