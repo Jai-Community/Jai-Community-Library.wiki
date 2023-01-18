@@ -1039,8 +1039,6 @@ main :: () {
 }
 ```
 
-### SIMD Vector Inline Assembly Example
-
 ### SIMD Floating Point Addition
 These are some basic SIMD Vector Code for adding few 32-bit floats together at the same time. `.x` means to adding 4 floats at the same time, while `.y` indicates adding 8 floats together at the same time.
 
