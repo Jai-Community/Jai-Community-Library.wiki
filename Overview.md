@@ -40,6 +40,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * x64 backend does fast but naive code generation, without any code optimization
 * LLVM backend does better code optimization, but has slower compilation speed
 * LLVM backend produces significantly better code generation than x64 backend
+* Out of order compilation model
 
 ### Features
 * Imperative, general purpose programming language
