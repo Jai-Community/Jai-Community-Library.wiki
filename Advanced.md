@@ -506,7 +506,7 @@ typedef enum IL_DeviceNotification
 Becomes:
 
 ```jai
-IL :: #foreign_library "ILlibrary";
+IL :: #library "ILlibrary";
 
 // Ditch the IL_C_API macro and rename `context` to `ctx`.
 IL_SetAdapter :: (ctx: *IL_Context, adapterFunctions: *IL_AdapterFunctions) -> IL_Result #foreign IL;
@@ -695,9 +695,9 @@ f(3);
 
 `#foreign` specifies a foreign procedure
 
-`#foreign_library` specifies file for foreign functions
+`#library` specifies file for foreign functions
 
-`#foreign_system_library` specifies system file for foreign functions
+`#system_library` specifies system file for foreign functions
 
 `#if` is a compile-time if statement
 
