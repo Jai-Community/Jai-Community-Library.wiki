@@ -530,7 +530,7 @@ IL_DeviceNotification :: enum s32 {
 
 ### Rolling your own
 
-A minimal example of how to build a dynamic library (`.dll`) and how to load it can be found in the [Advanced Snippets](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#writing-and-loading-dynamic-libraries).
+A minimal example of how to build a dynamic library (`.dll`) and how to load it can be found in the [Snippets and Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#writing-and-loading-dynamic-libraries).
 
 ## Module Parameters
 The `#module_parameters` directive can be used to declare parameters that the user can set when importing a module. Default values can be provided so that the user does not have to know about these parameters in order to import.
