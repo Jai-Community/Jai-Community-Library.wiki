@@ -29,5 +29,8 @@ Go-style channels do not tackle the real difficult problems of concurrency and p
 
 ### Will Jai support closures?
 
-Jon is considering closure support, but closures are not an important feature that massively increase productivity in programming.
+Jon is considering closure support, but closures are not an important feature that massively increase productivity in programming. Complicated functions can be best handled by a function with a descriptive function name that describes exactly what the function does, and there is not much place for a small anonymous lambda expression with closures.
+
+
+
 
