@@ -19,4 +19,15 @@ You do not want to define `x, y = y, x` because when one gets too picky about wh
 
 It sounds aesthetically pleasing to be able to pass multiple return values to multiple arguments, but this is actually a terrible idea. If the number of function parameters changes or number of return values change, then it becomes difficult to find the error in the code. Debugging a bug within such code becomes difficult because it is difficult to set a breakpoint, so one ends up reverting back to explicitly passing the return values to the parameters of the function.
 
+### How can Jai make parallel code easier?
+
+Jon is unsure about what mechanisms to create to make parallel code easier.
+
+### Will Jai support Go-style Channels?
+
+Go-style channels do not tackle the real difficult problems of concurrency and parallelizing code. They only solve trivial software problems but do nothing for real difficult problems of multi-threading.
+
+### Will Jai support closures?
+
+Jon is considering closure support, but closures are not an important feature that massively increase productivity in programming.
 
