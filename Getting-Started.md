@@ -439,7 +439,7 @@ a[3] = 10.0;
 
 print("a = %\n", a);
 ```
-> **Note:** The `print` function uses `%` to indicate insertion points for variables. Unlike many other languages, you don't need to specify what kind of thing is being printed, and it handles complex types too. However, if you want any special formatting of the variable to be printed, you must handle that separately.
+> **Note:** The `print` function uses `%` to indicate insertion points for variables. Unlike the C language `printf`, you don't need to specify what kind of thing is being printed, and it handles complex types too. However, if you want any special formatting of the variable to be printed, you must handle that separately.
 
 You can initialize arrays using the following syntax:
 ```
