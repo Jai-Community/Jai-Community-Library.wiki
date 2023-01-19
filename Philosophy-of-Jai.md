@@ -10,6 +10,10 @@ To paraphrase Jonathan Blow, the LLVM API is extremely difficult to use. It is p
 
 One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
 
+### Are there any plans on marking variables as volatile, like in C?
+
+No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through a compiler directive feature.
+
 
 ### Why can't I swap values with `x,y = y,x`?
 
