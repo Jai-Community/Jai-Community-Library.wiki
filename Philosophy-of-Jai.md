@@ -30,7 +30,7 @@ Infix function calls were never used except in very few places (e.g. `c := a 'do
 
 ### Are there any plans on marking variables as volatile, like in C?
 
-No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through a compiler directive feature(s).
+No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through compiler directive feature(s).
 
 
 ### Why can't I swap values with `x,y = y,x`?
