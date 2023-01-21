@@ -2,11 +2,19 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 > TODO: section under construction!
 
-## Jon's Thoughts On...
+## Thoughts of Jon
 
 ### Pattern Matching
 
 Jon considers pattern matching to be a feature that looks aesthetically pleasing for toy programs, but as programs get larger, pattern matching makes the program messier. Pattern matching does not scale well to large projects. Anything you are going to have to decompose later on as soon as you start doing more real stuff, just skip it, don't bother.
+
+### Operating System Design
+
+The Operating System of a computer should be small. Instead of putting everything in a gigantic 38 million lines of code monolithic kernel, all of the code should be in userspace. If, for example, someone wants to talk to the network card, there should be no kernel interactions. Instead, if a piece of code talks to the network card, it should be possible to write all of that code in userspace. Programs should be heavily sandboxed from each other, and it should be impossible for a program to just look at the file system.
+
+There should be no drivers. Each program should implement their way of using the hardware system resources and talk to the hardware as directly as possible. There should not be an operating system kernel function to abstraction the resource for you. The programmer should be allowed to write their own functions to use the hardware resources in their own way rather than being forced to use a general-purpose kernel function that is slow because it is trying to cover all the cases.
+
+An [Exokernel](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.pdf) encapsulates a lot of Jon's ideas. As Jon say himself, "We should basically write an exokernel. Take the exokernel idea, and basically do a modern version of that."
 
 ## Questions and Answers
 
