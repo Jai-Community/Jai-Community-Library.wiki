@@ -2,6 +2,12 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 > TODO: section under construction!
 
+## Jon's Thoughts On...
+
+### Pattern Matching
+
+Jon considers pattern matching to be a feature that looks aesthetically pleasing for toy programs, but as programs get larger, pattern matching makes the program messier. Pattern matching does not scale well to large projects. Anything you are going to have to decompose later on as soon as you start doing more real stuff, just skip it, don't bother.
+
 ## Questions and Answers
 
 ### Why are there two backends for Jai? Why not just have the LLVM backend?
