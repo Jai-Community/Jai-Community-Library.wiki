@@ -21,7 +21,7 @@ No, the `volatile` keyword does not mean anything consistent in C. It is sketchy
 
 ### Why can't I swap values with `x,y = y,x`?
 
-You do not want to define `x, y = y, x` because when one gets too picky about what order things happen in, this causes problems for compiler optimizations.
+You do not want to define `x, y = y, x` because when one gets too picky about what order things happen in, this causes problems for compiler optimizations. Currently, `x, y = y, x` does `x = y; y = x;`, and does not swap the variables like in Python.
 
 ### Why can't I pass multiple return values to multiple arguments in functions?
 
