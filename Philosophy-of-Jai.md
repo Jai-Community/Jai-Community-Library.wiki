@@ -8,12 +8,11 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 To paraphrase Jonathan Blow, the LLVM API is extremely difficult to use. It is programmed in some convoluted object-oriented way that makes it incredibly difficult to use the API. For all of the work LLVM does, it has a substantial overhead to it. LLVM takes forever to compile (30 minutes to an hour) and is a high friction tool. Jonathan Blow hopes to one day to be independent on LLVM, but for the time being, LLVM is useful for supporting cross-platform compiling. Compiler optimization is one of the hardest parts about developing software, and it will take a while before being able to make a backend to compete against LLVM. Since LLVM is so complicated, Jon hires other people to work on LLVM just so he does not have to deal with it.
 
+One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
+
 ### Why were infix function call operators removed?
 
 Infix function calls were never used except in very few places (e.g. `c := a 'dot' b` is easily translated to `c := dot(a,b)`), and added a lot of complexity to the compiler. 
-
-
-One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
 
 ### Are there any plans on marking variables as volatile, like in C?
 
