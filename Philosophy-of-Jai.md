@@ -8,7 +8,7 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
 
-Windows is much better at backwards compatibility in comparison to Linux. Linux is terrible when it comes to sound (e.g., the mess that is pulse audio).
+Windows is much better at backwards compatibility in comparison to Linux. Linux is terrible when it comes to sound (e.g., the mess that is pulse audio). Linux users have spent the last couple of decades announcing that this year will be the year of the Linux Desktop, but it has never come true. Jon has spent a long time trying to switch to Linux because "free software" is more ethical than the exploitative proprietary software made by corporations. However, every time Jon tries to switch over, he has always run into all sorts of problems.
 
 ### Pattern Matching
 
