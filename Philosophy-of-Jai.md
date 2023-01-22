@@ -22,6 +22,11 @@ There should be no drivers. Each program should implement their way of using the
 
 An [Exokernel](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.pdf) encapsulates a lot of Jon's ideas. As Jon say himself, "We should basically write an exokernel. Take the exokernel idea, and basically do a modern version of that."
 
+### Unit Testing
+
+Unit testing is a terrible way to develop software. Often, bugs are not caught through unit testing, but rather bugs are found in complex interactions between various complex systems working together. Individual functions that do simple isolated things are trivial to test, but a complex software product with multiple moving parts is incredibly difficult to unit test. There are much more productive ways of testing (e.g. soak testing) that catch a wider array of bugs than unit testing.
+
+
 ## Questions and Answers
 
 ### Why are there two backends for Jai? Why not just have the LLVM backend?
