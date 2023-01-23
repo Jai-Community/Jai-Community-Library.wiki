@@ -7,7 +7,7 @@ This is a basic description of the design philosophy of Jai.
 * Procedural Programming, like C++
 * Explicit Control, nothing should happen invisibly behind your back
 * Strong Metaprogramming Capabilities, similar to functional programming, except done for a procedural language
-* The compiler alone should be everything you need to compile your program. No external tools.
+* The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
 
 ## Thoughts of Jon
 
@@ -33,7 +33,6 @@ As we can see above, the `Object` constructor is invisibly called behind your ba
 The RAII acronym makes no sense. There is no such thing as a "resource". A "resource" is a generic object that means lot of different complex concepts such as memory allocation, file handling, texture maps, threads, etc. However, all these "resources" need to be handled very differently from each other. Forgetting to close a file handle or texture map may be a simple bug, but figuring out how to manage memory is the main issue that programmers care the most about. Programs store memory, use memory, and have to figure out how to cache memory correctly so their programs can run fast.
 
 A programming language should be focused on building tools to help manage memory and cache related issues. File handles and texture maps should not have the same solution as memory management. Having an 80% solution that is best for dealing with memory related issues is better than a general purpose RAII mechanism to solve everything but do it poorly.
-
 
 ### Open-Source Software
 
