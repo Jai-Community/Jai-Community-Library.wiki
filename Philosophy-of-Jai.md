@@ -1,8 +1,32 @@
 This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. The other sections address how to use the programming language, but this section will go in-depth about **why**.
 
-> TODO: section under construction!
+> TODO: section under construction! better articulate Jai's philosophy
 
 ## Thoughts of Jon
+
+### Resource Acquisition is Initialization (RAII)
+
+The main programming paradigm of C++, Rust, Java, and most object-oriented languages is the concept of RAII i.e., resource acquisition is initialization. In RAII, the object is allocated and initialized in the constructor, and the destructor releases the object memory and handles whatever cleanup needs to happen for that object. This paradigm does little to solve the everyday problems of software developers.
+
+Suppose we have a C++ `Object` with a constructor that does a nontrivial initialization:
+```
+class Object {
+  Object() {
+    // non-trivial initialization...
+    //
+  }
+}
+
+
+Object object;
+```
+
+As we can see above, the `Object` constructor is invisibly called behind your back without you knowing it is happening. It seems clean and nice for simple examples such as this, but when writing non-trivial code, you want to be *explicit* when dealing with complex code. Non-trivial code should not be accidentally firing behind your back without you knowing. All algorithms should follow an explicit sequence of events in an order. Jumping around code in a complicated way confuses a lot of people.
+
+The RAII acronym makes no sense. There is no such thing as a "resource". A "resource" is a generic object that means lot of different complex concepts such as memory allocation, file handling, texture maps, threads, etc. However, all these "resources" need to be handled very differently from each other. Forgetting to close a file handle or texture map may be a simple bug, but figuring out how to manage memory is the main issue that programmers care the most about. Programs store memory, use memory, and have to figure out how to cache memory correctly so their programs can run fast.
+
+A programming language should be focused on building tools to help manage memory and cache related issues. File handles and texture maps should not have the same solution as memory management. Having an 80% solution that is best for dealing with memory related issues is better than a general purpose RAII mechanism to solve everything but do it poorly.
+
 
 ### Open-Source Software
 
