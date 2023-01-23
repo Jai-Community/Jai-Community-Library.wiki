@@ -4,9 +4,9 @@ This section addresses some of the language design philosophy of Jai. This is an
 
 ## Design Philosophy
 This is a basic description of the design philosophy of Jai.
-* Procedural Programming
+* Procedural Programming, like C++
 * Explicit Control, nothing should happen invisibly behind your back
-* Strong Metaprogramming Capabilities, similar to functional programming, except done for a procedural language like C++
+* Strong Metaprogramming Capabilities, similar to functional programming, except done for a procedural language
 * The compiler alone should be everything you need to compile your program. No external tools.
 
 ## Thoughts of Jon
