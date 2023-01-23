@@ -28,7 +28,7 @@ Unit testing is a terrible way to develop software. Often, bugs are not caught t
 
 ### Struct of Arrays (SOA)
 
-Struct of Arrays may be able to solve many headaches when it comes to optimizing code but it is too specific and too narrow of a use case that is not broadly applicable to complex systems. The only way to test whether an SOA compiler feature works is to have a massive project in which that feature gets used. With that being said, you can create SOA using existing `#insert` directives and metaprogramming features.
+Struct of Arrays may be able to solve many headaches when it comes to optimizing code but it is too specific and too narrow of a use case that is not broadly applicable to complex systems. The only way to test whether an SOA compiler feature works is to have a massive project in which that feature gets used. Unfortunately, Jai is not at that point where massive feats of software engineering are written in it. With that being said, you can create SOA using existing `#insert` directives and metaprogramming features.
 
 
 ## Questions and Answers
