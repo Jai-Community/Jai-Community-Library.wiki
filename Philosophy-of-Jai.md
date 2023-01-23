@@ -40,6 +40,25 @@ In Object Oriented Programming, people imagine large object inheritance hierarch
 
 This programming paradigm makes little sense in practice. Making software "object-oriented" and focusing on the importance of "objects" ignores the fact that all of the interesting events are happening when objects interact with each other in unique and interesting ways. The focus should be on the interactions between different objects and data. The objects are not central in programming, but rather the way the objects interact with each other and are organized together is what is interesting.
 
+### Member Functions
+
+The concept of a member function is a confusing concept and should not be in a programming language. Both operate in the same exact way in machine code, but one is given some sort of special status. There should be functions only, and Jai will have no concept of member functions. Consider the following C++ code:
+
+```
+struct Object {
+  int data;
+  void set_data(int data) {
+    this->data = data;
+  }
+}
+
+void set_data(Object *this, int data) {
+  this->data = data;
+}
+```
+
+Both the member function as well as the normal function do the same exact thing! Yet for some reason, C++ compilers need to have a built-in idea of a member function.
+
 ### Open-Source Software
 
 Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
