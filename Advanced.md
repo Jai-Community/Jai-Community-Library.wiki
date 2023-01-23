@@ -904,21 +904,14 @@ Instructions are named based on the mnemonic and operands provided. Instruction 
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
 
-`gpr` stands for general purpose register.
-
-`gpr.a` means that the gpr must be pinned to the register `a` (e.g. `EAX: gpr === a`)
-
-`imm8` is an 8 bit immediate
-
-`mem` means the operation must be a memory operand (e.g. lea.q [EAX], rax)
-
-`str` stands for stack register, this is used by the fpu and mmx instructions.
-
-`vec` stands for a vector type. This is used for manipulating SIMD instructions
-
-`omr` stands for op-mask register, only available with AVX512
-
-`vec&` and `vec&*` stands for `AVX512` `EVEX` bit masking. The `&` operator is the merging operator while `&*` operator is the zeroing operator.
+* `gpr` stands for general purpose register.
+* `gpr.a` means that the gpr must be pinned to the register `a` (e.g. `EAX: gpr === a`)
+* `imm8` is an 8 bit immediate
+* `mem` means the operation must be a memory operand (e.g. lea.q [EAX], rax)
+* `str` stands for stack register, this is used by the fpu and mmx instructions.
+* `vec` stands for a vector type. This is used for manipulating SIMD instructions
+* `omr` stands for op-mask register, only available with AVX512
+* `vec&` and `vec&*` stands for `AVX512` `EVEX` bit masking. The `&` operator is the merging operator while `&*` operator is the zeroing operator.
 
 Here are some valid assembly language syntax declaration examples:
 ```
