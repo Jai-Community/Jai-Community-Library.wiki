@@ -34,6 +34,12 @@ The RAII acronym makes no sense. There is no such thing as a "resource". A "reso
 
 A programming language should be focused on building tools to help manage memory and cache related issues. File handles and texture maps should not have the same solution as memory management. Having an 80% solution that is best for dealing with memory related issues is better than a general purpose RAII mechanism to solve everything but do it poorly.
 
+### Object Oriented Programming
+
+In Object Oriented Programming, people imagine large object inheritance hierarchies with virtual functions overloading everything. Object oriented programs have public member functions acting on private data, where all of the interaction between the different objects happen through public member functions. These objects are linked together through "design patterns" to help keep the software object-oriented.
+
+This programming paradigm makes little sense in practice. Making software "object-oriented" and focusing on the importance of "objects" ignores the fact that all of the interesting events are happening when objects interact with each other in unique and interesting ways. The focus should be on the interactions between different objects and data. The objects are not central in programming, but rather the way the objects interact with each other and are organized together is what is interesting.
+
 ### Open-Source Software
 
 Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
