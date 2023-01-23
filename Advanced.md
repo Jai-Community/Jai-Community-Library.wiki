@@ -849,7 +849,11 @@ Inline assembly can be used to specify exactly what machine language instruction
 
 When entering an `#asm` block, there is a ton of upfront glue instruction code before and after the `#asm` block.
 
-Places where you can find inline assembly examples: `modules/Atomics`, `modules/Bit_Operations`, `modules/Runtime_Support`.
+Places where you can find inline assembly examples: 
+* modules/Atomics
+* modules/Bit_Operations
+* modules/Runtime_Support
+* modules/meow_hash
 
 Here is an excerpt of atomic swap from the `Atomics` module that uses assembly language:
 ```
