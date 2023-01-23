@@ -8,6 +8,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [JaiGLFW](https://github.com/kujukuju/JaiGLFW) - Original GLFW port before removal with a few added bindings.
    * [Raylib-Jai](https://github.com/shiMusa/Raylib-Jai) - auto-generated bindings for Raylib 4
+   * [Raylib-Jai examples](https://github.com/kujukuju/raylib-jai) - with direct Jai ports of 
+                 the [raylib examples](https://www.raylib.com/examples.html).
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
    * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
@@ -103,7 +105,9 @@ Libraries and Modules written by the Jai Beta Community.
  * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
  * [tree-sitter-jai](https://github.com/Pyromuffin/tree-sitter-jai)
  * [Vim syntax](https://github.com/rluba/jai.vim)
+ * [Jai mode for Emacs](https://github.com/krig/jai-mode)
  * [Notepad++ Syntax Highlighting](https://github.com/cookednick/jai_npp)
+ * [Jai language definition file for Kakoune](https://github.com/dgrisham/jai.kak)
  * VS Code support:
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
