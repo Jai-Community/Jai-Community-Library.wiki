@@ -26,6 +26,10 @@ An [Exokernel](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.
 
 Unit testing is a terrible way to develop software. Often, bugs are not caught through unit testing, but rather bugs are found in complex interactions between various complex systems working together. Individual functions that do simple isolated things are trivial to test, but a complex software product with multiple moving parts is incredibly difficult to unit test. There are much more productive ways of testing (e.g. soak testing) that catch a wider array of bugs than unit testing.
 
+### Struct of Arrays (SOA)
+
+Struct of Arrays may be able to solve many headaches when it comes to optimizing code but it is too specific and too narrow of a use case that is not broadly applicable to complex systems. The only way to test whether an SOA compiler feature works is to have a massive project in which that feature gets used. With that being said, you can create SOA using existing `#insert` directives and metaprogramming features.
+
 
 ## Questions and Answers
 
