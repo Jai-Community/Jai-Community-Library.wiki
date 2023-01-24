@@ -754,7 +754,7 @@ thread_start :: (thread: *Thread);
 ```
 This function starts the thread.
 
-``
+```
 thread_deinit :: (thread: *Thread);
 ```
 This function closes a thread. Call this function when you do not need a thread anymore.
