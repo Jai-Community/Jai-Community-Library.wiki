@@ -1125,6 +1125,8 @@ print :: (str: string) {
 print("Hello World!\n"); // prints "Hello World!\n".
 ```
 
+More assembly language example snippets can be found [here](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#assembly-language)
+
 ## `#bytes` and adding binary data to your program
 
 The `#bytes` directive puts individual bytes into your program as machine code. This could be used to write one's own assembler.
