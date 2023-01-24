@@ -57,7 +57,11 @@ void set_data(Object *this, int data) {
 }
 ```
 
-Both the member function as well as the normal function do the same exact thing! Yet for some reason, C++ compilers need to have a built-in idea of a member function.
+Both the member function as well as the normal function do the same exact thing! Yet for some reason, C++ compilers need to have a built-in idea of a member function. Functions do not "belong" to any particular object, rather a function operates on one or multiple objects/variables. Forcing a function to belong to a particular object is a nonsensical way to model complex interactions between different pieces of data.
+
+### Virtual Functions
+
+This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks. As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
 
 ### Open-Source Software
 
