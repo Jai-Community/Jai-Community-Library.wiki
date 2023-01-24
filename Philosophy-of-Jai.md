@@ -8,6 +8,7 @@ This is a basic description of the design philosophy of Jai.
 * Explicit Control, nothing should happen invisibly behind your back
 * Strong Metaprogramming Capabilities, similar to functional programming, except done for a procedural language
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
+* The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
 
 ## Thoughts of Jon
 
