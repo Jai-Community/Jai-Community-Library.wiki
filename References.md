@@ -4,6 +4,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **GUI/UI**
    * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
    * [XCB](https://github.com/Breush/lava-jai-bindings/tree/master/Xcb) - XCB bindings for linux windowing.
+
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [JaiGLFW](https://github.com/kujukuju/JaiGLFW) - Original GLFW port before removal with a few added bindings.
@@ -14,8 +15,10 @@ Libraries and Modules written by the Jai Beta Community.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
    * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
    * [ShaderC](https://github.com/Breush/lava-jai-bindings/tree/master/Shaderc) - To compile GLSL shaders into SPIR-V at runtime.
+
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
+
 ### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
    * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings.
@@ -24,14 +27,18 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai-HTTP-Server](https://github.com/farzher/Jai-HTTP-Server) - Features: HTTP / HTTPS / Websockets / epoll threading / Brotli compression - Focused on maximum performance.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
-   * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.
+   * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.  
+   * [enet-jai](https://github.com/rytc/enet-jai) - Native Jai port of the ENet Reliable UDP networking library.
+
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
    * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.
+
 ### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
    * [Linalg](https://github.com/ostef/linalg) - Linear algebra library with vectors, matrices and quaternions.
+
 ### **File formats**
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
    * [GDAL](https://github.com/smari/jai-gdal) - GDAL library interface; handles dozens of file graphical/geographical file formats.
@@ -40,6 +47,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
+
 ### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
@@ -62,15 +70,21 @@ Libraries and Modules written by the Jai Beta Community.
    * [Playdate](https://github.com/rezich/Playdate) - Playdate handheld bindings for Jai
    * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
    * [clipman](https://github.com/farzher/clipman) - A Clipboard manager for Windows, alternative to Ditto.
+   * [jisp](https://github.com/judah-caruso/jisp) - Automatically parses a Lisp into Jai code at compile-time.  
+   * [Coroutine](https://github.com/osor-io/Coroutine) - A coroutine module for Jai.
+
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
+
 ### **Algorithms**
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
    * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
+
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
    * [JaiBullet](https://github.com/kujukuju/JaiBullet) - Bindings for Bullet Physics based on an incomplete C wrapper.
+
 ### **Artificial Intelligence and Machine Learning**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
@@ -80,12 +94,12 @@ Libraries and Modules written by the Jai Beta Community.
 
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
+
 ### **Compilation**
    * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.  
    * [Jai WebAssembly](https://github.com/tsoding/jai-wasm) - Proof-of-Concept 
 
 # Example code
-
  * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
  * [jaidoku](https://github.com/mimhufford/jaidoku) - A Sudoku game.
  * [jai-shooter](https://github.com/kevinw/jai-shooter/) - A shooting game.
@@ -99,12 +113,11 @@ Libraries and Modules written by the Jai Beta Community.
  * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
  * [The Way to Jai - A gradual guide to discover and learn the Jai programming language](https://github.com/Ivo-Balbaert/The_Way_to_Jai)
  * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
+ * [Jai on Reddit](https://www.reddit.com/r/Jai/) 
  * [Jai resources - Inductive.no](https://inductive.no/jai/)
  * Patrick's [Getting started with Jai](https://github.com/patrickgh3/jai-getting-started)
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
  * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
- * [Jai on Reddit](https://www.reddit.com/r/Jai/) 
-
 
 # Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
@@ -118,6 +131,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [Jai mode for Emacs](https://github.com/krig/jai-mode)
  * [Notepad++ Syntax Highlighting](https://github.com/cookednick/jai_npp)
  * [Jai language definition file for Kakoune](https://github.com/dgrisham/jai.kak)
+ * [jai-format](https://github.com/OrangeLightning219/jai-format) - Simple code formatter for Jai.
  * VS Code support:
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
