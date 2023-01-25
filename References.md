@@ -54,7 +54,10 @@ Libraries and Modules written by the Jai Beta Community.
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
    * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
-   * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.
+   * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
+   * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
+   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai 
+
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
@@ -67,6 +70,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Artificial Intelligence and Machine Learning**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
+   * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go
 
 ### **Operating Systems**
    * [theos](https://github.com/dlandahl/theos) - The Operating System. An Operating System written in Jai
@@ -74,7 +78,8 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 ### **Compilation**
-   * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.
+   * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.  
+   * [Jai WebAssembly](https://github.com/tsoding/jai-wasm) - Proof-of-Concept 
 
 # Example code
 
@@ -82,7 +87,8 @@ Libraries and Modules written by the Jai Beta Community.
  * [jaidoku](https://github.com/mimhufford/jaidoku) - A Sudoku game.
  * [jai-shooter](https://github.com/kevinw/jai-shooter/) - A shooting game.
  * [Cavy](https://github.com/smari/Cavy) - a simple multithreaded web server.
- * [Mara](https://github.com/smari/Mara) - a simple Gopher server.
+ * [Mara](https://github.com/smari/Mara) - a simple Gopher server.  
+ * [Jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
 
 # Other Guides and Documentation
 
@@ -94,11 +100,12 @@ Libraries and Modules written by the Jai Beta Community.
  * Patrick's [Getting started with Jai](https://github.com/patrickgh3/jai-getting-started)
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
  * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
- * [Jai on Reddit](https://www.reddit.com/r/Jai/)
+ * [Jai on Reddit](https://www.reddit.com/r/Jai/) 
 
 
 # Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
+ * [LLDB formatters for Jai types](https://github.com/puremourning/lldb-jai)
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
  * [jai-lsp by Pyromuffin](https://github.com/Pyromuffin/jai-lsp)
  * [jai-lsp by Sl3dge78](https://github.com/Sl3dge78/jai_lsp)
