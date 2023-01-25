@@ -56,8 +56,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
    * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
    * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
-   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai 
-
+   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai  
+   * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
@@ -70,8 +70,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Artificial Intelligence and Machine Learning**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
-   * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go
-
+ 
 ### **Operating Systems**
    * [theos](https://github.com/dlandahl/theos) - The Operating System. An Operating System written in Jai
 
@@ -88,7 +87,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [jai-shooter](https://github.com/kevinw/jai-shooter/) - A shooting game.
  * [Cavy](https://github.com/smari/Cavy) - a simple multithreaded web server.
  * [Mara](https://github.com/smari/Mara) - a simple Gopher server.  
- * [Jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
+ * [jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
 
 # Other Guides and Documentation
 
