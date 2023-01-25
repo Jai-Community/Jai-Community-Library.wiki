@@ -19,7 +19,9 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
    * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings.
-   * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library
+   * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library. 
+   * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple static http server. 
+   * [Jai-HTTP-Server](https://github.com/farzher/Jai-HTTP-Server) - Features: HTTP / HTTPS / Websockets / epoll threading / Brotli compression - Focused on maximum performance.
    * [Winsock](https://github.com/judah-caruso/jai-winsock) - Bindings for Winsock 1.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
    * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.
@@ -41,23 +43,25 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
-   * [jai-string](https://github.com/onelivesleft/jai-string) - onelivesleft's String library.
+   * [jai-string](https://github.com/onelivesleft/jai-string) - onelivesleft's String library.  
+   * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
    * [Magic](https://github.com/smari/jai-magic) - libmagic bindings.
    * [Steam API](https://github.com/onelivesleft/jai-steam) - Steam API library.
    * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
    * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.
-   * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple static http server written in jai.
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
-   * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
    * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
    * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
-   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai  
-   * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go
+   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai   
+   * [3ds-hello-jai](https://github.com/TheGag96/3ds-hello-jai) - An example Jai program for the Nintendo 3DS!  
+   * [Playdate](https://github.com/rezich/Playdate) - Playdate handheld bindings for Jai
+   * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
+   * [clipman](https://github.com/farzher/clipman) - A Clipboard manager for Windows, alternative to Ditto.
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
 ### **Algorithms**
