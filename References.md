@@ -71,7 +71,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
    * [clipman](https://github.com/farzher/clipman) - A Clipboard manager for Windows, alternative to Ditto.
    * [jisp](https://github.com/judah-caruso/jisp) - Automatically parses a Lisp into Jai code at compile-time.  
-   * [Coroutine](https://github.com/osor-io/Coroutine) - A coroutine module for Jai.
+   * [osor_coroutine](https://github.com/osor-io/osor_coroutine) - A coroutine module for Jai.
+   * [tracy](https://github.com/wolfpld/tracy) - Jai bindings for Tracy, a powerful open-source telemetry profiler.
 
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
@@ -108,7 +109,6 @@ Libraries and Modules written by the Jai Beta Community.
  * [jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
 
 # Other Guides and Documentation
-
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
  * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
  * [The Way to Jai - A gradual guide to discover and learn the Jai programming language](https://github.com/Ivo-Balbaert/The_Way_to_Jai)
