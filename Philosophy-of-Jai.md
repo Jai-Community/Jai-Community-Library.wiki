@@ -62,7 +62,7 @@ Both the member function as well as the normal function do the same exact thing!
 
 ### Virtual Functions
 
-This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks. As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
+This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks (function pointers). As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
 
 ### Open-Source Software
 
