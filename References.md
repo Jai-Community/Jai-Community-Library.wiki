@@ -15,6 +15,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
    * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
    * [ShaderC](https://github.com/Breush/lava-jai-bindings/tree/master/Shaderc) - To compile GLSL shaders into SPIR-V at runtime.
+   * [Jai-Shader-Transpiler](https://github.com/PixelRifts/Jai-Shader-Transpiler) - Jai metaprogram for converting Jai functions to GLSL shaders.
 
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
