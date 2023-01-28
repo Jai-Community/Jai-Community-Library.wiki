@@ -33,7 +33,8 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
    * [Redis](https://github.com/smari/jai-redis) - Redis API library.
-   * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.
+   * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.  
+   * [jai-sqlite3](https://github.com/rluba/jai-sqlite3) - A little example of how to use Jai’s bindings generator to use sqlite3 in Jai.
 
 ### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
@@ -53,12 +54,15 @@ Libraries and Modules written by the Jai Beta Community.
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
    * [jai-string](https://github.com/onelivesleft/jai-string) - onelivesleft's String library.  
    * [Fmt](https://github.com/ostef/jai-fmt) - A string formatting library.
+   * [jai-date](https://github.com/rluba/jai-date) - Small date module for Jai  
+   * [jai-unicode](https://github.com/rluba/jai-unicode) - Unicode utility functions for Jai
    * [Magic](https://github.com/smari/jai-magic) - libmagic bindings.
    * [Steam API](https://github.com/onelivesleft/jai-steam) - Steam API library.
    * [Uniform](https://github.com/rluba/uniform) - Fully-featured regular expression library.
    * [jai-parallel-for](https://github.com/shiMusa/jai-parallel-for) - execute for-like loops in parallel
    * [SimpleSerializer](https://github.com/shiMusa/SimpleSerializer) - serialize and de-serialize to/from binary data
-   * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.
+   * [JaiSerializer](https://github.com/kujukuju/JaiSerializer) - Simple library to read/write structs or nearly any data type into binary.  
+   * [osor_serialization](https://github.com/osor-io/osor_serialization) - A serialization module for Jai  
    * [construct](https://github.com/shiMusa/construct) - `#insert` structs as constants during compile time
    * [Jai-Plot](https://github.com/shiMusa/Jai-Plot) - a simple scientific plotting tool to be called from Jai code
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
@@ -71,8 +75,12 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
    * [clipman](https://github.com/farzher/clipman) - A Clipboard manager for Windows, alternative to Ditto.
    * [jisp](https://github.com/judah-caruso/jisp) - Automatically parses a Lisp into Jai code at compile-time.  
+   * [osor_parser](https://github.com/osor-io/osor_parser) - A parsing module for Jai  
    * [osor_coroutine](https://github.com/osor-io/osor_coroutine) - A coroutine module for Jai.
-   * [tracy](https://github.com/wolfpld/tracy) - Jai bindings for Tracy, a powerful open-source telemetry profiler.
+   * [tracy](https://github.com/wolfpld/tracy) - Jai bindings for Tracy, a powerful open-source telemetry profiler.  
+   * [twitch_irc](https://github.com/rluba/twitch_irc) - A Twitch IRC library written in Jai
+   * [chi_state_tracker](https://github.com/CraigGiles/chi_state_tracker) - System to track and query against the systems knowledge of a game state.  
+   * [jai-autocomplete](https://github.com/mimhufford/jai-autocomplete) - A simple command line tool to list which procedures accept a given struct as a parameter. 
 
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
@@ -107,6 +115,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [Cavy](https://github.com/smari/Cavy) - a simple multithreaded web server.
  * [Mara](https://github.com/smari/Mara) - a simple Gopher server.  
  * [jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
+ * [aoc2022](https://github.com/forrestthewoods/aoc2022) - Advent of Code 2022 implementation
 
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
@@ -132,6 +141,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [Notepad++ Syntax Highlighting](https://github.com/cookednick/jai_npp)
  * [Jai language definition file for Kakoune](https://github.com/dgrisham/jai.kak)
  * [jai-format](https://github.com/OrangeLightning219/jai-format) - Simple code formatter for Jai.
+ * [discourse-highlightjs-jai](https://github.com/Jai-Community/discourse-highlightjs-jai) - Discourse theme component to highlight Jai syntax  
  * VS Code support:
    * Iain King's [VS Code support](https://marketplace.visualstudio.com/items?itemName=onelivesleft.the-language)
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
