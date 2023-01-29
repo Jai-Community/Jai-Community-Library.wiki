@@ -10,6 +10,8 @@ This is a basic description of the design philosophy of Jai.
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
 * The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
 
+Jai is a "working person's" language that is built around what programmers do everyday. It is not a "big idea" language that tries to solve all the problems of programming using a specific way of programming. Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
+
 ## Thoughts of Jon
 
 ### Resource Acquisition is Initialization (RAII)
