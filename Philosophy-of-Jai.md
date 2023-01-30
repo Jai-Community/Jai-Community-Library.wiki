@@ -66,6 +66,12 @@ Both the member function as well as the normal function do the same exact thing!
 
 This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks (function pointers). As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
 
+### Makefiles, CMake, Ninja, etc.
+
+When working on a big project, a big project will end up with a large Makefile. Often, this Makefile could end up with the size and complexity of something such as Visual Studio. It becomes incredibly difficult to program a Makefile. Unfortunately, in modern software, people dedicate entire teams just to manage Makefile and build problems. 
+
+In Jai, Jon seeks to eliminate the Makefile build system problems. Instead of handling the build using confusing tools that are difficult to use, program your own build system using the Jai programming language itself. Building and compiling a program should be as simple as normal programming. There should be no distinction between writing code for the build system and writing code for the actual program you are trying to write.
+
 ### Open-Source Software
 
 Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
