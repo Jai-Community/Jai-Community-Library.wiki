@@ -90,6 +90,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
    * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
+   * [Jai-OpenSimplex](https://github.com/shiMusa/Jai-OpenSimplex) - Jai port of the OpenSimplex algorithm.
 
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
