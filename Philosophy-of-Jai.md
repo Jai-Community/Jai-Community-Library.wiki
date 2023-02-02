@@ -90,6 +90,12 @@ There should be no drivers. Each program should implement their way of using the
 
 An [Exokernel](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.pdf) encapsulates a lot of Jon's ideas. As Jon say himself, "We should basically write an exokernel. Take the exokernel idea, and basically do a modern version of that."
 
+### Functional Programming
+
+Functional programming (e.g. Haskell, Lisp, Scheme, etc.) is too esoteric and too complex to use as a programming language. It's ideas have been in circulation for a long time, but functional programming has never taken off as the right way to create software. Some interesting small features from functional programming, such as metaprogramming, formal software verification, function/struct polymorphism, and type inference are useful and provide convenience to the programmer. But functional programming as a whole is too abstract and serious big projects are not done in functional programming. Function programming is most likely to stay as strictly an academic novelty.
+
+Functional programming also is garbage collected, which makes it terrible for high performance software such as video games.
+
 ### Unit Testing
 
 Unit testing is a terrible way to develop software. Often, bugs are not caught through unit testing, but rather bugs are found in complex interactions between various complex systems working together. Individual functions that do simple isolated things are trivial to test, but a complex software product with multiple moving parts is incredibly difficult to unit test. There are much more productive ways of testing (e.g. soak testing) that catch a wider array of bugs than unit testing.
