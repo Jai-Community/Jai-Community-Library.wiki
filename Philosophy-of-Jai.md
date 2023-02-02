@@ -12,6 +12,10 @@ This is a basic description of the design philosophy of Jai.
 
 Jai is a "working person's" language that is built around what programmers do everyday. It is not a "big idea" language that tries to solve all the problems of programming using a specific way of programming. Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
 
+Jai is a programming language similar to C/C++ in that both languages provide as close as possible a mapping between a high level construct and the machine code generated. An add expression `c := a + b` will generate an assembly instruction `add c, a, b`, for example. Adding two number will do exactly produce machine code that adds two numbers.
+
+Jai is a strong statically typed programming language. A variable must be annotated with the exact number of bytes it will use up and the variable's properties are known at compile time. When you type `a: float = 0.0;`, you know that it is a floating point number and that it will not magically transform into a string at runtime. When someone accidentally typos an identifier, the compiler will report an error, just like in C.
+
 ## Thoughts of Jon
 
 ### Resource Acquisition is Initialization (RAII)
