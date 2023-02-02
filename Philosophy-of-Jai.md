@@ -96,7 +96,9 @@ An [Exokernel](https://pdos.csail.mit.edu/6.828/2008/readings/engler95exokernel.
 
 ### Functional Programming
 
-Functional programming (e.g. Haskell, Lisp, Scheme, etc.) is too esoteric and too complex to use as a programming language. It's ideas have been in circulation for a long time, but functional programming has never taken off as the right way to create software. Some interesting small features from functional programming, such as metaprogramming, formal software verification, function/struct polymorphism, and type inference are useful and provide convenience to the programmer. But functional programming as a whole is too abstract and serious big projects are not done in functional programming. Function programming is most likely to stay as strictly an academic novelty.
+Functional programming (e.g. Haskell, Lisp, Scheme, etc.) is too esoteric and too complex to use as a programming language. It's ideas have been in circulation for a long time, but functional programming has never taken off as the right way to create software. 
+
+Some interesting features from functional programming, such as metaprogramming, formal software verification, function/struct polymorphism, and type inference are useful and provide convenience to the programmer. Jai has some functional programming concepts such as hygienic macros. But functional programming as a whole is too abstract and serious big projects are not done in functional programming. Function programming is most likely to stay as strictly an academic novelty.
 
 Functional programming also is garbage collected, which makes it terrible for high performance software such as video games.
 
