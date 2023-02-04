@@ -72,9 +72,9 @@ This feature does not solve any issues, and just adds unnecessary complexity to 
 
 ### Makefiles, CMake, Ninja, etc.
 
-When working on a big project, a big project will end up with a large Makefile. Often, this Makefile could end up with the size and complexity of something such as Visual Studio. It becomes incredibly difficult to program a Makefile. Unfortunately, in modern software, people dedicate entire teams just to manage Makefile and build problems. 
+When working on a big project, a big project will end up with a large Makefile. Often, this Makefile could end up with the size and complexity of something such as Visual Studio. It becomes incredibly difficult to program a Makefile. Unfortunately, in modern software, people dedicate entire teams just to manage Makefile and build problems. In Jai, there will be no more teams of engineers dedicated to managing Makefile problems, since metaprogramming is no different than regular programming.
 
-In Jai, Jon seeks to eliminate the Makefile build system problems. Instead of handling the build using confusing tools that are difficult to use, program your own build system using the Jai programming language itself. Building and compiling a program should be as simple as normal programming. There should be no distinction between writing code for the build system and writing code for the actual program you are trying to write.
+In Jai, Jon seeks to eliminate the Makefile build system problems altogether. Instead of handling the build using confusing tools that are difficult to use, program your own build system using the Jai programming language itself. Building and compiling a program should be as simple as normal programming. There should be no distinction between writing code for the build system and writing code for the actual program you are trying to write.
 
 ### Open-Source Software
 
