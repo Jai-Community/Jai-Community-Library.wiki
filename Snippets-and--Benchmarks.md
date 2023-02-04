@@ -241,7 +241,7 @@ main :: () {
 ```
 
 ### Writing and loading dynamic libraries
-
+> TODO: This causes a seg fault on Linux. This example needs to be debugged and fixed on Linux.
 Build.jai:
 
 ```
