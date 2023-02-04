@@ -76,6 +76,11 @@ When working on a big project, a big project will end up with a large Makefile. 
 
 In Jai, Jon seeks to eliminate the Makefile build system problems altogether. Instead of handling the build using confusing tools that are difficult to use, program your own build system using the Jai programming language itself. Building and compiling a program should be as simple as normal programming. There should be no distinction between writing code for the build system and writing code for the actual program you are trying to write.
 
+### Incremental Rebuilds
+
+Incremental rebuilds cause a lot of compilation problems, bugs, and errors. Incremental rebuilds are also slow due to the amount of in between files generated between builds. Jai will contain no incremental rebuild steps. All will be compiled in one fresh compilation. This means that the compiler will need to run fast with high performance. The eventual goal is to compile a 1 million lines of code in 1 second, but as of right now, the compiler can only do 250,000 lines in 1 second.
+
+
 ### Open-Source Software
 
 Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
