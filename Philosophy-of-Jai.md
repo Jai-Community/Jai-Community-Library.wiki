@@ -124,6 +124,10 @@ To paraphrase Jonathan Blow, the LLVM API is extremely difficult to use. It is p
 
 One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
 
+### Can Jai be used for web development?
+
+Jon is not interested in web development at all. Web development has contributed to the decline of programming, and the poor design decisions around that time made software terrible. Web development revolves around Javascript, which is terrible and not robust enough for building serious software. Jon is not personally interested in web development, and he does not plan on doing anything for web, since that is not his particular domain of expertise.
+
 ### Why were infix function call operators removed?
 
 Infix function calls were never used except in very few places (e.g. `c := a 'dot' b` is easily translated to `c := dot(a,b)`), and added a lot of complexity to the compiler. 
