@@ -137,6 +137,10 @@ Infix function calls were never used except in very few places (e.g. `c := a 'do
 No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through compiler directive feature(s).
 
 
+### Will there be Mac support?
+
+Jon is hesitant about supporting Mac since Apple moved their hardware to the M1. If he were to support Mac, he would need to support both the old x86-64 computer architecture as well as the new M1 computer architecture. This is a lot of work to do, and he might consider supporting Mac at a later date, when M1 is more adopted. Internally, the Jai compiler somewhat supports Mac, but support is not complete.
+
 ### Why can't I swap values with `x,y = y,x`?
 
 You do not want to define `x, y = y, x` because when one gets too picky about what order things happen in, this causes problems for compiler optimizations. Currently, `x, y = y, x` does `x = y; y = x;`, and does not swap the variables like in Python.
