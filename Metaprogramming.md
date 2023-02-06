@@ -528,23 +528,23 @@ The main program `main.jai`:
 ```
 dog :: () {
   print("dog\n");
-} @fruit
+} @note
 
 banana :: () {
   print("banana\n");
-} @fruit
+} @note
 
 apple :: () {
   print("apple\n");
-} @fruit
+} @note
 
 cherry :: () {
   print("cherry\n");
-} @fruit
+} @note
 
 elephant :: () {
   print("elephant\n");
-} @fruit
+} @note
 
 #import "Basic";
 
