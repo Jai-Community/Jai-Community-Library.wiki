@@ -1,7 +1,5 @@
 This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. This is an attempt to best represent Jon's design philosophy for this language. The other sections address how to use the programming language, but this section will go in-depth about **why**.
 
-> TODO: section under construction! better articulate Jai's philosophy
-
 ## Design Philosophy
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
