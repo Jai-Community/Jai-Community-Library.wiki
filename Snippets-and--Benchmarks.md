@@ -1203,6 +1203,28 @@ This Chess Engine is a state of the art open source chess AI that uses the Minim
 
 As a bitboard chess engine, this serves to measure how well Jai can optimize bit manipulation, as well as optimizing assembly code such as `blsr` (reset lowest set bit), `bsf` (bit scan forward), `popcount`. Since neural networks use matrix multiplication, Ceij supports CPU with no special SIMD as well as CPUs with AVX2 support. SIMD Jai support for NNUE matrix multiplication is implemented using Jai inline assembly.
 
+#### Perft
+
+[Perft](https://www.chessprogramming.org/Perft) is a debugging technique used to find move generation bugs within a chess engine as well as test the performance of move generation. The move generation code is incredibly important to Minimax Alpha Beta algorithms since a slow move generator will drastically slow down the engine when trying to evaluate millions of nodes.
+
+Ceij and Stockfish use around the same move generation techniques, with small variations of the same algorithm. Ceij uses a legal move generator exclusively, while Stockfish uses pseudo-legal move generation. Here are some of the similar implementation details shared between both engines:
+* Fancy Magic Bitboards using `pext` instruction
+* 64-bit bitboards used to represent 64 squares
+* Bit manipulation
+* Zobrist Hashing
+* 16-bit Move Encoding
+* Using `bit_scan_forward` and `blsr` assembly instructions to serialize bits
+
+Here are some perft results comparing `Ceij` against other engines in terms of time to complete the perft. Lower the number, the less time it takes to complete the perft, and the faster the engine is:
+|Engine      | Starting Position Perft 7 | Kiwipete Perft 6  |
+|------------|---------------------------|-------------------|
+|Stockfish 15|14.611 seconds             | 35.284 seconds    |
+|Ceij        |13.314 seconds             | 27.680 seconds    |
+
+`Ceij` has a faster move generation than `Stockfish` given both use similar algorithms. This means that in terms of regular, non-SIMD, serial code that adds two singular values together, Jai code generation is almost equivalent to C code.
+
+#### Minimax and Search Speed
+
 As a Minimax Algorithm, this program simulates as many chess positions as possible, and evaluates the point score of that particular position using a Neural Network. The better the Nodes per Second, the more positions it evaluates, and the faster the program is. All arithmetic is integer arithmetic, and does **not** use floating point numbers in critical sections of the code.
 
 The following data was taken from the starting position after running `Stockfish` and `ceij` engine for 1 minute using an Intel Core i5-9600K CPU with 3.70GHz, 6 cores. To reproduce the same results on your machine, just open up the engine(s), then type `go movetime 60000`, which tells a UCI chess engine to think for 60,000 ms.
