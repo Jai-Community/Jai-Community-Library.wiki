@@ -1215,7 +1215,7 @@ Ceij and Stockfish use around the same move generation techniques, with small va
 * 16-bit Move Encoding
 * Using `bit_scan_forward` and `blsr` assembly instructions to serialize bits
 
-Here are some perft results comparing `Ceij` against other engines in terms of time to complete the perft. Lower the number, the less time it takes to complete the perft, and the faster the engine is.
+Here are some perft results comparing `Ceij` against other engines in terms of time to complete the perft. Lower the number, the less time it takes to complete the perft, and the faster the engine is. This test was done on an Intel Core i5-9600K CPU with 3.70GHz, 6 cores.
 |Engine                                                   | Starting Position Perft 7 | Kiwipete Perft 6  |
 |---------------------------------------------------------|---------------------------|-------------------|
 |[Stockfish 15](https://stockfishchess.org/)              |14.611 seconds             | 35.284 seconds    |
