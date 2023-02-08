@@ -1215,11 +1215,12 @@ Ceij and Stockfish use around the same move generation techniques, with small va
 * 16-bit Move Encoding
 * Using `bit_scan_forward` and `blsr` assembly instructions to serialize bits
 
-Here are some perft results comparing `Ceij` against other engines in terms of time to complete the perft. Lower the number, the less time it takes to complete the perft, and the faster the engine is:
-|Engine      | Starting Position Perft 7 | Kiwipete Perft 6  |
-|------------|---------------------------|-------------------|
-|Stockfish 15|14.611 seconds             | 35.284 seconds    |
-|Ceij        |13.314 seconds             | 27.680 seconds    |
+Here are some perft results comparing `Ceij` against other engines in terms of time to complete the perft. Lower the number, the less time it takes to complete the perft, and the faster the engine is.
+|Engine                                                   | Starting Position Perft 7 | Kiwipete Perft 6  |
+|---------------------------------------------------------|---------------------------|-------------------|
+|[Stockfish 15](https://stockfishchess.org/)              |14.611 seconds             | 35.284 seconds    |
+|[Ceij](https://github.com/danieltan1517/chess-jai)       |13.314 seconds             | 27.680 seconds    |
+|[Berserk](https://github.com/jhonnold/berserk)           |12.312 seconds             | 30.415 seconds    |
 
 `Ceij` has a faster move generation than `Stockfish` given both use similar algorithms. This means that in terms of regular, non-SIMD, serial code that adds two singular values together, Jai code generation is almost equivalent to C code.
 
@@ -1237,6 +1238,10 @@ The following data was taken from the starting position after running `Stockfish
 As one can see, `Stockfish` is 8% faster than `Ceij`. If one replaces the custom Jai SIMD assembly code with an [optimized C code](https://github.com/dshawul/nnue-probe) for Neural Network evaluation, Ceij can be only 5% slower than `Stockfish`. Comparing Jai to the C implementation, the C implementation makes use of intrinsics to implement SIMD instructions, while the Jai code is inline assembly. The C Intrinsics rely on the compiler optimizing the code magically and transforming it into fast code. The C compiler is moving around variables and optimizing the variables in complex ways. A one-to-one translation of the C Intrinsics into Jai will definitely make the code faster than a basic non-SIMD code. However, further speed gains need to be made by explicitly optimizing the Jai inline assembly instead of relying on the Jai compiler to optimize the code.
 
 Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
+
+#### Summary
+
+For regular, non-SIMD, serial code that adds two singular values together, `Jai` code generation is almost equivalent to C code. Any algorithm written in Jai that involves doing math on scalar values will have just as good code generation as doing it in C. However, when using SIMD instructions to do operations such as matrix multiplication, `Jai` might have some slowdown compared to the `C` implementation.
 
 ## Troubleshooting
 
