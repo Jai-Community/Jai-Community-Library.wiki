@@ -1241,7 +1241,7 @@ Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
 
 #### Summary
 
-For regular, non-SIMD, serial code that adds two singular values together, `Jai` code generation is almost equivalent to C code. Any algorithm written in Jai that involves doing math on scalar values will have just as good code generation as doing it in C. However, when using SIMD instructions to do operations such as matrix multiplication, `Jai` might have some slowdown compared to the `C` implementation.
+For regular, non-SIMD, serial code that adds two singular values together, `Jai` code generation is almost equivalent to C code. Any algorithm written in Jai that involves doing math on scalar values will have just as good code generation as doing it in C. However, when using SIMD instructions to do operations such as matrix multiplication, `Jai` might have a ~4-8% slowdown compared to the `C` implementation.
 
 ## Troubleshooting
 
