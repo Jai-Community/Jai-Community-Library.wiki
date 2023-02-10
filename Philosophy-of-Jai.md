@@ -116,6 +116,10 @@ Struct of Arrays may be able to solve many headaches when it comes to optimizing
 
 ## Questions and Answers
 
+### Can Jai have "X, Y, Z" language syntax?
+
+Jon is interested in building out the functionality of the programming language, and minor syntax differences are a wasting time when he can be building out more language functionality. Yes, there will be a syntax pass where the language gets a syntax upgrade, but syntax is not a goal of Jon until much later.
+
 ### Why are there two backends for Jai? Why not just have the LLVM backend?
 
 To paraphrase Jonathan Blow, the LLVM API is extremely difficult to use. It is programmed in some convoluted object-oriented way that makes it incredibly difficult to use the API. For all of the work LLVM does, it has a substantial overhead to it. LLVM takes forever to compile (30 minutes to an hour) and is a high friction tool. Jonathan Blow hopes to one day to be independent on LLVM, but for the time being, LLVM is useful for supporting cross-platform compiling. Compiler optimization is one of the hardest parts about developing software, and it will take a while before being able to make a backend to compete against LLVM. Since LLVM is so complicated, Jon hires other people to work on LLVM just so he does not have to deal with it.
