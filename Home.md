@@ -66,6 +66,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    10. [Running Tests](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#running-tests)
    11. [Enforcing House Rules](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#enforcing-house-rules)
    12. [Generating and Using LLVM Bitcode](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#generating-and-using-llvm-bitcode)
+   13. [Programming LLVM Options](https://github.com/Jai-Community/Jai-Community-Library/wiki/Metaprogramming#programming-llvm-options)
 5. [Modules and Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries)
    1. [Preload](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#preload)
    2. [Basic](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#basic)
