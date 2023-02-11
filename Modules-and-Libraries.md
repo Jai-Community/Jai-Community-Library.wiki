@@ -448,7 +448,7 @@ main :: () {
   render_width  : s32 = 1920;
   render_height : s32 = 1080;
 
-  win := create_window(window_width, window_height, "Xiangqi");
+  win := create_window(window_width, window_height, "Simp Window");
   simp.set_render_target(win);
   quit := false;
   while !quit {
