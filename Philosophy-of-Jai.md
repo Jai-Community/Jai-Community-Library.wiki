@@ -163,7 +163,7 @@ Go-style channels do not tackle the real difficult problems of concurrency and p
 
 Jon is considering closure support, but closures are not an important feature that massively increase productivity in programming. Complicated functions can be best handled by a function with a descriptive function name that describes exactly what the function does, and there is not much place for a small anonymous lambda expression with closures.
 
-### Can Simp be used to draw lines?
+### Can Simp include functions to draw lines?
 
 No, to draw lines, just draw a rectangle. You want to be able to control line thickness, and as soon as you want to control line thickness, you are talking about a rectangle.
 
