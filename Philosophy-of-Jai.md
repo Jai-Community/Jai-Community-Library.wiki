@@ -47,7 +47,7 @@ This programming paradigm makes little sense in practice. Making software "objec
 
 ### Member Functions
 
-The concept of a member function is a confusing concept and should not be in a programming language. Both operate in the same exact way in machine code, but one is given some sort of special status. There should be functions only, and Jai will have no concept of member functions. Consider the following C++ code:
+The concept of a member function is a confusing concept and should not be in a programming language. Both member functions and regular functions operate in the same exact way in machine code, but one is given some sort of special status. There should be functions only, and Jai will have no concept of member functions. Consider the following C++ code:
 
 ```
 struct Object {
