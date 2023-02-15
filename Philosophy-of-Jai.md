@@ -16,6 +16,10 @@ Jai is a strong statically typed programming language. A variable must be annota
 
 ## Thoughts of Jon
 
+### Solving Hard Problems
+
+Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases.
+
 ### Resource Acquisition is Initialization (RAII)
 
 The main programming paradigm of C++, Rust, Java, and most object-oriented languages is the concept of RAII i.e., resource acquisition is initialization. In RAII, the object is allocated and initialized in the constructor, and the destructor releases the object memory and handles whatever cleanup needs to happen for that object. This paradigm does little to solve the everyday problems of software developers.
