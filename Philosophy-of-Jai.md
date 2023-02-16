@@ -16,9 +16,11 @@ Jai is a strong statically typed programming language. A variable must be annota
 
 ## Thoughts of Jon
 
+### Joy of Programming
+
 ### Solving Hard Problems
 
-Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases.
+Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases. Meanwhile, different from other languages, Jai will be based on designing non-trivial programs and the problems that need to be solved when dealing with non-trivial code.
 
 ### Resource Acquisition is Initialization (RAII)
 
