@@ -84,7 +84,7 @@ This feature does not solve any issues, and just adds unnecessary complexity to 
 
 Garbage collection causes a lot of friction in games, and garbage collection will not work for serious game projects. Most games allocate all of the memory upfront, and for most of the runtime of the game, do not allocate/deallocate memory. You do not need fancy memory management algorithms to write a 3D video game. With that being said, a garbage collector  takes up tons of overhead and does not provide any benefit for managing memory.
 
-There are some specific algorithms that might function better/cleaner when using a garbage collector, but those do not apply to the vast majority of games.
+There are some specific algorithms that might be easier, better, or cleaner when using a garbage collector, but those do not apply to the vast majority of games. Jai seeks to provide a good basis for doing the basic items, and people should be able to build the most sophisticated software possible from that baseline without destroying the language design.
 
 ### Makefiles, CMake, Ninja, etc.
 
