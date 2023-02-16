@@ -80,6 +80,12 @@ Both the member function as well as the normal function do the same exact thing!
 
 This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks (function pointers). As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
 
+### Garbage Collection
+
+Garbage collection causes a lot of friction in games, and garbage collection will not work for serious game projects. Most games allocate all of the memory upfront, and for most of the runtime of the game, do not allocate/deallocate memory. You do not need fancy memory management algorithms to write a 3D video game. With that being said, a garbage collector  takes up tons of overhead and does not provide any benefit for managing memory.
+
+There are some specific algorithms that might function better/cleaner when using a garbage collector, but those do not apply to the vast majority of games.
+
 ### Makefiles, CMake, Ninja, etc.
 
 When working on a big project, a big project will end up with a large Makefile. Often, this Makefile could end up with the size and complexity of something such as Visual Studio. It becomes incredibly difficult to program a Makefile. Unfortunately, in modern software, people dedicate entire teams just to manage Makefile and build problems. In Jai, there will be no more teams of engineers dedicated to managing Makefile problems, since metaprogramming is no different than regular programming.
