@@ -16,11 +16,17 @@ Jai is a strong statically typed programming language. A variable must be annota
 
 ## Thoughts of Jon
 
-### Joy of Programming
-
 ### Solving Hard Problems
 
 Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases. Meanwhile, different from other languages, Jai will be based on designing non-trivial programs and the problems that need to be solved when dealing with non-trivial code.
+
+### Joy of Programming
+
+The design of most programming languages, such as C++, Java, Rust, etc. has been to automatically manage memory for the programmer. C++ uses RAII to automatically clean up after you finished. Java uses garbage collection. Rust has static compile-time verification checking and RAII. The design philosophy of these languages produce code with confusing, complicated hierarchies that feel very bureaucratic.
+
+For example, when writing C++ code, you need to write out tons of constructors and destructors, and make implementations and headers for these. Every time you add an object, adding the constructor, the destructor, the copy constructor, dealing with move semantics feels like filling out tax forms rather than programming. The "rule of five" and "rule of three" in C++, which argues you need "x, y, z" functions for every single object in order to have a functioning program is depressing grunt work just to do programming.
+
+Jai is designed for you, the software developer. You should feel the joy of programming new and interesting functionality. Programming should not be a matter of filling out income tax forms all day. Jai does not have any concept of constructors, destructors, move semantics, etc. If you need to do something interesting, write the code as directly and as simply as you know you can. If you need to organize the code better, write a function to encapsulate the functionality. If data is best to organize together, create a struct for that. If some much more complicated systems are neccessary, function/struct polymorphism exists as well as full, arbitrary compile-time execution.
 
 ### Resource Acquisition is Initialization (RAII)
 
