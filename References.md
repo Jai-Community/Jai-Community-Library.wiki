@@ -136,6 +136,10 @@ Libraries and Modules written by the Jai Beta Community.
  * [BSVino's Jai Primer](https://github.com/BSVino/JaiPrimer/blob/master/JaiPrimer.md)
  * [Iain King's Jai Cookbook](https://github.com/onelivesleft/jai-cookbook)
 
+# Articles
+ * [Learning Jai via Advent of Code](https://www.forrestthewoods.com/blog/learning-jai-via-advent-of-code/) 
+    - [ForrestTheWoods](https://www.forrestthewoods.com/) - 2023 Feb 13
+
 # Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
  * [LLDB formatters for Jai types](https://github.com/puremourning/lldb-jai)
