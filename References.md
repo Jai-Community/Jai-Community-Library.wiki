@@ -16,6 +16,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
    * [ShaderC](https://github.com/Breush/lava-jai-bindings/tree/master/Shaderc) - To compile GLSL shaders into SPIR-V at runtime.
    * [Jai-Shader-Transpiler](https://github.com/PixelRifts/Jai-Shader-Transpiler) - Jai metaprogram for converting Jai functions to GLSL shaders.
+   * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
+   * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
 
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
@@ -119,7 +121,10 @@ Libraries and Modules written by the Jai Beta Community.
  * [Mara](https://github.com/smari/Mara) - a simple Gopher server.  
  * [jaibreak](https://github.com/tsoding/jaibreak) - a breakout game
  * [aoc2022](https://github.com/forrestthewoods/aoc2022) - Advent of Code 2022 implementation
-
+ * [arrow-jai](https://github.com/Byteron/arrow-jai) - One Arrow Colosseum - GMTK 2019 Game Jam Entry
+ * [SimpleGames-Jai](https://github.com/hopeforsenegal/SimpleGames-Jai) - Three simple games in Jai with 
+    Raylib (v3.7.0).
+ 
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
  * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
