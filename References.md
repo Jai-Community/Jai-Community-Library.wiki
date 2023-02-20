@@ -138,7 +138,7 @@ Libraries and Modules written by the Jai Beta Community.
 
 # Articles
  * [Learning Jai via Advent of Code](https://www.forrestthewoods.com/blog/learning-jai-via-advent-of-code/) 
-    - ForrestTheWoods - 2023 Feb 13
+     ForrestTheWoods - 2023 Feb 13
 
 # Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
