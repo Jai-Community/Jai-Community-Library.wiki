@@ -92,6 +92,8 @@ When working on a big project, a big project will end up with a large Makefile. 
 
 In Jai, Jon seeks to eliminate the Makefile build system problems altogether. Instead of handling the build using confusing tools that are difficult to use, program your own build system using the Jai programming language itself. Building and compiling a program should be as simple as normal programming. There should be no distinction between writing code for the build system and writing code for the actual program you are trying to write.
 
+In Jai, your build system will be mostly done in Jai. One big problem in C++ is that C++ does not know anything about how to build a program, and the build uses all sorts of different, confusing tools or languages or frameworks that no one knows how to use. Builds can end up being programs as large as Visual Studio, and figuring out what went wrong with the build can be very complicated. In Jai, you can build your program using only the compiler, and program your build in the Jai Programming Language itself. Your build is not spread across 20 different tools that you do not understand at all.
+
 ### Incremental Rebuilds
 
 Incremental rebuilds cause a lot of compilation problems, bugs, and errors. Incremental rebuilds are also slow due to the amount of in between files generated between builds. Jai will contain no incremental rebuild steps. All will be compiled in one fresh compilation. This means that the compiler will need to run fast with high performance. The eventual goal is to compile a 1 million lines of code in 1 second, but as of right now, the compiler can only do 250,000 lines in 1 second.
