@@ -18,6 +18,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai-Shader-Transpiler](https://github.com/PixelRifts/Jai-Shader-Transpiler) - Jai metaprogram for converting Jai functions to GLSL shaders.
    * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
+   * [jaigl](https://github.com/CyanMARgh/jaigl) - some OpenGL stuff on jai.
 
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
