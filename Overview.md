@@ -204,6 +204,8 @@ Rust is a "big idea" language that uses static compile-time formal verification 
 ### Unsafe
 Rust allows programmers to deliberately turn off some safety features to temporarily bend the rules in order to do what you want. To deliberately turn off some safety features, you need to mark up and liter the code with `unsafe` blocks. This method can be terrible when producing software such as video games, in which you may need to mark up large amounts of your program as unsafe and throw out a large portion of Rust safety features. Jai does not have this feature, since Jai encourages context-based allocation and temporary storage.
 
+In order to read and write to global variables, Rust requires you to wrap that code in an `unsafe` block. Video games often use truckloads of global variables, and regularly access global state in higher levels of the program. Because there is tons of video game gameplay code that regularly accesses global state, if a video game was programmed in Rust, it will end up with everything wrapped in an `unsafe` block. This essentially throws out all of the nice borrow checking safety features of Rust, and therefore makes Rust inappropriate for game development.
+
 ### Pointers
 Rust allows raw pointers, but only in unsafe blocks or only when using smart pointers or reference counted pointers. Jai follows the C pointer model which allows pointers all the time.
 
