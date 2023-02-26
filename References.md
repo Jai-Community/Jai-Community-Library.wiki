@@ -9,6 +9,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [JaiGLFW](https://github.com/kujukuju/JaiGLFW) - Original GLFW port before removal with a few added bindings.
    * [Raylib-Jai](https://github.com/shiMusa/Raylib-Jai) - auto-generated bindings for Raylib 4
+   * [jai_raylib_module](https://git.koikoder.com/shared/jai_raylib_module) - Generate a Raylib module for Jai.
    * [Raylib-Jai examples](https://github.com/kujukuju/raylib-jai) - with direct Jai ports of 
                  the [raylib examples](https://www.raylib.com/examples.html).
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
