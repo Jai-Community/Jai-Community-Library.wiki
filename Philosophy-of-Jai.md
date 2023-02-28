@@ -8,7 +8,7 @@ This is a basic description of the design philosophy of Jai.
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
 * The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
 
-Jai is a "working person's" language that is built around what programmers do everyday. It is not a "big idea" language that tries to solve all the problems of programming using a specific way of programming. Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
+Jai is a "working person's" language that is built around what programmers do everyday. It is not a "big idea" language that tries to solve all the problems of programming using a specific way of programming. This is **not** a language that says "in our language, you will never ever have a null pointer bug because we use compile time verification to solve all your owns problem." This is **not** a language that says "in our language, everything uses functional programming everywhere, and functional programming will take over the entire world." Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
 
 Jai is a programming language similar to C/C++ in that both languages provide as close as possible a mapping between a high level construct and the machine code generated. An add expression `c := a + b` will generate an assembly instruction `add c, a, b`, for example. Adding two number will do exactly produce machine code that adds two numbers.
 
