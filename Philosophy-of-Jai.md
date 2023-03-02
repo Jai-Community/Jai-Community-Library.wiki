@@ -86,6 +86,9 @@ Garbage collection causes a lot of friction in games, and garbage collection wil
 
 There are some specific algorithms that might be easier, better, or cleaner when using a garbage collector, but those do not apply to the vast majority of games. Jai seeks to provide a good basis for doing the basic items, and people should be able to build the most sophisticated software possible from that baseline without destroying the language design.
 
+### Rust Borrow Checker
+Please see [Rust](https://github.com/Jai-Community/Jai-Community-Library/wiki/Overview#rust) in the `Comparison with Other Languages` section.
+
 ### Makefiles, CMake, Ninja, etc.
 
 When working on a big project, a big project will end up with a large Makefile. Often, this Makefile could end up with the size and complexity of something such as Visual Studio. It becomes incredibly difficult to program a Makefile. Unfortunately, in modern software, people dedicate entire teams just to manage Makefile and build problems. In Jai, there will be no more teams of engineers dedicated to managing Makefile problems, since metaprogramming is no different than regular programming.
