@@ -206,3 +206,20 @@ If you need to do some tweaky stuff for a particular OS, but that option is not 
 
 Jon wants to decrease the reliance on command line options. Increasing command line options goes against the design philosophy of this language.
 
+## Temperance
+
+One of the biggest problems is software right now is that there is far too much code in existence, and the code does too little compared to what it should actually do. A lot of this leads to low productivity, unreliable code, massive security vulnerabilities, and unmaintainable code. Just in order to run programs on a computer, we decided that a bloated tens of millions of lines of code is required.
+
+If your program is in the neighborhood of 50,000 lines of code, it should provide a large amount of interesting and novel functionality. If it doesn't, it is time to ask questions.
+
+Write code that does a lot for its small size, and ask questions about whether the program is robust in handling its input.
+
+* Insufficient documentation leads to code being done inefficiently
+* Transfer of the understanding of the code base is important. If the understanding about the code is lost, code quality will decline.
+* Understanding of the code base is hard to recover just by looking at the code.
+
+Keep the use of compile-time execution to conservative levels. It is a powerful tool for expressing high level software ideas, but compile time execution is slower than actual machine code execution.
+
+
+
+
