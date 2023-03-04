@@ -431,7 +431,7 @@ Mapping a dynamic library (.dll / .so) is a fairly simple process: you specify t
 For example:
 
 ```jai
-lz4 :: #foreign_library "liblz4";
+lz4 :: #library "liblz4";
 
 LZ4_compressBound :: (inputSize: s32) -> s32 #foreign lz4;
 LZ4_compress_fast :: (source: *u8, dest: *u8, sourceSize: s32, maxDestSize: s32, acceleration: s32) -> s32 #foreign lz4;
