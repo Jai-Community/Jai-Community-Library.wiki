@@ -95,6 +95,7 @@ This Wiki continues the effort: see page [References](https://github.com/Jai-Com
    1. [Design Philosophy](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai#design-philosophy)
    2. [Thoughts of Jon](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai#thoughts-of-jon)
    3. [Questions and Answers](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai#questions-and-answers)
+   4. [Temperance](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai#temperance)
 8. [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References)
    1. [Community Libraries](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#community-libraries)
    2. [Example Code](https://github.com/Jai-Community/Jai-Community-Library/wiki/References#example-code)
