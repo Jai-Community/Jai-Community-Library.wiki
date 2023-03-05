@@ -80,6 +80,8 @@ Both the member function as well as the normal function do the same exact thing!
 
 This feature does not solve any issues, and just adds unnecessary complexity to the compiler. All of the functionality of virtual functions can be easily replicated by either if/else-if statements or callbacks (function pointers). As stated in the member functions section, functions do not "belong" to any particular object. Functions operate on one or multiple objects/variables.
 
+All things that can be solved by virtual functions can be solved by using an if statement. If there is a need for even greater abstraction, you can use function pointers and callbacks. The idea of a callback can be decoupled from the ideology of object oriented programming.
+
 ### Garbage Collection
 
 Garbage collection causes a lot of friction in games, and garbage collection will not work for serious game projects. Most games allocate all of the memory upfront, and for most of the runtime of the game, do not allocate/deallocate memory. You do not need fancy memory management algorithms to write a 3D video game. With that being said, a garbage collector  takes up tons of overhead and does not provide any benefit for managing memory.
