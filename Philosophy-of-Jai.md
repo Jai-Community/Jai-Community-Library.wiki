@@ -3,7 +3,7 @@ This section addresses some of the language design philosophy of Jai. This is an
 ## Design Philosophy
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
-* Explicit Control, nothing should happen invisibly behind your back
+* Explicit Control, nothing should happen invisibly behind your back. 
 * Strong Metaprogramming Capabilities, similar to functional programming, except done for a procedural language
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
 * The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
@@ -138,6 +138,11 @@ Unit testing is a terrible way to develop software. Often, bugs are not caught t
 
 Struct of Arrays may be able to solve many headaches when it comes to optimizing code but it is too specific and too narrow of a use case that is not broadly applicable to complex systems. The only way to test whether an SOA compiler feature works is to have a massive project in which that feature gets used. Unfortunately, Jai is not at that point where massive feats of software engineering are written in it. With that being said, you can create SOA using existing `#insert` directives and metaprogramming features.
 
+### Inline Assembly vs SIMD Intrinsics
+
+SIMD compiler intrinsics do not give as much control over the code as inline assembly. In inline assembly, you can explicitly tell the compiler exactly what assembly code to actually generate, while SIMD compiler intrinsics may take a simple 4 line intrinsics and expand it out to 50 instructions in a debug build. If a programmer wants "SIMD datatypes" such as `s64x8` (8 integers, 64 bits each), you can create your own datatype `s64x8 :: struct { data: [8] u64; }`. 
+
+Jon does not believe there is any benefit to making intrinsics and hoping that the compiler might optimize the code. If you want your code to run faster, the programmer should be given explicit control over how that works. The only way to get good performance is to measure and test your own methods against reality.
 
 ## Questions and Answers
 
