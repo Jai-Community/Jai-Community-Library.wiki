@@ -22,6 +22,15 @@ This small example gets the commandline arguments as string array `[] string`.
 args := get_command_line_arguments();
 ```
 
+### memcpy, memset
+
+A typical `memcpy` and `memset`. Similar to C.
+```
+memcpy :: (dest: *void, source: *void, count: s64);
+memset :: (dest: *void, value: u8, count: s64);
+```
+
+
 ## Basic
 This module contains the "basic" things you probably want in a program. This module is a bit arbitrary in what is put in here. This module will not contain heavyweight libraries such as graphics or GUIs. Here is a brief summary of what can be found in here:
 * print functions
