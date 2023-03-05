@@ -1203,6 +1203,8 @@ This Chess Engine is a state of the art open source chess AI that uses the Minim
 
 As a bitboard chess engine, this serves to measure how well Jai can optimize bit manipulation, as well as optimizing assembly code such as `blsr` (reset lowest set bit), `bsf` (bit scan forward), `popcount`. Since neural networks use matrix multiplication, Ceij supports CPU with no special SIMD as well as CPUs with AVX2 support. SIMD Jai support for NNUE matrix multiplication is implemented using Jai inline assembly.
 
+This Chess Engine was written in around 10,000 lines of code, with modules included, it is around 40,000 lines of code.
+
 #### Perft
 
 [Perft](https://www.chessprogramming.org/Perft) is a debugging technique used to find move generation bugs within a chess engine as well as test the performance of move generation. The move generation code is incredibly important to Minimax Alpha Beta algorithms since a slow move generator will drastically slow down the engine when trying to evaluate millions of nodes.
