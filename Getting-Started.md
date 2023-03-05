@@ -309,6 +309,17 @@ Any :: struct {
 }
 ```
 
+When you assign a variable to `Any`, it translates to the following:
+```
+number: int = 8;
+any: Any;
+any = number;
+
+// these two expressions are the same.
+any.type = type_of(number);
+any.value_pointer = *number;
+```
+
 ### Casting
 
 The type system in Jai is fairly strict. Types, though similar, may need explicit casting if there is any risk of loss of information. Therefore, you can cast a `u16` to a `u32` implicitly, but you can't cast a `u32` to a `u16` without being explicit about it, and the compiler will give you an error if you attempt to.
