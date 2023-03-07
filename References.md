@@ -170,3 +170,4 @@ Libraries and Modules written by the Jai Beta Community.
  * [Learn OpenGL](https://learnopengl.com/)
  * [OpenGL](https://www.opengl.org/)
  * [LLVM](https://llvm.org/)
+ * [LLVM Documentation](https://llvm.org/doxygen/modules.html)
