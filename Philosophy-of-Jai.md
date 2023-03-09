@@ -214,7 +214,7 @@ No, to draw lines, just draw a rectangle. You want to be able to control line th
 No. For small programs, using some generic settings to build a program would be okay. However, when you reach large projects with many complicated settings that need to be built in a complicated way, you want to be able to handle those builds using a powerful metaprogram. Nowadays, building a program is a nightmare: it only works on your machine, but when you distribute your program elsewhere, it fails. Build systems are a massive point of friction in most programming languages, and much of this is wasteful. Your own program defines how it is built across different platforms. The only thing you need in order to compile your program should be the compiler itself. There should not be a Make system on Linux, Visual Studio build settings on Windows, something else on Mac, etc. **Your program should be a mathematical object that is self defining. It should have an unambiguous meaning.**
 
 Here are some example issues that occur with commandline options:
-* You need to write some script to compile your program
+* You need to write some script to compile your program, because you end up using a huge number of compiler commandline options
 * The compiler options break your program, or slow down your program drastically
 * You do not know if the compiler options exist in your environment
 * Have the compiler arguments been changed across different versions of the compiler?
