@@ -136,6 +136,14 @@ Functional programming also is garbage collected, which makes it terrible for hi
 
 Unit testing is a terrible way to develop software. Often, bugs are not caught through unit testing, but rather bugs are found in complex interactions between various complex systems working together. Individual functions that do simple isolated things are trivial to test, but a complex software product with multiple moving parts is incredibly difficult to unit test. There are much more productive ways of testing (e.g. soak testing) that catch a wider array of bugs than unit testing.
 
+### Explicit Uninitialization
+
+In C, values are always uninitialized by default, and causes undefined behavior. This can cause a lot of bugs because it can be difficult to spot that `int a;` has not been initialized before reading from it. Because the behavior is undefined, your program sometimes runs correctly, and other times does not run at all, causing massive headaches in development. The non deterministic behavior of the program makes the bug incredibly difficult to catch.
+
+In other high level languages, like for example, Java, `int a;` means that `a` will always be zero by default. However, this means implicitly, `a` will be set to zero, which might cost a cycle to initialize. What if something wants to remain uninitialized for some time before you then initialize it?
+
+Jai tries to strike a balance between the two approaches. Implicit uninitialization can lead to undefined behavior, which in turn leads to non deterministic bugs that can be difficult to catch. However, setting `a` to zero all the time costs cycles to initialize. By default, `a: int;` will initialize `a = 0`. However, if you find that explicitly leaving the variable uninitialized is the best way to achieve performance, you can use the `a: int = ---;` to explicitly leave the variable uninitialized. This way, you explicitly know something is uninitialized by the `---` syntax, and know where to check if you find some sort of non deterministic bug.
+
 ### Struct of Arrays (SOA)
 
 Struct of Arrays may be able to solve many headaches when it comes to optimizing code but it is too specific and too narrow of a use case that is not broadly applicable to complex systems. The only way to test whether an SOA compiler feature works is to have a massive project in which that feature gets used. Unfortunately, Jai is not at that point where massive feats of software engineering are written in it. With that being said, you can create SOA using existing `#insert` directives and metaprogramming features.
