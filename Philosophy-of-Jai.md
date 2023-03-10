@@ -170,6 +170,8 @@ Separating code out into different responsibilities is not always the correct wa
 
 There is no such thing as an object. Bob Martin, the author of "Clean Code", says that the idea that "everything is an object" is a myth. Objects/object oriented programming techniques are just an organizational tool for helping a programmer keep the code organized, not the guiding principle that should dictate how the entire program should be structured.
 
+> "...so I took the main tick function and started inlining all the subroutines. While I can't say that I found a hidden bug that could have caused a crash, I did find several variables that were set multiple times, a couple control flow things that looked a bit dodgy, and the final code got smaller and cleaner...besides awareness of the actual code being executed, inlining functions also has the benefit of not making it possible to call the function from other places. That sounds ridiculous, but there is a point to it. As a codebase grows over years of use, there will be lots of opportunities to take a shortcut and just call a function that does only the work you think needs to be done. There might be a FullUpdate() function that calls PartialUpdateA(), and PartialUpdateB(), but in some particular case you may realize that you only need to do PartialUpdateB(), and you are being efficient by avoiding the other work. Lots and lots of bugs stem from this. **Most bugs are a result of the execution state not being exactly what you think it is.**" - John Carmack, in an email to Id Software programmers
+
 ## Questions and Answers
 
 ### Can Jai have "X, Y, Z" language syntax?
