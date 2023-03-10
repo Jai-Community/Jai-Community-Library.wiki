@@ -166,6 +166,8 @@ Most programming advice tells you to separate out the responsibilities and hide 
 
 Separating code out into different responsibilities is not always the correct way to go. Sometimes, combining two or more different separate parts of a piece of software to make a more unified whole makes the software better for maintenance, reliability, performance, etc.
 
+> "Don't reinvent the wheel is total nonsense. What we often do is reinvent the wheel in order to learn how the wheel works and make our own adjustments to it. And the reality of the world is that it is not one size fits all...your technology was built under certain conditions for certain contexts, for certain group of people, for a certain type of game. Whatever that is does not necessarily fit your situation, and so you may have to create something that works better for you." - Mike Acton
+
 > "Mature programers know that the idea that everything is an object is a myth. Sometimes you really do want simple data structures with procedures operating on them." - Bob Martin, author of "Clean Code"
 
 There is no such thing as an object. Bob Martin, the author of "Clean Code", says that the idea that "everything is an object" is a myth. Objects/object oriented programming techniques are just an organizational tool for helping a programmer keep the code organized, not the guiding principle that should dictate how the entire program should be structured.
