@@ -105,6 +105,17 @@ i := 0xFF;
 print("i = %\n", formatInt(i, base=16)); // prints out the number in hexadecimal
 ```
 
+### Apollo Time and Getting the Current Date
+
+Some code to get the current date.
+```
+time := to_calendar(current_time_consensus(), .LOCAL);
+year := time.year;
+month := time.month_starting_at_0 + 1;
+day := time.day_of_month_starting_at_0 + 1;
+print("[Date \"%1.%2.%3\"]\n", formatInt(year, minimum_digits=4), formatInt(month, minimum_digits=2), formatInt(day, minimum_digits=2));
+```
+
 ### Sleep
 `sleep_milliseconds` puts the computer to sleep for `x` milliseconds.
 ```
