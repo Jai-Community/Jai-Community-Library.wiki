@@ -164,6 +164,12 @@ This is a gathering of different quotations and excerpts from Jonathan Blow, as 
 
 Most programming advice tells you to separate out the responsibilities and hide the implementation details of one thing from another thing. In this quote, Mike is saying the **EXACT OPPOSITE**. We want to mix together units and combine them, rather than keep them separate. Combine them together makes the most sense, because the units work together well. As stated above, multiplying and adding are two completely separate operations. However, we can combine the two operations into one operation.
 
+Separating code out into different responsibilities is not always the correct way to go. Sometimes, combining two or more different separate parts of a piece of software to make a more unified whole makes the software better for maintenance, reliability, performance, etc.
+
+> "Mature programers know that the idea that everything is an object is a myth. Sometimes you really do want simple data structures with procedures operating on them." - Bob Martin, author of "Clean Code"
+
+There is no such thing as an object. Bob Martin, the author of "Clean Code", says that the idea that "everything is an object" is a myth. Objects/object oriented programming techniques are just an organizational tool for helping a programmer keep the code organized, not the guiding principle that should dictate how the entire program should be structured.
+
 ## Questions and Answers
 
 ### Can Jai have "X, Y, Z" language syntax?
