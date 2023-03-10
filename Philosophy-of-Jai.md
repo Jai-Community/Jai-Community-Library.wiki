@@ -156,10 +156,13 @@ Jon does not believe there is any benefit to making intrinsics and hoping that t
 
 ## Quotations and Interesting Excerpts
 
-This is a gathering of different quotations and excerpts from Jonathan Blow, as well as other material which attempts to capture the essence of the kind of code philosophy Jai supports.
+This is a gathering of different quotations and excerpts from Jonathan Blow, as well as other peoples and materials which attempts to capture the essence of the kind of code philosophy Jai supports.
 
-> TODO: build.
+> "Design patterns are spoonfeed material for brainless programmers incapable of independent thought, who will be resolved to producing code as mediocre as the design patterns they use to create it." - Christer Ericson
 
+> "The reality is that this (referring to the single responsibility principle) is NOT true. We have lots of things in reality, practically speaking, from an engineering point of view, that have more than one responsibility. Because they must. Because it is more efficient. Because it makes more sense. Because the combination of things is the most likely scenario. Multiply add (madd) is a straightforward example that everyone can understand. Statistically, you are going to multiply and add together. Doing multiply and add separately has no intrinsic value to do them separately." - Mike Acton
+
+Most programming advice tells you to separate out the responsibilities and hide the implementation details of one thing from another thing. In this quote, Mike is saying the **EXACT OPPOSITE**. We want to mix together units and combine them, rather than keep them separate. Combine them together makes the most sense, because the units work together well. As stated above, multiplying and adding are two completely separate operations. However, we can combine the two operations into one operation.
 
 ## Questions and Answers
 
