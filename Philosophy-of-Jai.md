@@ -154,6 +154,13 @@ SIMD compiler intrinsics do not give as much control over the code as inline ass
 
 Jon does not believe there is any benefit to making intrinsics and hoping that the compiler might optimize the code. If you want your code to run faster, the programmer should be given explicit control over how that works. The only way to get good performance is to measure and test your own methods against reality.
 
+## Quotations and Interesting Excerpts
+
+This is a gathering of different quotations and excerpts from Jonathan Blow, as well as other material which attempts to capture the essence of the kind of code philosophy Jai supports.
+
+> TODO: build.
+
+
 ## Questions and Answers
 
 ### Can Jai have "X, Y, Z" language syntax?
