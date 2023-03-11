@@ -116,6 +116,8 @@ day := time.day_of_month_starting_at_0 + 1;
 print("[Date \"%1.%2.%3\"]\n", formatInt(year, minimum_digits=4), formatInt(month, minimum_digits=2), formatInt(day, minimum_digits=2));
 ```
 
+Use `current_time_consensus` for getting calendar dates. Use `current_time_monotonic` for getting time when doing simulations.
+
 ### Sleep
 `sleep_milliseconds` puts the computer to sleep for `x` milliseconds.
 ```
