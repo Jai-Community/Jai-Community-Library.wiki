@@ -174,6 +174,11 @@ There is no such thing as an object. Bob Martin, the author of "Clean Code", say
 
 > "...so I took the main tick function and started inlining all the subroutines. While I can't say that I found a hidden bug that could have caused a crash, I did find several variables that were set multiple times, a couple control flow things that looked a bit dodgy, and the final code got smaller and cleaner...besides awareness of the actual code being executed, inlining functions also has the benefit of not making it possible to call the function from other places. That sounds ridiculous, but there is a point to it. As a codebase grows over years of use, there will be lots of opportunities to take a shortcut and just call a function that does only the work you think needs to be done. There might be a FullUpdate() function that calls PartialUpdateA(), and PartialUpdateB(), but in some particular case you may realize that you only need to do PartialUpdateB(), and you are being efficient by avoiding the other work. Lots and lots of bugs stem from this. **Most bugs are a result of the execution state not being exactly what you think it is.**" - John Carmack, in an email to Id Software programmers
 
+When being taught to program, one is told to write small functions, and every function should be under 20 lines. In programming school, one is told to split up the big function into smaller functions. However, what ends up happening when you split up functions into small chunks is loss of awareness about what is going on in the code since everything is split up into millions of small functions, you are unsure about what that particular small function snippet even does, and it becomes difficult to make optimizations since everything is split up into millions of small functions.
+
+Writing large functions has the benefit of all the implementation details being encapsulated within the large function. The implementation details are not spread out across all the different systems in different states that one is unaware of. Rather, all of the code is written in a straight, understandable linear block that reads from top to bottom, left to right. 
+
+
 ## Questions and Answers
 
 ### Can Jai have "X, Y, Z" language syntax?
