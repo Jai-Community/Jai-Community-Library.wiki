@@ -848,7 +848,7 @@ target_options.optimization_level = .RELEASE;
 target_options.llvm_options.command_line = string.[executable_name, "--help"];
 ```
 
-In this example, we interact with LLVM, and ask LLVM for it's command line interface by sending the `--help` flag. You can find documentation about communicating with LLVM through: https://llvm.org/docs/CommandGuide/llc.html. Note that the LLVM backend that comes with Jai is a different version than the one provided in the documentation, so the command line interface might be different.
+In this example, we interact with LLVM, and ask LLVM for it's command line interface by sending the `--help` flag. You can find documentation about communicating with LLVM through: https://llvm.org/docs/CommandGuide/llc.html. Note that the LLVM backend that comes with Jai might be a different version than the one provided in the documentation, so the command line interface might be different.
 
 ### LLVM Commandline Example
 This LLVM commandline example says the name of the executable is "executable",  the computer architecture is `x86-64`, use a greedy register allocation scheme, and assume that there are no infinite values when doing floating point arithmetic.
