@@ -241,7 +241,6 @@ main :: () {
 ```
 
 ### Writing and loading dynamic libraries
-> TODO: This causes a seg fault on Linux. This example needs to be debugged and fixed on Linux.
 Build.jai:
 
 ```
@@ -290,9 +289,11 @@ dll.jai:
 #import "Basic";
 
 // Add #c_call and push a fresh context here if you plan on calling this from another language
-#program_export dll_func :: ()
-{
-    print("Hello Sailor");
+#program_export dll_func :: () #c_call {
+    new_context: Context;  
+    push_context new_context {
+        print("Hello Sailor");
+    }
 }
 ```
 
@@ -307,8 +308,7 @@ main :: ()
     dll_func();
 }
 
-dll_func :: () #foreign dll;
-
+dll_func :: () #foreign dll #c_call;
 dll :: #library "dll";
 ```
 
