@@ -352,8 +352,6 @@ equal_nocase :: (a: string, b: string) -> bool
 ```
 Checks if the two strings are equal given no case sensitivity.
 
-## Time
-
 ## Random
 This module deals with random number generation.
 ```
