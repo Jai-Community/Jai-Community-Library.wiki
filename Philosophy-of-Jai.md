@@ -114,6 +114,8 @@ Windows is much better at backwards compatibility in comparison to Linux. Everyt
 
 Linux is terrible when it comes to sound (e.g., the mess that is pulse audio). Linux users have spent the last couple of decades announcing that this year will be the year of the Linux Desktop, but it has never come true. Jon has spent a long time trying to switch to Linux because "free software" is more ethical than the exploitative proprietary software made by corporations. However, every time Jon tries to switch over, he has always run into all sorts of problems.
 
+Jon wants to open source the compiler and give the source code out for free, but does not want to do open source community management. Taking pull requests from random people on the Internet is not a good way of advancing software.
+
 ### Pattern Matching
 
 Jon considers pattern matching to be a feature that looks aesthetically pleasing for toy programs, but as programs get larger, pattern matching makes the program messier. Pattern matching does not scale well to large projects. Anything you are going to have to decompose later on as soon as you start doing more real stuff, just skip it, don't bother.
