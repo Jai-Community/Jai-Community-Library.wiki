@@ -199,6 +199,10 @@ Jon's problems with LLVM is as follows: LLVM is incredibly slow, it has terrible
 
 One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
 
+### Is there a way to call LLVM intrinsics?
+
+Jon is hesitant about putting LLVM intrinsics into the compiler because that would give LLVM a more central role in the compiler. As Jon says, LLVM is convoluted, bloated, and too complicated for the simple work that it needs to do.
+
 ### Can Jai be used for web development?
 
 Jon is not interested in web development at all. Web development has contributed to the decline of programming, and the poor design decisions around that time made software terrible. Web development revolves around Javascript, which is terrible and not robust enough for building serious software. Jon is not personally interested in web development, and he does not plan on doing anything for web, since that is not his particular domain of expertise.
