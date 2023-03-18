@@ -302,3 +302,8 @@ function :: (array: [$N] int) {
 
 [Demo: Operator Overloading](https://www.youtube.com/watch?v=cpPsfcxP4lg)
 * Procedures can no longer be called using `a 'cross' b`. This feature has been removed.
+
+
+[Demo: Relative Pointers](https://www.youtube.com/watch?v=Z0tsNFZLxSU&ab_channel=JonathanBlow)
+* Relative Pointers have been removed from the language
+* Relative Pointers had too many downsides to having them built in automatically
