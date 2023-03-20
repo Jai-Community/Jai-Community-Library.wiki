@@ -397,17 +397,6 @@ f_ptr: (int,int)->int = function;
 c := f_ptr(1,2); 
 ```
 
-### Relative pointers
-Relative pointers are a way of having a pointer that is not a 64-bit pointer. Instead, the pointer can be 32-bit, 16-bit, or 8-bit. These pointers are serializable.
-```
-Obj :: struct { var:= 0; }
-
-ptr: *~s32 Obj; // 32-bit relative pointer to an Obj
-ptr: *~s16 Obj; // 16-bit relative pointer to an Obj
-ptr: *~s8  Obj; //  8-bit relative pointer to an Obj
-```
-Relative pointers use the same syntax and operators as normal pointers for assigning and derefering pointers.
-
 ## Reserved Keywords and Identifiers
 This is a list of keywords and identifiers available in the Jai Programming Language. This is not a comprehensive list, and is subject to change while the programming language is still inside the closed beta.
 | Keywords                             |    Purpose |
