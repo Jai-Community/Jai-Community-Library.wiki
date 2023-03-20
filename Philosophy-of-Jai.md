@@ -246,6 +246,10 @@ Jon is considering closure support, but closures are not an important feature th
 
 No, to draw lines, just draw a rectangle. You want to be able to control line thickness, and as soon as you want to control line thickness, you are talking about a rectangle.
 
+### What happened to Relative Pointers?
+
+Originally, relative pointers were in the language. However, relative pointers have been removed from the language. Relative pointers added a lot of complexity to the compiler, and there were too many drawbacks to having them built into the language. After a discussion about whether relative pointers were useful for Jai Beta members, they have been removed. Jai Beta members were not using relative pointers for serious important work.
+
 ### Are there plans for self hosting the compiler?
 
 Self hosting a compiler is not a good proof of concept of a programming language. Being able to ship an extremely complex 3D game in a programming language (like the Sokoban game Jon is making) is far better at testing the language than a simplistic compiler. There are no plans to rewrite the compiler into Jai until much, much later.
