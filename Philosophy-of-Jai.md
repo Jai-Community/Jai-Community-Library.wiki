@@ -282,6 +282,8 @@ Write code that does a lot for its small size, and ask questions about whether t
 
 Keep the use of compile-time execution to conservative levels. It is a powerful tool for expressing high level software ideas, but compile time execution is slower than actual machine code execution.
 
+Use programming language features only when you need them. Do not use programming language features just for the sake of using them. Use the right tool for the right job, and use as simple a tool as you can to do the thing you need to do. When you use the wrong tool for the job, you will find that your code becomes much slower, less performant, less reliable, less able to debug, and unmaintainable.
+
 
 
 
