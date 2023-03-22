@@ -126,6 +126,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [arrow-jai](https://github.com/Byteron/arrow-jai) - One Arrow Colosseum - GMTK 2019 Game Jam Entry
  * [SimpleGames-Jai](https://github.com/hopeforsenegal/SimpleGames-Jai) - Three simple games in Jai with 
     Raylib (v3.7.0).
+ * [Jai-Mines](https://github.com/baileysostek/Jai-Mines) - A Minesweeper Game made in Jai.
  
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
