@@ -186,6 +186,10 @@ When being taught to program, one is told to write small functions, and every fu
 
 Writing large functions has the benefit of all the implementation details being encapsulated within the large function. The implementation details are not spread out across all the different systems in different states that one is unaware of. Rather, all of the code is written in a straight, understandable linear block that reads from top to bottom, left to right. 
 
+> "There are no zero cost abstractions. And imaging there are is causing serious problems." - Chandler Carruth, "There Are No Zero-Cost Abstractions"
+
+C++ encourages people to use abstraction layers to write good code. Unfortunately, these abstractions do not always work for reasons such as the compiler not optimizing the function correctly, the code is highly performant but takes forever to compile, the abstraction is too overly complicated to understand, etc. Measure carefully what you are doing, and measure the output produced by the abstraction. Abstraction is great, but there needs to be a cost-benefit analysis about what you are doing.
+
 
 ## Questions and Answers
 
