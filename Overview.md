@@ -214,6 +214,17 @@ Rust allows raw pointers, but only in unsafe blocks or only when using smart poi
 ### Package Manager
 Cargo is the package manager for Rust. Jai does not have a package manager.
 
+### Iterators vs For Expansion Macros
+Rust implements [iterators](https://doc.rust-lang.org/stable/rust-by-example/trait/iter.html) using traits. When iterating through a collection, you need to implement a set of traits to make it work. Jai takes a completely different approach to iteration. There are no iterators whatsoever. Instead, just write a `for_expansion` macro that defines exactly what the loop looks like.
+
+### Algebraic Data Types
+Rust has an algebraic data type system. Jai does not have any such feature. You can build this type of feature in userspace using `unions`, but this is not built into the compiler.
+
+### Metaprogramming
+Rust metaprogramming is much more powerful and easier to use than C/C++ metaprogramming, implementing hygienic macros that allow users to do any arbitrary compile time execution including creating their own programming language within Rust. Rust metaprogramming is a great step towards making metaprogramming much less scary and much more manageable, and macros act more like Lisp macros. However, the macros of Rust manipulates an obfuscated context free grammar of the language. It can be unintuitive and difficult for beginners and veterans to build exactly what you want. Metaprogramming, although much cleaner than C, still is considered a scary thing.
+
+In Jai, code can be represented as a type `string`, and then code can be inserted at compile time using `#insert code_string;`. Functions can be created at compile time through string manipulation routines, and then inserted as code. In Jai, macros are syntactically indistinguishable from regular functions. In Jai, metaprogramming has much easier syntax compared to Rust.
+
 ---
 # Go
 ## Similarities
