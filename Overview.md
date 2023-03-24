@@ -203,6 +203,9 @@ Rust strongly encourages people to defined variables as constants: they can only
 ### Borrow Checker
 Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
 
+### Incremental Rebuilds
+Rust depends heavily on incremental rebuilds to deliver fast compile time performance. Jai has no incremental rebuilds whatsoever. Jai will always build everything fresh and from scratch.
+
 ### Unsafe
 Rust allows programmers to deliberately turn off some safety features to temporarily bend the rules in order to do what you want. To deliberately turn off some safety features, you need to mark up and liter the code with `unsafe` blocks. This method can be terrible when producing software such as video games, in which you may need to mark up large amounts of your program as unsafe and throw out a large portion of Rust safety features. Jai does not have this feature, since Jai encourages context-based allocation and temporary storage.
 
