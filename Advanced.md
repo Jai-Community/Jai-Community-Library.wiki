@@ -844,6 +844,17 @@ memory = cast(*void) align_forward(cast(int)memory, amount_to_align);
 assert( (cast(int) memory) % amount_to_align == 0);
 ```
 
+
+### Move Aligned SIMD
+The `movaps` instruction requires a memory address that is 16-byte aligned. Align the data you want to 16-byte aligned in order to use `movaps`. Having an aligned memory address is important for SSE SIMD, where aligned memory can be read faster than non aligned memory.
+```
+array: [16] float #align 16;
+data := array.data;
+#asm {
+  movaps.x ymm0: vec, [data];
+}
+```
+
 ## Inline Assembly
 Inline assembly can be used to specify exactly what machine language instructions need to be executed in order to get the most optimized code, or doing SIMD instructions for parallelizing data transformations. Here is the basic starter code for inline assembly blocks. Currently, only the x64 platform is supported. Assembly language is mainly used to generate custom CPU instructions, support SIMD, or take explicit control over the code generation when the compiler is not optimizing the code correctly. Inline assembly does not support jumping, branching, NOP, or calling functions. Use the high level constructs of Jai in order to do looping and branching.
 
