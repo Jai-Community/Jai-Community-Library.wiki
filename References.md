@@ -88,6 +88,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [twitch_irc](https://github.com/rluba/twitch_irc) - A Twitch IRC library written in Jai
    * [chi_state_tracker](https://github.com/CraigGiles/chi_state_tracker) - System to track and query against the systems knowledge of a game state.  
    * [jai-autocomplete](https://github.com/mimhufford/jai-autocomplete) - A simple command line tool to list which procedures accept a given struct as a parameter. 
+   * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
 
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
@@ -130,7 +131,8 @@ Libraries and Modules written by the Jai Beta Community.
  * [SimpleGames-Jai](https://github.com/hopeforsenegal/SimpleGames-Jai) - Three simple games in Jai with 
     Raylib (v3.7.0).
  * [Jai-Mines](https://github.com/baileysostek/Jai-Mines) - A Minesweeper Game made in Jai.
- 
+ * [sokoban](https://github.com/daafu/sokobans) - A [published](https://badcastle.itch.io/piotr-pushowski) Sokoban game made in Jai.
+
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
  * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
