@@ -20,7 +20,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
    * [jaigl](https://github.com/CyanMARgh/jaigl) - some OpenGL stuff on jai.
-   * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx-       rs/wgpu-native).
+   * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx-rs/wgpu-native).
 
 ### **Audio**
    * [clap-jai](https://github.com/jatinchowdhury18/clap-jai) - CLAP [Audio plugin API](https://cleveraudio.org/) bindings for Jai
