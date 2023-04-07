@@ -22,7 +22,11 @@ Libraries and Modules written by the Jai Beta Community.
    * [jaigl](https://github.com/CyanMARgh/jaigl) - some OpenGL stuff on jai.
    * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx- 
        rs/wgpu-native).
-   
+
+### **Audio**
+   * [clap-jai](https://github.com/jatinchowdhury18/clap-jai) - CLAP [Audio plugin API](https://cleveraudio.org/) bindings for Jai
+   * [clap-jai-plugin-base](https://github.com/jatinchowdhury18/clap-jai-plugin-base) - Framework for creating CLAP plugin, depends on clap-jai - [Example plugin](https://github.com/jatinchowdhury18/clap-jai-example-plugin).
+
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
 
