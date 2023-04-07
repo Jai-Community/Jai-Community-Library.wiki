@@ -119,9 +119,10 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 
-### **Compilation**
+### **Compilation and WASM**
    * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.  
    * [Jai WebAssembly](https://github.com/tsoding/jai-wasm) - Proof-of-Concept 
+   * [jai_wasm](https://github.com/SogoCZE/jai_wasm) - Jai WASM Plugin
 
 # Example code
  * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
