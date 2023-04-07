@@ -20,7 +20,9 @@ Libraries and Modules written by the Jai Beta Community.
    * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
    * [jaigl](https://github.com/CyanMARgh/jaigl) - some OpenGL stuff on jai.
-
+   * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx- 
+       rs/wgpu-native).
+   
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
 
@@ -99,6 +101,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
    * [JaiBullet](https://github.com/kujukuju/JaiBullet) - Bindings for Bullet Physics based on an incomplete C wrapper.
+   * [KodaPhysics](https://github.com/kujukuju/KodaPhysics) - Static only physics engine.  
 
 ### **Artificial Intelligence and Machine Learning**
    * [Chess AI + UI](https://github.com/danieltan1517/chess-jai) - Chess Engine with Neural Networks and Lazy SMP Parallel Search with User Interface
