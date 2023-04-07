@@ -31,7 +31,7 @@ Libraries and Modules written by the Jai Beta Community.
 
 ### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
-   * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings.
+   * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings, [helpers](https://github.com/kujukuju/mongooseJaiHelpers).
    * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library. 
    * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple static http server. 
    * [Jai-HTTP-Server](https://github.com/farzher/Jai-HTTP-Server) - Features: HTTP / HTTPS / Websockets / epoll threading / Brotli compression - Focused on maximum performance.
@@ -94,6 +94,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
    * [ThrusterEvaluation](https://github.com/Qwendu/ThrusterEvaluation) - evaluate Thruster positions and orientations on spacecraft.
    * [gltf_parser](https://github.com/kooparse/gltf_parser) - A glTF parser for Jai codebase.
+   * [jai-sim86-bindings](https://github.com/tomasz-rozanski/jai-sim86-bindings) - Jai bindings for Casey Muratori's [8086 Simulator](https://github.com/cmuratori/computer_enhance/tree/main/perfaware/sim86)
    * [ark-vcs](https://www.ark-vcs.com/) - A Versioning Control System with Games in mind, by Nuno Afonso.
 
 ### **Testing**
