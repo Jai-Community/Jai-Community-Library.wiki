@@ -93,6 +93,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [chi_state_tracker](https://github.com/CraigGiles/chi_state_tracker) - System to track and query against the systems knowledge of a game state.  
    * [jai-autocomplete](https://github.com/mimhufford/jai-autocomplete) - A simple command line tool to list which procedures accept a given struct as a parameter. 
    * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
+   * [ThrusterEvaluation](https://github.com/Qwendu/ThrusterEvaluation) - evaluate Thruster positions and orientations on spacecraft.
 
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
