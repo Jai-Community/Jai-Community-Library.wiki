@@ -94,6 +94,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [jai-autocomplete](https://github.com/mimhufford/jai-autocomplete) - A simple command line tool to list which procedures accept a given struct as a parameter. 
    * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
    * [ThrusterEvaluation](https://github.com/Qwendu/ThrusterEvaluation) - evaluate Thruster positions and orientations on spacecraft.
+   * [gltf_parser](https://github.com/kooparse/gltf_parser) - A glTF parser for Jai codebase.
+   * [ark-vcs](https://www.ark-vcs.com/) - A Versioning Control System with Games in mind, by Nuno Afonso.
 
 ### **Testing**
    * [Stubborn](https://github.com/rluba/stubborn) - Minimal test runner and assertion library.
