@@ -352,6 +352,11 @@ equal_nocase :: (a: string, b: string) -> bool
 ```
 Checks if the two strings are equal given no case sensitivity.
 
+```
+replace_chars :: (s: string, chars: string, replacements: u8);
+```
+Replaces all the characters in a string 's' with the replacement `u8`.
+
 ## Random
 This module deals with random number generation.
 ```
