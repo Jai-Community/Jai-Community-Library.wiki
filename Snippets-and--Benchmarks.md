@@ -1194,7 +1194,7 @@ Here are some perft results comparing `Ceij` against other engines in terms of t
 |Engine                                                   | Starting Position Perft 7 | Kiwipete Perft 6  |
 |---------------------------------------------------------|---------------------------|-------------------|
 |[Stockfish 15](https://stockfishchess.org/)              |14.611 seconds             | 35.284 seconds    |
-|[Ceij](https://github.com/danieltan1517/chess-jai)       |13.314 seconds             | 27.680 seconds    |
+|[Ceij](https://github.com/danieltan1517/chess-jai)       |11.885 seconds             | 24.762 seconds    |
 |[Berserk](https://github.com/jhonnold/berserk)           |12.312 seconds             | 30.415 seconds    |
 
 `Ceij` has a faster move generation than `Stockfish` given both use similar algorithms. This means that in terms of regular, non-SIMD, serial code that adds two singular values together, Jai code generation is almost equivalent to C code.
