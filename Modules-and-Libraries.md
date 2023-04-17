@@ -30,6 +30,18 @@ memcpy :: (dest: *void, source: *void, count: s64);
 memset :: (dest: *void, value: u8, count: s64);
 ```
 
+### OS
+This constant is set depending on which OS you are on. Useful when you need to write platform specific code.
+```
+#if OS == .WINDOWS {
+  // do code for windows
+} else #if OS == .LINUX {
+  // do code for linux
+} else #if OS == .MACOS {
+  // do code for macos.
+}
+```
+
 
 ## Basic
 This module contains the "basic" things you probably want in a program. This module is a bit arbitrary in what is put in here. This module will not contain heavyweight libraries such as graphics or GUIs. Here is a brief summary of what can be found in here:
