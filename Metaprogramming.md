@@ -268,7 +268,7 @@ The `Build_Options` struct contains many build options such as enabling/disablin
 ### Simple Build Options for highly optimized code
 This snippet creates a highly optimized build. Optimized builds take a long time, but are around twice as fast as an unoptimized build.
 ```
-set_optimization_level(*target_options, 2, 0); // same as clang -O2
+set_optimization(*target_options, .OPTIMIZED);
 ```
 ### Target Build Options
 
@@ -615,8 +615,7 @@ These are some recommended options for a release build to make the compiler opti
 ```
 target_options := get_build_options(w);
 target_options.backend = .LLVM;
-target_options.optimization_level = .RELEASE;
-set_optimization_level(target_options, 2, 0); // same as clang -O2
+set_optimization(target_options, .OPTIMIZED);
 set_build_options(target_options, w);
 ```
 ## Running tests
@@ -794,7 +793,7 @@ Here is a simple compiler message loop example of how to generate LLVM bitcode:
   target_options := get_build_options(w);
   target_options.output_executable_name = "executable";
   target_options.intermediate_path = #filepath;
-  set_optimization_level(*target_options, 2, 0); 
+  set_optimization(*target_options, .OPTIMIZED); 
   target_options.llvm_options.output_bitcode = true;
   set_build_options(target_options, w);
 
