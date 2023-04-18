@@ -92,7 +92,6 @@ Libraries and Modules written by the Jai Beta Community.
    * [chi_state_tracker](https://github.com/CraigGiles/chi_state_tracker) - System to track and query against the systems knowledge of a game state.  
    * [jai-autocomplete](https://github.com/mimhufford/jai-autocomplete) - A simple command line tool to list which procedures accept a given struct as a parameter. 
    * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
-   * [ThrusterEvaluation](https://github.com/Qwendu/ThrusterEvaluation) - evaluate Thruster positions and orientations on spacecraft.
    * [gltf_parser](https://github.com/kooparse/gltf_parser) - A glTF parser for Jai codebase.
    * [jai-sim86-bindings](https://github.com/tomasz-rozanski/jai-sim86-bindings) - Jai bindings for Casey Muratori's [8086 Simulator](https://github.com/cmuratori/computer_enhance/tree/main/perfaware/sim86)
    * [ark-vcs](https://www.ark-vcs.com/) - A Versioning Control System with Games in mind, by Nuno Afonso.
