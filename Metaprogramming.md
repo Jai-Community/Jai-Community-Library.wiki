@@ -577,13 +577,8 @@ To obtain command-line arguments from compile-time, we can use `args := target_o
 #import "Compiler";
 
 #run {
-  w := compiler_create_workspace("workspace");
-  if !w {
-    print("Workspace creation failed.\n");
-    return;
-  }
-  target_options := get_build_options(w);
-  args := target_options.compile_time_command_line;
+  options := get_build_options();
+  args := options.compile_time_command_line;
   for arg : args {
     if arg == {
     case "debug";
