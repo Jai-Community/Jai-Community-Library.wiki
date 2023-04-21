@@ -140,6 +140,17 @@ code :: #code a := Vector3.{1,2,3};
 }
 ```
 
+### `#compile_time` directive
+
+This directive tells whether you are running code at compile time or at runtime.
+```
+if #compile_time {
+  // execute compile time code.
+} else {
+  // execute runtime code.
+}
+```
+
 ### `#no_reset` directive
 
 When a program is compiled, `#run` directives can access and modify globals. By default, global variables will be reset back to the original default values when outputting the executable. The `#no_reset` tells the compiler to allow `#run` directives modify the executable. See the `#no_reset` how_to for more information regarding `#no_reset`.
