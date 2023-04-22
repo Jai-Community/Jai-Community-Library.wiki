@@ -542,64 +542,124 @@ print("Read from d: %\n", channel_read_all(*d));
 ## Function and Struct Polymorphism
 
 ### Tagged Union
-A union with an added `tag` to keep track of type of field currently being used. A Tagged Union can be created and typechecked through a metaprogram.
-
-We start with the struct definition. The `fields` parameter in the `Tag_Union` represents the names of the fields you want. The `types` are the fields corresponding types:
+A union with an added `tag` to keep track of type of field currently being used. In this implementation, `tag` is an enum describing which member field is being tagged. We create the enum automatically through `#insert` directives. Type `T` must be a union datatype, as described by the macro `is_union`. A Tagged Union can be created and typechecked through a mix of `Type_Info`, `Types`, and `#modify` directives.
 ```
-Tag_Union :: struct(fields: [] string, types: []Type) {
-  tag: Type;
+Tagged_Union :: struct(T: Type) #modify is_union(T) {
   #insert -> string {
     builder: String_Builder;
-    defer free_buffers(*builder);
-    count := fields.count - 1;
-    print_to_builder(*builder, "union {\n");
-    for i: 0..count {
-      print_to_builder(*builder, "  %1: %2;\n", fields[i], types[i]);
- 
+    info := type_info(T);
+    append(*builder, "tag: Tag;\n");
+    append(*builder, "Tag :: enum {\n");
+    for member: info.members {
+      print_to_builder(*builder, "  tag_%;\n", member.name);
     }
-    print_to_builder(*builder, "}\n");
-    result := builder_to_string(*builder);
-    return result;
+    append(*builder, "}\n");
+    return builder_to_string(*builder);
   }
+  using data: T;
 }
 ```
-And define a `set` function for the Tagged Union:
+
+Here is the macro `is_union` implementation. As one can infer from the macro name, the type must be a `union` type, and nothing else is accepted as a valid type.
 ```
-set :: (u: *$Tag/Tag_Union, value: $T) {
+is_union :: (T: Type) #expand {
+  info := cast(*Type_Info_Struct) T;
+  if info.type != .STRUCT then {
+    `return false, sprint("Type '%' must be a union datatype", T);
+  }
+
+  if !(info.textual_flags & .UNION) {
+    `return false, sprint("Type '%' must be a union datatype", T);
+  }
+  `return true, "";
+}
+```
+
+We can check at runtime whether the tag is set to that particular type.
+```
+// checks at runtime whether the the tag is currently set to the
+// specific enum.
+isa :: inline (u: Tagged_Union($U), $T: Type) -> bool #modify contains(U,T) {
   #insert -> string {
-    count := u.fields.count - 1;
-    for i: 0..count {
-      if T == Tag.types[i] {
-        code :: #string END
-           u.tag = type_of(value);
-           u.% = value;
-        END
-        return sprint(code, Tag.fields[i]);
+    info_union := cast(*Type_Info_Struct)U;
+    info_b := cast(*Type_Info_Struct)T;
+    for member: info_union.members {
+      if member.type == info_b {
+        return sprint("return u.tag == .tag_%;\n", member.name);
       }
     }
-    assert(false, "Invalid value: %\n", T);
-    return "assert(false)";
+
+    // should not get to here due to #modify directive.
+    return "return false;\n";
   }
 }
 ```
-With both of these definitions, we can define and use a tagged union as follows:
+
+We can set the union value and tag using the following code:
 ```
-fields :: string.["int_a", "float_b", "string_c"];
-types  :: Type.[int, float, string];
+// sets the union tag to the member tag, followed by an assignment statement.
+set :: (tag_union: *Tagged_Union($U), value: $T) #modify contains(U,T) {
+  #insert -> string {
+    info_union := cast(*Type_Info_Struct)U;
+    info_b := cast(*Type_Info_Struct)T;
+    for member: info_union.members {
+      if member.type == info_b {
+        builder: String_Builder;
+        print_to_builder(*builder, "tag_union.tag = .tag_%;\n", member.name);
+        print_to_builder(*builder, "tag_union.% = value;\n", member.name);
+        return builder_to_string(*builder);
+      }
+    }
 
-tag_union: Tag_Union(fields, types);
-set(*tag_union, 10);
-print("tag_union.int_a=% tag_union.tag=%\n", tag_union.int_a, tag_union.tag);
-
-set(*tag_union, 3.14);
-print("tag_union.float_b=% tag_union.tag=%\n", tag_union.float_b, tag_union.tag);
-
-set(*tag_union, "Han Solo");
-print("tag_union.string_c=% tag_union.tag=%\n", tag_union.string_c, tag_union.tag);
+    // should not get to here due to #modify directive.
+    return "#assert(false);\n";
+  }
+}
 ```
 
-The above implementation has a drawback in that it cannot be used in combination with `if #complete`, which is handy if you'd like to ensure you update various places in your code when you add a new type to your `Tagged_Union`. This can be supported by replacing the `tag : Type;` member with a `kind : Kind;` enum member, which can be generated (in the `#insert -> string` block in the main struct) to have members with names corresponding to the names in the `types` struct parameter (using the `type_to_string` function in the `Basic` module). Using `if #complete` is more flexible than some custom macro that could be implemented since the cases can be handled in any order and can use `#through` to fallthrough into each other.
+The macro `contains` adds the appropriate typechecking to `set` and `isa` functions.
+```
+contains :: (U: Type, T: Type) #expand {
+  info_union := cast(*Type_Info_Struct)U;
+  info_b := cast(*Type_Info_Struct)T;
+  for member: info_union.members {
+    if member.type == info_b {
+      `return true, "";
+    }
+  }
+  `return false, sprint("Type '%' is not support in the union", T);
+}
+```
 
+As a user, one can utilize the `Tagged_Union` as follows:
+```
+Vec3 :: struct {
+  x: float;
+  y: float;
+  z: float;
+}
+
+tag_union: Tagged_Union(union{
+  integer: int; 
+  float_number: float;
+  vec3: Vec3;
+});
+
+set(*tag_union, Vec3.{1,2,3});
+if isa(tag_union, Vec3) {
+  print("% %\n", tag_union.tag, tag_union.vec3);
+}
+
+set(*tag_union, 1.0);
+if isa(tag_union, float) {
+  print("% %\n", tag_union.tag, tag_union.float_number);
+}
+
+set(*tag_union, 1);
+if isa(tag_union, int) {
+  print("% %\n", tag_union.tag, tag_union.integer);
+}
+```
 
 ### Interface/Trait
 
