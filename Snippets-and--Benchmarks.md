@@ -661,6 +661,39 @@ if isa(tag_union, int) {
 }
 ```
 
+### Optional
+Building off of the `Tagged_Union` example, we can define an `Optional` type as a tagged union.
+```
+Optional :: struct (T: Type) {
+  using tagged_union: Tagged_Union(union {
+    some: T;
+    none: void;
+  });
+}
+
+Some :: (value: $T) -> Optional(T) #expand {
+  optional: Optional(T);
+  set(*optional.tagged_union, value);
+  return optional;
+}
+
+None :: ($T: Type) -> Optional(T) #expand {
+  optional: Optional(T);
+  none: void;
+  set(*optional.tagged_union, none);
+  return optional;
+}
+```
+A user can interface with a tagged union as follows:
+```
+optional := Some(3);
+print("%\n", optional);
+
+optional = None(int);
+print("%\n", optional);
+```
+Unwrapping an `Optional` type can be achieved through using macros.
+
 ### Trait
 
 Code to implement a simple trait in Jai. This kind of trait is limited and only works during compile time. Dynamic virtual function type traits are not supported.
@@ -791,71 +824,6 @@ main ::() {
     b_cast : *B = cast_with_offset(B, a);
 
     print("b: %, %\nb_cast: %, %\n", b, <<b, b_cast, <<b_cast);
-}
-```
-
-### Optional
-
-This type allows to either have a "valid" value or an "invalid" value, either given by a `sentinel` value (e.g. `-1` for integers), or `void`.
-
-```
-Optional :: struct (Value: Type, sentinel: $Sentinel = void) {
-
-    uses_sentinel :: type_of(sentinel) != type_of(void);
-
-    #if uses_sentinel {
-        internal_value: Value = sentinel;
-    } else {
-        #assert sentinel == void;
-        internal_value: Value = ---;
-        is_valid: bool;
-    }
-
-}
-
-is_valid :: (using optional: Optional) -> bool {
-    #if uses_sentinel {
-        return internal_value != sentinel;
-    } else {
-        return is_valid;
-    }
-}
-
-get :: (optional: Optional) -> value: optional.Value, is_valid: bool #must {
-    return optional.internal_value, is_valid(optional);
-}
-
-set :: (using optional: *Optional, value: optional.Value) {
-    internal_value = value;
-    #if !uses_sentinel {
-        is_valid = true;
-    }
-}
-
-clear :: (using optional: *Optional) {
-    #if uses_sentinel {
-        internal_value = sentinel;
-    } else {
-        is_valid = false;
-    }
-}
-
-some :: (value: $Value, $sentinel: $Sentinel = void) -> Optional(Value, sentinel) {
-    optional: Optional(Value, sentinel);
-    set(*optional, value);
-    return optional;
-}
-
-none :: ($type: Type, $sentinel: $Sentinel = void) -> Optional(type, sentinel) {
-    return Optional(type, sentinel).{};
-}
-
-operator == :: (lhs: Optional, rhs: type_of(lhs)) -> bool {
-    #if uses_sentinel {
-        return lhs.internal_value == rhs.internal_value;
-    } else {
-        return lhs.is_valid == rhs.is_valid && (!lhs.is_valid || lhs.internal_value == rhs.internal_value);
-    }
 }
 ```
 
