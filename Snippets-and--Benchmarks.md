@@ -661,74 +661,39 @@ if isa(tag_union, int) {
 }
 ```
 
-### Interface/Trait
+### Trait
 
-Below, you will find two approaches to implementing interfaces/traits in Jai. The first one is manual, the second one will use macros.
-
-#### Manual
-
+Code to implement a simple trait in Jai. This kind of trait is limited and only works during compile time. Dynamic virtual function type traits are not supported.
 ```
-#import "Basic";
+Func :: #type (*Trait);
 
-SomeTrait :: struct(
-    type: Type,
-    get: (a: type, int) -> int,
-    set: (a: *type, int, int) -> ()
-){}
-get :: inline (a: $A/SomeTrait, i: int) -> int {
-    return a.get(a, i);
-}
-set :: inline (a: *$A/SomeTrait, i: int, val: int) {
-    a.set(a, i, val);
+Trait :: struct(func: Func) {}
+
+Object :: struct {
+  x: float;
+  y: float;
+  z: float;
+  using #as trait: Trait(function);
 }
 
-Foo :: struct {
-    using #as _t: SomeTrait(#this, foo_get, foo_set);
-    data: [4]int;
-}
-foo_get :: (f: Foo, i: int) -> int {
-    return f.data[i];
-}
-foo_set :: (f: *Foo, i: int, val: int) {
-    f.data[i] = val;
+function :: (trait: *Trait) {
+  object := cast(*Object) trait;
+  print("object = %\n", <<object);
 }
 
-Bar :: struct {
-    using #as _t: SomeTrait(#this, bar_get, bar_set);
-    data: [8]int;
+do_something :: (thing: *Trait) {
+  using thing;
+  func(thing);
 }
-bar_get :: (b: Bar, i: int) -> int {
-    return b.data[i] * 2;
-}
-bar_set :: (b: *Bar, i: int, val: int) {
-    b.data[i] = -val;
-}
+```
 
-do_sth :: (x: *$X/SomeTrait) {
-    set(x, 0, 12345);
-}
-
-main :: () {
-    f : Foo;
-    f.set(*f, 1, 42);
-    print("%\n", f);
-    print("%\n", f.get(f, 1));
-
-    b : Bar;
-    b.set(*b, 2, 42);
-    print("%\n", b);
-    print("%\n", b.get(b, 2));
-
-    set(*f, 3, 2021);
-    set(*b, 3, 2021);
-    do_sth(*f);
-    do_sth(*b);
-    print("%\n", f);
-    print("%\n", b);
-
-    print("%\n", get(f, 3));
-    print("%\n", get(b, 3));
-}
+A user can call `do_something` on the object, and the trait gives a good compile-time type checking to the `trait`.
+```
+object: Object;
+object.x = 1;
+object.y = 2;
+object.z = 3;
+do_something(*object);
 ```
 
 #### Macro
