@@ -4,7 +4,7 @@ This section addresses some of the language design philosophy of Jai. This is an
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
 * Explicit Control, nothing should happen invisibly behind your back. 
-* Powerful Metaprogramming, a compiler can do literally everything through compile time execution simply and easily
+* Powerful Metaprogramming, a compiler can do literally everything through compile time execution
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
 * The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
 
