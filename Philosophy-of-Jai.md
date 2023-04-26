@@ -1,6 +1,9 @@
 This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. This is an attempt to best represent Jon's design philosophy for this language. The other sections address how to use the programming language, but this section will go in-depth about **why**.
 
 ## Design Philosophy
+
+> "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
+
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
 * Explicit Control, nothing should happen invisibly behind your back. 
