@@ -181,6 +181,8 @@ Separating code out into different responsibilities is not always the correct wa
 
 Reinventing the wheel is important for being able to understand what is going on better. To do a better job at writing the functionality, one needs to dive deeper about the fundamentals about **why** something works and **what** makes it useful. Reinventing the wheel is important to adapting the solution to match the problem at hand.
 
+[How NASA Reinvented The Wheel](https://www.youtube.com/watch?v=vSNtifE0Z2Q&ab_channel=Veritasium)
+
 > "Mature programers know that the idea that everything is an object is a myth. Sometimes you really do want simple data structures with procedures operating on them." - Bob Martin, author of "Clean Code"
 
 There is no such thing as an object. Bob Martin, the author of "Clean Code", says that the idea that "everything is an object" is a myth. Objects/object oriented programming techniques are just an organizational tool for helping a programmer keep the code organized, not the guiding principle that should dictate how the entire program should be structured.
