@@ -1150,8 +1150,32 @@ Remark:
 1) WSL on Windows with Ubuntu doesn't have this problem on a 64 bit machine.
 2) For Simp or other OpenGL modules you need to install libgl-dev.
 
+### Solution for installing for Ubuntu 22.04 or higher
+You might be encountering the issue:
+```
+In Workspace 1 ("First Workspace"):
+.../jai/modules/POSIX/libc_bindings.jai:272,20: Error: /lib/i386-linux-gnu/libdl.so.2: Dynamic library load failed. Error code 0, message: /lib/i386-linux-gnu/libdl.so.2: wrong ELF class: ELFCLASS32
 
+    // @header dlfcn.h
+    dynamic_linker :: #system_library "libdl";
 
+.../jai/modules/Basic/posix.jai:1,2: Info: This occurred inside a module that was imported here.
+
+    #import "POSIX";
+
+.../jai/modules/Default_Metaprogram.jai:464,2: Info: ... which was imported here.
+
+    }
+    #import "Basic";
+
+.../jai/bin/.build/.added_strings_w1.jai:2,2: Info: ... which was imported here.
+
+    #import "Default_Metaprogram";
+```
+You can fix this issue by create symbolic links to the paths:
+```
+sudo ln -s /lib/x86_64-linux-gnu/libdl.so.2 /lib/x86_64-linux-gnu/libdl.so
+```
 
 
 
