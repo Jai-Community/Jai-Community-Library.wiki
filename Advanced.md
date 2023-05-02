@@ -439,7 +439,7 @@ LZ4_sizeofState :: () -> s32 #foreign lz4;
 ```
 
 * We can specify a path to the library inside the double-quotes, but *You **MUST** copy the .dll next to the .exe, or it will not work!*
-* Instead of linking to a local library file, you can link to a system library (built into the OS) with `#foreign_system_library`, e.g. `d3d11 :: #foreign_system_library "d3d11";`
+* Instead of linking to a local library file, you can link to a system library (built into the OS) with `#system_library`, e.g. `d3d11 :: #system_library "d3d11";`
 
 Your procedure name does not need to exactly match the name in the library: you can rename it if you wish.  If you do, then add the original name in quotes at the end:
 
