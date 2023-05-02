@@ -1172,9 +1172,14 @@ In Workspace 1 ("First Workspace"):
 
     #import "Default_Metaprogram";
 ```
+
+This series of error messages tells you that the compiler cannot find the link to `libdl`, `librt`, and `libpthread` because it cannot find the file in the system path. This series of error messages can be solved by creating symbolic links.
+
 You can fix this issue by create symbolic links to the paths:
 ```
 sudo ln -s /lib/x86_64-linux-gnu/libdl.so.2 /lib/x86_64-linux-gnu/libdl.so
+sudo ln -s /lib/x86_64-linux-gnu/librt.so.1 /lib/x86_64-linux-gnu/librt.so
+sudo ln -s /lib/x86_64-linux-gnu/libpthread.so.0 /lib/x86_64-linux-gnu/libpthread.so
 ```
 
 
