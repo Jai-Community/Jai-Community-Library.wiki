@@ -892,7 +892,8 @@ ARGUMENTS := string.[
 target_options.llvm_options.command_line = ARGUMENTS;
 ```
 
-### You can get the compiler to output somewhat readable LLVM IR using the following command:
+### Getting Human Readable LLVM IR
+You can get the compiler to output somewhat readable LLVM IR using the following command:
 ```
 workspace := compiler_create_workspace();
 options := get_build_options(workspace);
