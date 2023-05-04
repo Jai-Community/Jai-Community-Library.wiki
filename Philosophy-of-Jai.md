@@ -1,7 +1,7 @@
 This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. This is an attempt to best represent Jon's design philosophy for this language. The other sections address how to use the programming language, but this section will go in-depth about **why**.
 
 ## Design Philosophy
-> "There are many features I can get rid of and it would still be the same programming language. If I got rid of this feature, it wouldn't be the same programming language. What I mean by "full" here is, many compilers have some limited set of expressions that they'll evaluate at compile time. There's const expr in C++ and languages like D or Rust will try to expand or formalize in order to give you more versatility to be able to do stuff at compile time. My approach is say "why are you doing that? Let's do everything at compile time. And by everything, I mean everything." - Jonathan Blow
+> "There are many features I can get rid of and it would still be the same programming language. If I got rid of full arbitrary compile time execution, it wouldn't be the same programming language. What I mean by "full" here is, many compilers have some limited set of expressions that they'll evaluate at compile time. There's const expr in C++ and languages like D or Rust will try to expand or formalize in order to give you more versatility to be able to do stuff at compile time. My approach is say "why are you doing that? Let's do everything at compile time. And by everything, I mean everything." - Jonathan Blow
 
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
