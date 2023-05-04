@@ -798,6 +798,7 @@ In the compiler build options, under the LLVM build options, the compiler can ou
 ```
 llvm_options.output_bitcode = true;
 ```
+
 By default, the bitcode is outputted to the **.build** folder. However, one can change where the bitcode is outputted by changing the intermediate path of the compiler:
 ```
 target_options.intermediate_path = #filepath;
@@ -889,4 +890,12 @@ ARGUMENTS := string.[
 ];
 
 target_options.llvm_options.command_line = ARGUMENTS;
+```
+
+### You can get the compiler to output somewhat readable LLVM IR using the following command:
+```
+workspace := compiler_create_workspace();
+options := get_build_options(workspace);
+options.llvm_options.output_llvm_ir = true;
+set_build_options(options, w);
 ```
