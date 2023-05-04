@@ -1,8 +1,7 @@
 This section addresses some of the language design philosophy of Jai. This is an in-depth look at why certain language design decisions were made in the way they were. This is an attempt to best represent Jon's design philosophy for this language. The other sections address how to use the programming language, but this section will go in-depth about **why**.
 
 ## Design Philosophy
-
-> "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
+> "There are many features I can get rid of and it would still be the same programming language. If I got rid of this feature, it wouldn't be the same programming language. What I mean by "full" here is, many compilers have some limited set of expressions that they'll evaluate at compile time. There's const expr in C++ and languages like D or Rust will try to expand or formalize in order to give you more versatility to be able to do stuff at compile time. My approach is say "why are you doing that? Let's do everything at compile time. And by everything, I mean everything." - Jonathan Blow
 
 This is a basic description of the design philosophy of Jai.
 * Structured, Procedural Programming, like C++
@@ -192,6 +191,10 @@ There is no such thing as an object. Bob Martin, the author of "Clean Code", say
 When being taught to program, one is told to write small functions, and every function should be under 20 lines. In programming school, one is told to split up the big function into smaller functions. However, what ends up happening when you split up functions into small chunks is loss of awareness about what is going on in the code since everything is split up into millions of small functions, you are unsure about what that particular small function snippet even does, and it becomes difficult to make optimizations since everything is split up into millions of small functions.
 
 Writing large functions has the benefit of all the implementation details being encapsulated within the large function. The implementation details are not spread out across all the different systems in different states that one is unaware of. Rather, all of the code is written in a straight, understandable linear block that reads from top to bottom, left to right. 
+
+> "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
+
+Metaprogramming is normally seen as a scary thing that is difficult to use. The thesis of the Jai Programming Language is that "metaprogramming" is actually simple. Metaprogramming is just normal programming, just that it happens to execute at compile time. 
 
 > "There are no zero cost abstractions. And imaging there are is causing serious problems." - Chandler Carruth, "There Are No Zero-Cost Abstractions"
 
