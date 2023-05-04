@@ -332,6 +332,22 @@ The `-O3`, `-O2`, `-O1` optimization levels for LLVM can be changed by setting t
 
 A more comprehensive set of compiler options and details can be found under `Compiler.jai`.
 
+## Basic Compiler Metaprogram
+This is the most basic, most minimal metaprogram you can create that is correct:
+```
+#import "Compiler";
+#run {
+  defer set_build_options_dc(.{do_output=false});
+  w := compiler_create_workspace();
+  options := get_build_options(w);
+  options.output_executable_name = "my_executable";
+  set_build_options(options, w);
+
+  // add all your files here.
+  add_build_file("main.jai", w);
+}
+```
+
 ## Compiler message loop
 To do a basic and simple compiler message loop, create a workspace, call `compiler_begin_intercept`, add all the files you want to compile, run the compiler message loop, call `compiler_end_intercept`, and finally `#run build()`.
 
