@@ -1,6 +1,6 @@
 ## Introduction
 
-> "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
+> "There are many features I can get rid of and it would still be the same programming language. If I got rid of full arbitrary compile time execution, it wouldn't be the same programming language. What I mean by "full" here is, many compilers have some limited set of expressions that they'll evaluate at compile time. There's const expr in C++ and languages like D or Rust will try to expand or formalize in order to give you more versatility to be able to do stuff at compile time. My approach is say "why are you doing that? Let's do everything at compile time. And by everything, I mean everything." - Jonathan Blow
 
 In Functional Programming Languages such as Lisp or Scheme, metaprogramming can be used to generate arbitrarily complex code that can be executed at run time. However, these languages have many negatives such as garbage collection and slow unpredictable performance that make them unsuitable for writing performant, fast software like video games.
 
