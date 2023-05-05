@@ -698,24 +698,23 @@ Unwrapping an `Optional` type can be achieved through using macros.
 
 Code to implement a simple trait in Jai. This kind of trait is limited and only works during compile time. Dynamic virtual function type traits are not supported.
 ```
-Func :: #type (*Trait);
+Trait :: struct(T: Type, func: #type (*T)) {
 
-Trait :: struct(func: Func) {}
+}
 
 Object :: struct {
   x: float;
   y: float;
   z: float;
-  using #as trait: Trait(function);
+  using #as trait: Trait(Object, function);
 }
 
-function :: (trait: *Trait) {
-  object := cast(*Object) trait;
+function :: (object: *Object) {
   print("object = %\n", <<object);
 }
 
 do_something :: (thing: *Trait) {
-  using thing;
+  func :: thing.func;
   func(thing);
 }
 ```
