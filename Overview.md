@@ -235,6 +235,8 @@ Rust metaprogramming is much more powerful and easier to use than C/C++ metaprog
 
 In Jai, code can be represented as a type `string`, and then code can be inserted at compile time using `#insert code_string;`. Functions can be created at compile time through string manipulation routines, and then inserted as code. In Jai, macros are syntactically indistinguishable from regular functions. In Jai, metaprogramming has much easier syntax compared to Rust.
 
+Rust metaprogramming allows arbitrary syntax tree rewrites, to the extent that someone can embed their own programming language within Rust. Jai will not have such a feature because the out of order compilation model heavily conflicts with that kind of design.
+
 ---
 # Go
 ## Similarities
