@@ -195,6 +195,8 @@ Both support operator overloading.
 
 Both support hygienic Lisp-like macros that execute at compile time and metaprogramming.
 
+Both do not use exceptions.
+
 ## Differences
 ### Mutable Variables
 Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `mut x: int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
@@ -221,6 +223,9 @@ Rust implements [iterators](https://doc.rust-lang.org/stable/rust-by-example/tra
 
 ### Algebraic Data Types
 Rust has an algebraic data type system. Jai does not have any such feature. You can build this type of feature in userspace using `unions`, but this is not built into the compiler.
+
+### Error Handling
+Rust uses `Option` and `Result` types to annotate the program so by reading a function signature, you can infer what it does just by reading the function signature. Jai does not and will not support these features at the compiler level. These items can be built in userspace quite easily, but they will not be supported at the compiler level. Error handling can be achieved through multiple return values.
 
 ### Metaprogramming
 Rust metaprogramming is much more powerful and easier to use than C/C++ metaprogramming, implementing hygienic macros that allow users to do any arbitrary compile time execution including creating their own programming language within Rust. Rust metaprogramming is a great step towards making metaprogramming much less scary and much more manageable, and macros act more like Lisp macros. However, the macros of Rust manipulates an obfuscated context free grammar of the language. It can be unintuitive and difficult for beginners and veterans to build exactly what you want. Metaprogramming, although much cleaner than C, still is considered a scary thing.
