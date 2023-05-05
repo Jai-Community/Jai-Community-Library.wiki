@@ -46,7 +46,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [SQLite3Jai](https://github.com/kujukuju/sqlite3Jai) - SQLite3 bindings.  
    * [jai-sqlite3](https://github.com/rluba/jai-sqlite3) - A little example of how to use Jai’s bindings generator to use sqlite3 in Jai.
 
-### **Math & Physics**
+### **Math, Linear Algebra, & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
    * [Linalg](https://github.com/ostef/linalg) - Linear algebra library with vectors, matrices and quaternions.
    * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
