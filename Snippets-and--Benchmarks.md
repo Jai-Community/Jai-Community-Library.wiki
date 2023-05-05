@@ -710,7 +710,9 @@ Object :: struct {
 }
 
 function :: (object: *Object) {
-  print("object = %\n", <<object);
+  print("object.x = %\n", object.x);
+  print("object.y = %\n", object.y);
+  print("object.z = %\n", object.z);
 }
 
 do_something :: (thing: *Trait) {
