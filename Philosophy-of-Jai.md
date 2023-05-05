@@ -4,13 +4,17 @@ This section addresses some of the language design philosophy of Jai. This is an
 > "There are many features I can get rid of and it would still be the same programming language. If I got rid of full arbitrary compile time execution, it wouldn't be the same programming language. What I mean by "full" here is, many compilers have some limited set of expressions that they'll evaluate at compile time. There's const expr in C++ and languages like D or Rust will try to expand or formalize in order to give you more versatility to be able to do stuff at compile time. My approach is say "why are you doing that? Let's do everything at compile time. And by everything, I mean everything." - Jonathan Blow
 
 This is a basic description of the design philosophy of Jai.
-* Structured, Procedural Programming, like C++
-* Explicit Control, nothing should happen invisibly behind your back. 
 * Powerful Metaprogramming, a compiler can do literally everything through compile time execution
+* Software Programming Language that compiles to fast machine code, like C/C++
+* Structured, Procedural Programming, like C++
+* Context-based Allocation Scheme for memory management
+* Explicit Control, nothing should happen invisibly behind your back.
 * The compiler alone should be everything you need to compile your program. No external tools. No Makefiles.
-* The compiler gives the user the ability to inspect the AST (Abstract Syntax Tree) and modify the code.
+* The compiler gives the user the ability to inspect and modify the AST (Abstract Syntax Tree).
 
-Jai is a "working person's" language that is built around what programmers do everyday. It is not a "big idea" language that tries to solve all the problems of programming using a specific way of programming. This is **not** a language that says "in our language, you will never ever have a null pointer bug because we use compile time verification to solve all your owns problem." This is **not** a language that says "in our language, everything uses functional programming everywhere, and functional programming will be the grand future of programming." Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
+Jai is a "working person's" language that is built around what programmers do everyday. Jai seeks to tackle the most complicated system of all: metaprogramming, and attempts to make metaprogramming as simple and as easy as regular imperative programming while at the same time delivering code with high performance. Jai gives the programmer full arbitrary compile time execution and full ability to inspect the AST.
+
+Jai is not a "big idea" language that tries to solve all the problems of programming. There will be no heavyweight compile-time verification systems that dramatically slow down compile speeds, no reference counted pointers, and no garbage collection overhead slowing down the application during runtime. Jai provides some mechanisms to make it easier to debug and trace bugs, but Jai does not claim to solve every possible bug that could possibly happen. This is **not** a language where "everything uses garbage collected functional programming everywhere". Instead of trying to provide 100% solutions for everything, Jai is built around 80% solutions.
 
 The most unique and interesting feature of Jai is arbitrary compile time execution. While other languages have very heavyweight operations for metaprogramming, in Jai, metaprogramming is just a `#run` followed by a block of code to be executed at compile time. In Jai, metaprogramming is simple and easy. Jai makes it easy to execute arbitrary metaprograms, which would be necessary when a build system for a complicated project becomes as large as Visual Studio. During the arbitrary compile time execution, the Jai Compiler interprets the `#run` code as bytecode.
 
