@@ -49,6 +49,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Math & Physics**
    * [GraphBLAS](https://github.com/smari/jai-graphblas) - Sparse matrix linear algebra library.
    * [Linalg](https://github.com/ostef/linalg) - Linear algebra library with vectors, matrices and quaternions.
+   * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
 
 ### **File formats**
    * [CSV](https://github.com/rluba/jai-csv) - CSV file reader.
@@ -78,7 +79,6 @@ Libraries and Modules written by the Jai Beta Community.
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
    * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
-   * [MathExtensions](https://github.com/shiMusa/MathExtensions) - Advanced math functions for Jai
    * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai   
    * [3ds-hello-jai](https://github.com/TheGag96/3ds-hello-jai) - An example Jai program for the Nintendo 3DS!  
    * [Playdate](https://github.com/rezich/Playdate) - Playdate handheld bindings for Jai
