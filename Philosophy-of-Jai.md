@@ -226,9 +226,9 @@ Jon's problems with LLVM is as follows: LLVM is incredibly slow, it has terrible
 
 One can look at the [LLVM Documentation](https://llvm.org/doxygen/) to see just how confusing LLVM is.
 
-### Is there a way to call LLVM intrinsics?
+### Will there be plans for optimizing the x64 backend?
 
-Jon is hesitant about putting LLVM intrinsics into the compiler because that would give LLVM a more central role in the compiler. As Jon says, LLVM is convoluted, bloated, and too complicated for the simple work that it needs to do.
+In the long term, Jon plans to make the x64 backend a fully optimizing backend. LLVM is powerful and gives Jai the ability to support multiple platforms, but LLVM is incredibly bloated and slow. Making a fully optimizing x64 backend will not delay the public release of the Jai compiler.
 
 ### Can Jai be used for web development?
 
