@@ -120,6 +120,9 @@ print("a=%, b=%\n", a, b); // this prints out a=1000, b=1001
 ```
 `#run` is able to return basic struct values or multidimensional arrays. `#run` directives have massive complications when returning structs due to the complications of pointers inside structs. In order to modify more complex data structures with `#run`, consider using the `#no_reset` directive. 
 
+### `#run, stallable` directive
+`#run` can do almost anything, and execution can be arbitrary. `#run` directives may require rely on certain dependencies in order to execute correct (i.e. global variables, the code needs to be compiled enough in order to execute correctly). The Jai compiler tries its best to make sure dependencies are resolved in the correct order. If `#run` code is deadlocking, `#run, stallable` allows one to stall a `#run` directive until the dependencies are resolved correctly before resuming execution.
+
 ### `#code` directive
 
 The `#code` directive tells the compiler that the things being declared are code. Variables of the type `#code` can be manipulated by a compile-time metaprogram with compile-time functions such as `compiler_get_nodes`.
