@@ -184,3 +184,4 @@ Libraries and Modules written by the Jai Beta Community.
  * [OpenGL](https://www.opengl.org/)
  * [LLVM](https://llvm.org/)
  * [LLVM Documentation](https://llvm.org/doxygen/modules.html)
+ * [Linear Algebra Done Right](https://linear.axler.net/)
