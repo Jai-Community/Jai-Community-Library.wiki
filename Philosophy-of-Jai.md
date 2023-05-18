@@ -61,15 +61,15 @@ A programming language should be focused on building tools to help manage memory
 
 ### Object Oriented Programming
 
-In Object Oriented Programming, people imagine large object inheritance hierarchies with virtual functions overloading everything. Object oriented programs have public member functions acting on private data, where all of the interaction between the different objects happen through public member functions. These objects are linked together through "design patterns" to help keep the software object-oriented.
+Object Oriented Programming is characterized by object inheritance hierarchies with virtual functions overloading everything. Object oriented programs have public member functions encapsulating private data, and objects interact with each other through public member functions. Objects are organized together through "design patterns".
 
-This programming paradigm makes little sense in practice. Making software "object-oriented" and focusing on the importance of "objects" ignores the fact that all of the interesting events are happening when objects interact with each other in unique and interesting ways. The focus should be on the interactions between different objects and data. The objects are not central in programming, but rather the way the objects interact with each other and are organized together is what is interesting.
+Jai does not support object oriented programming. Focusing on the importance of "objects" and treating functionality as "cross cutting concerns" ignores that the most interesting code is the cross cutting concerns. Take for example, in a space invaders game, a "bullet object" hits an "alien object", causing the "alien object" to explode and die. The objects are not central in programming, but rather the way the objects interact with each other and are organized together is what is interesting.
 
 Focusing on an individual object by itself makes a programmer miss the big picture, which is that this one individual object is one out of many, many objects. Thinking of an individual object makes one forget about operating on objects as a group, or operating on the objects in bulk.
 
 ### Member Functions
 
-The concept of a member function is a confusing concept and should not be in a programming language. Both member functions and regular functions operate in the same exact way in machine code, but one is given some sort of special status. There should be functions only, and Jai will have no concept of member functions. Consider the following C++ code:
+Jai rejects the concept of a member function completely. Both member functions and regular functions operate in the same exact way in machine code, but member functions are given some sort of special status. Consider the following C++ code:
 
 ```
 struct Object {
@@ -84,7 +84,7 @@ void set_data(Object *this, int data) {
 }
 ```
 
-Both the member function as well as the normal function do the same exact thing! Yet for some reason, C++ compilers need to have a built-in idea of a member function. Functions do not "belong" to any particular object, rather a function operates on one or multiple objects/variables. Forcing a function to belong to a particular object is a nonsensical way to model complex interactions between different pieces of data.
+Both the member function as well as the normal function do the same exact thing! But, C++ compilers need to have a built-in idea of a member function. Functions do not "belong" to any particular object, rather a function operates on one or multiple objects/variables. Forcing a function to belong to a particular object is a nonsensical way to model complex interactions between different pieces of data.
 
 ### Virtual Functions
 
