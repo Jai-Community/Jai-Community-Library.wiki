@@ -647,7 +647,7 @@ set_optimization(target_options, .OPTIMIZED);
 set_build_options(target_options, w);
 ```
 ## Running tests
-The following code is an example of how to do simple testing. This simple testing example is pulled from https://github.com/danieltan1517/sat_solver. The sat_solver takes a `*.cnf` file, tells whether the answer is sat or unsat. This is not the definitive way of testing things, but it is a simple way of getting started.
+The following code is an example of how to do simple testing. The sat_solver takes a `*.cnf` file, tells whether the answer is sat or unsat. This is not the definitive way of testing things, but it is a simple way of getting started.
 
 The program we are designing is a simple program: take an input file from the command-line, and return an exit code depending on whether the answer is yes or no. In our `build.jai` script, we write a `test :: ()` function to run the executable, check the error code, and tell whether the exit code is correct or not.
 
