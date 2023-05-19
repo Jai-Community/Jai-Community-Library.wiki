@@ -244,6 +244,10 @@ In the long term, Jon plans to make the x64 backend a fully optimizing backend. 
 
 Jon is not interested in web development at all. Web development has contributed to the decline of programming, and the poor design decisions around that time made software terrible. Web development revolves around Javascript, which is terrible and not robust enough for building serious software. Jon is not personally interested in web development, and he does not plan on doing anything for web, since that is not his particular domain of expertise.
 
+### Why doesn't Jai have bitfields?
+
+Bitfields are not useful for Jon and game development. Bitfields are terrible for multi-threading.
+
 ### Why were infix function call operators removed?
 
 Infix function calls were never used except in very few places (e.g. `c := a 'dot' b` is easily translated to `c := dot(a,b)`), and added a lot of complexity to the compiler. 
