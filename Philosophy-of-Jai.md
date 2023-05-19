@@ -28,6 +28,12 @@ Jai is a strong statically typed programming language. A variable must be annota
 
 Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases. Meanwhile, different from other languages, Jai will be based on designing non-trivial programs and the problems that need to be solved when dealing with non-trivial code.
 
+### Undefined Behavior
+
+> TODO: This section is not complete
+
+One of the biggest problems with the C programming language is the tons of undefined behaviors built into the language. Many seemingly reasonable things in C have undefined behavior, and this is a common source of bugs in programs. Undefined behavior allowing a compiler to "do whatever a compiler wants" is absurd. If one wants to leave things open enough for different CPUs/OSs to be able to do whatever is natural to them, and not pathologically slow, you can have "system-defined behavior" wherein each platform can say exactly what happens. "Undefined behavior" is an embarrassing, garbage idea. With that being said, "undefined behavior" optimization is absurd.
+
 ### Joy of Programming
 
 The design of most programming languages, such as C++, Java, Rust, etc. has been to automatically manage memory for the programmer. C++ uses RAII to automatically clean up after you finished. Java uses garbage collection. Rust has static compile-time verification checking and RAII. The design philosophy of these languages produce code with confusing, complicated hierarchies that feel very bureaucratic.
