@@ -202,7 +202,7 @@ Both do not use exceptions.
 Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `mut x: int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
 
 ### Borrow Checker
-Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
+Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Arena allocation, as done in many games, is terrible for the borrow checker. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
 
 ### References
 Rust has a concept of references carried over from C++. Jai does not have a references feature.
