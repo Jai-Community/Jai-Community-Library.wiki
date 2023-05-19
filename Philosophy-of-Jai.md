@@ -32,7 +32,7 @@ Jai is designed for solving hard problems. Over time, codebases get massive, and
 
 > TODO: This section is not complete
 
-One of the biggest problems with the C programming language is the tons of undefined behaviors built into the language. Many seemingly reasonable things in C have undefined behavior, and this is a common source of bugs in programs. Undefined behavior allowing a compiler to "do whatever a compiler wants" is absurd. If one wants to leave things open enough for different CPUs/OSs to be able to do whatever is natural to them, and not pathologically slow, you can have "system-defined behavior" wherein each platform can say exactly what happens. "Undefined behavior" is an embarrassing, garbage idea. With that being said, "undefined behavior" optimization is absurd.
+One of the biggest problems with the C programming language is the tons of undefined behaviors built into the language. Many seemingly reasonable things in C have undefined behavior, and this results in bugs and security vulnerabilities. Undefined behavior allowing a compiler to "do whatever a compiler wants" is absurd. If one wants to leave things open enough for different CPUs/OSs to be able to do whatever is natural to them, one can have "system-defined behavior" wherein each platform can say exactly what happens. "Undefined behavior" is an embarrassing, garbage idea, and "undefined behavior optimization" is absurd.
 
 ### Pointer Aliasing
 
