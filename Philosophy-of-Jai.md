@@ -34,6 +34,10 @@ Jai is designed for solving hard problems. Over time, codebases get massive, and
 
 One of the biggest problems with the C programming language is the tons of undefined behaviors built into the language. Many seemingly reasonable things in C have undefined behavior, and this is a common source of bugs in programs. Undefined behavior allowing a compiler to "do whatever a compiler wants" is absurd. If one wants to leave things open enough for different CPUs/OSs to be able to do whatever is natural to them, and not pathologically slow, you can have "system-defined behavior" wherein each platform can say exactly what happens. "Undefined behavior" is an embarrassing, garbage idea. With that being said, "undefined behavior" optimization is absurd.
 
+### Pointer Aliasing
+
+Aliasing is a situation that happens with pointers that can cause ones code to not be optimizable, or that a piece of code can be optimized, but a compiler is unable to figure it out. Pointer aliasing is a complicated problem, and Jon is not sure what to do in this case. Jon is not sure what the correct solution is.
+
 ### Joy of Programming
 
 The design of most programming languages, such as C++, Java, Rust, etc. has been to automatically manage memory for the programmer. C++ uses RAII to automatically clean up after you finished. Java uses garbage collection. Rust has static compile-time verification checking and RAII. The design philosophy of these languages produce code with confusing, complicated hierarchies that feel very bureaucratic.
