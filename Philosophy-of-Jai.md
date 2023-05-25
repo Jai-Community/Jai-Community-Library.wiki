@@ -24,6 +24,10 @@ Jai is a strong statically typed programming language. A variable must be annota
 
 ## Thoughts of Jon
 
+### Explicit vs Implicit Software Code
+
+In C, the flexible type system filled with implicit casts makes it easier to expression more with less syntax. However, tons of implicit casts may hide bugs or mistakes inside code. On the opposite end, one can make everything explicit where in order to do anything, someone has to heavily annotate one's program in a verbose, explicit way. There might be less bugs, but then development of software can become painful and slow due to the many rules someone has to follow. Jai tries to strike some middle ground between a language design that could hide dangerous bugs behind some innocent looking code and requiring extremely verbose syntax that causes high friction. 
+
 ### Solving Hard Problems
 
 Jai is designed for solving hard problems. Over time, codebases get massive, and can get over thousands or even millions of lines long. Jai will be designed to managing that complexity. Most language design seems to be focused on trivial conveniences like transforming a trivial 30 line program into a 15 line program, but not maintaining gigantic codebases. Meanwhile, different from other languages, Jai will be based on designing non-trivial programs and the problems that need to be solved when dealing with non-trivial code.
