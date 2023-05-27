@@ -65,6 +65,10 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Lambda Expressions (no closures)
 * Notes (similar to Java annotations)
 * Pointer auto-dereferencing
+* Array Bounds Checking
+* Cast Bounds Checking
+* Math Bounds Checking
+* Null Pointer Checking
 
 ### What will NOT be in Jai
 * No Makefiles
