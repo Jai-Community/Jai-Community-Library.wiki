@@ -208,6 +208,10 @@ Rust strongly encourages people to defined variables as constants: they can only
 ### Borrow Checker
 Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Arena allocation, as done in many games, is terrible for the borrow checker. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
 
+Because the Rust compiler uses static compile-time formal verification to prevent all memory-related bugs, compile times are massively slowed down because static analysis of pointer lifetimes can get incredibly complex. Extremely slow compile times goes against the Jai philosophy. The goal of Jai is to have incredibly fast compile times, e.g. 1,000,000 lines of code in 1 second.
+
+Jon appreciates the work of the Rust Programming Language, but believes the tool leads to too much friction. When building an extremely complex project and attempting to meet a stressful deadline, dealing with such a high friction tool might make it impossible to get the product done on time. Jon hopes to address concerns about memory management, but in ways that require much less friction.
+
 ### References
 Rust has a concept of references carried over from C++. Jai does not have a references feature.
 
