@@ -238,6 +238,10 @@ builder_to_string :: (builder: *String_Builder, allocator := context.allocator, 
 ```
 Takes the `String_Builder` contents and returns a string.
 
+### `struct_printer`
+
+The `struct_printer` member of `context.Print_Style` can be used to print arbitrary struct types. `print()` will call this with either a struct or a pointer to a struct. If it returns true, print() will assume it is handled.
+
 ## Array
 This module contains ways to manipulate `arrays`, and especially dynamically allocated arrays.
 
