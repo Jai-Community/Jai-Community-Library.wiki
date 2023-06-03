@@ -903,3 +903,15 @@ options := get_build_options(workspace);
 options.llvm_options.output_llvm_ir = true;
 set_build_options(options, w);
 ```
+
+### LLVM Intrinsics
+LLVM intrinsics can be called directly given the LLVM backend. This does not work for the x64 backend. These intrinsics can be used to target platforms not well supported by Jai.
+
+You can find a list of LLVM supported intrinsics [here](https://llvm.org/docs/LangRef.html)
+
+Anything prefixed "llvm" is an LLVM intrinsic.
+
+```
+reverse :: (x: u64) -> u64 #intrinsic "llvm.bitreverse.i64";
+memcpy :: (dest: *void, src: *void, size: int) #intrinsic "llvm.memcpy.p0.p0.i64";
+```
