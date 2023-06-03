@@ -338,3 +338,7 @@ function :: (array: [$N] int) {
 [Demo: Relative Pointers](https://www.youtube.com/watch?v=Z0tsNFZLxSU&ab_channel=JonathanBlow)
 * Relative Pointers have been removed from the language
 * Relative Pointers had too many downsides to having them built in automatically
+
+[Demo: LLVM Back-End, Speed Overview (part 1)](https://www.youtube.com/watch?v=HLk4eiGUic8)
+* There is no C backend anymore. There is a x64 backend, however.
+
