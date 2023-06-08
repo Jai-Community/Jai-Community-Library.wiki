@@ -118,9 +118,6 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Operating Systems**
    * [theos](https://github.com/dlandahl/theos) - The Operating System. An Operating System written in Jai
 
-### **Text Editor**
-   * [Focus - A simple editor in Jai](https://github.com/focus-editor/focus)
-
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
 
@@ -162,6 +159,7 @@ Libraries and Modules written by the Jai Beta Community.
 
 # Tooling Ecosystem
  * [Smash](https://github.com/rluba/smash) - A debugger for Linux (and hopefully macOS), written from scratch in Jai by [rluba](https://github.com/rluba).
+ * [Focus - A simple editor in Jai](https://github.com/focus-editor/focus)
  * [LLDB formatters for Jai types](https://github.com/puremourning/lldb-jai)
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
  * [jai-lsp by Pyromuffin](https://github.com/Pyromuffin/jai-lsp)
