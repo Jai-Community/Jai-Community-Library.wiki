@@ -356,8 +356,9 @@ b : *int;     // Here's a pointer to a integer.
 b = *a; // Point b at a.
 print("Value of a is %, address of a is %\n", a, *a);
 print("Value of b is %, but b points at address %\n", <<b, b);
+print("Value of b is %, but b points at address %\n", b.*, b);
 ```
-As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer.
+As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer. The `.*` can also be used to dereference a pointer.
 
 ### Pointer Arithmetic
 A pointer is a data address, which is a numeric value. You can perform arithmetic operations such as `+`, `-`, `*`, and `/` on a pointer just as you can on a numeric value. You can check pointers for equality using `==`, `!=`, `<`, `<=`, `>`, and `>=`.
