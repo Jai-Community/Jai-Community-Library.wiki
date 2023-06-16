@@ -974,7 +974,7 @@ The following data was taken from the starting position after running `Stockfish
 |Engine|Programming Language|SIMD|Nodes per Second|elo|
 |------|--------------------|----|----------------|------|
 |Stockfish 15|C++|AVX2|1190739|3534|
-|Ceij        |Jai|AVX2|1203112|3100|
+|Ceij        |Jai|AVX2|1463542|3100|
 
 As one can see, `Ceij` has the same performance speed as `Stockfish`. Comparing Jai to the C implementation, the C implementation makes use of intrinsics to implement SIMD instructions, while the Jai code is inline assembly. The C Intrinsics rely on the compiler optimizing the code magically and transforming it into fast code. The C compiler is moving around and optimizing the intrinsics in complex ways. Originally, `Ceij` was 8% slower than `Stockfish`. However, explicitly optimizing the Jai inline assembly by hand instead of relying on the Jai compiler to optimize the code made `Ceij` just as fast as `Stockfish`.
 
