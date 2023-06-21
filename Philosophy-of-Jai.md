@@ -265,10 +265,6 @@ No, the `volatile` keyword does not mean anything consistent in C. It is sketchy
 
 Jon is hesitant about supporting Mac since Apple moved their hardware to the M1. If he were to support Mac, he would need to support both the old x86-64 computer architecture as well as the new M1 computer architecture. This is a lot of work to do, and he might consider supporting Mac at a later date, when M1 is more adopted. Internally, the Jai compiler somewhat supports Mac, but support is not complete.
 
-### Why can't I swap values with `x,y = y,x`?
-
-You do not want to define `x, y = y, x` because when one gets too picky about what order things happen in, this causes problems for compiler optimizations. Currently, `x, y = y, x` does `x = y; y = x;`, and does not swap the variables like in Python.
-
 ### Why can't I pass multiple return values to multiple arguments in functions?
 
 It sounds aesthetically pleasing to be able to pass multiple return values to multiple arguments, but this is actually a terrible idea. If the number of function parameters changes or number of return values change, then it becomes difficult to find the error in the code. Debugging a bug within such code becomes difficult because it is difficult to set a breakpoint, so one ends up reverting back to explicitly passing the return values to the parameters of the function.
