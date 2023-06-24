@@ -555,6 +555,16 @@ if check_feature(cpu_info.feature_leaves, x86_Feature_Flag.AVX2) {
 }
 ```
 
+### rdtscp
+
+RDTSCP (Read Time-Stamp Counter and Processor ID) reads the value of the processor’s time-stamp counter into EDX and EAX registers. The value of the IA32_TSC_AUX MSR (address C0000103H) is read into the ECX register.
+
+```
+rdtscp :: () -> (timestamp: u64, msr: u32) #expand;
+```
+
+This instruction is useful for measuring the performance of an application with high precision.
+
 ## Process
 This module deals with starting, ending, writing to, and reading from processes. This is used to run external programs from the current process.
 
