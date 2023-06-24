@@ -177,6 +177,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [BetterComments extension with Jai support](https://github.com/shiMusa/better-comments)
 
 # Resources
+ * [Hacker's Delight](https://doc.lagout.org/security/Hackers%20Delight.pdf)
  * [Modern x64 Assembly: Beginning Assembly Programming](https://www.youtube.com/watch?v=rxsBghsrvpI&list=PLKK11Ligqitg9MOX3-0tFT1Rmh3uJp7kA)
  * [x86 and amd64 instruction reference](https://www.felixcloutier.com/x86/index.html)
  * [Intel Intrinsics Guide](https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html#)
