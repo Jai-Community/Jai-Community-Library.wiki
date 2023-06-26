@@ -32,6 +32,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Networking**
    * [GameNetworkingSockets](https://github.com/Manquia/gns-jai) - Bindings for GameNetworkingSockets.
    * [MongooseJai](https://github.com/kujukuju/mongooseJai) - Mongoose bindings, [helpers](https://github.com/kujukuju/mongooseJaiHelpers).
+   * [nghttp2-jai](https://github.com/kujukuju/nghttp2-jai) - nghttp2 bindings for low level http2 multithread-able web server.
    * [SimpleHTTP](https://github.com/smari/jai-simplehttp) - a super simple HTTP server library. 
    * [JaiSimpleServer](https://github.com/kujukuju/JaiSimpleServer) - A simple static http server. 
    * [Jai-HTTP-Server](https://github.com/farzher/Jai-HTTP-Server) - Features: HTTP / HTTPS / Websockets / epoll threading / Brotli compression - Focused on maximum performance.
