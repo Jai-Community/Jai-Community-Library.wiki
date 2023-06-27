@@ -828,7 +828,7 @@ global_var: [100] int #align 64; // makes the global variable 64-bit cache align
 
 assert(cast(int)(*global_var) % 64 == 0); 
 ```
-To align the base of an array to a particular alignment, you can change the `alignment` parameter on the `NewArray` heap allocation function so that the array can have the appropriate alignment. Aligning a struct on the stack is currently **not** supported, but this will eventually be supported.
+To align the base of an array to a particular alignment, you can change the `alignment` parameter on the `NewArray` heap allocation function so that the array can have the appropriate alignment. 
 ```
 // perform heap allocation that is 64-bit aligned
 N :: 100;
@@ -842,6 +842,14 @@ amount_to_align := 64;
 memory: *void = alloc(size_of(Object) + amount_to_align);
 memory = cast(*void) align_forward(cast(int)memory, amount_to_align);
 assert( (cast(int) memory) % amount_to_align == 0);
+```
+
+Aligning a struct on the stack is supported using `#align x`.
+
+```
+function :: () {
+    array: [32] float #align 16; // aligns the array on the stack along 16-byte alignment
+}
 ```
 
 
