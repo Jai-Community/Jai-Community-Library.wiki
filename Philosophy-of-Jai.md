@@ -71,6 +71,18 @@ The RAII acronym makes no sense. There is no such thing as a "resource". A "reso
 
 A programming language should be focused on building tools to help manage memory and cache related issues. File handles and texture maps should not have the same solution as memory management. Having an 80% solution that is best for dealing with memory related issues is better than a general purpose RAII mechanism to solve everything but do it poorly.
 
+In some cases, RAII is a convenient abstraction that does exactly what you want, but RAII is usually not the common case. In those cases where RAII is convenient, you may write a macro such as:
+```
+create_object :: () -> Object #expand {
+    object: Object;
+    init(*object);
+    `defer {
+        destroy(*object);
+    }
+    return object;
+}
+```
+
 ### Object Oriented Programming
 
 Object Oriented Programming is characterized by object inheritance hierarchies with virtual functions overloading everything. Object oriented programs have public member functions encapsulating private data, and objects interact with each other through public member functions. Objects are organized together through "design patterns".
