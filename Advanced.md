@@ -918,7 +918,10 @@ There are no `goto`, `jump`, `nop`, or `call` instructions. You cannot call a fu
 If you need to call a C function with a specific ABI (Application Binary Interface), consider `#no_call`, a directive you can add to a function that does absolutely nothing on call and return.
 
 ### List of All the Assembly Instructions
-Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. Here is a list of all possible x86-64 assembly instructions supported: https://www.felixcloutier.com/x86/index.html
+Instructions are named based on the mnemonic and operands provided. Instruction mnemonics are identical to the official mnemonic provided by Intel and AMD. With that being said, you can refer to official manuals when programming instead of having to indirectly go through the intrinsics guide. 
+
+* List of [instructions found to be supported by the compiler](https://github.com/Jai-Community/Jai-Community-Library/wiki/List-of-x64-mnemonics-the-compiler-supports)
+* List of all possible x86-64 assembly instructions: https://www.felixcloutier.com/x86/index.html
 
 ### Assembly Language Data Types
 The data types usable within inline assembly are `gpr`, `str`, `vec`, or `omr`.
