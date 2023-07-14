@@ -322,6 +322,17 @@ If you need to do some tweaky stuff for a particular OS, but that option is not 
 
 Jon wants to decrease the reliance on command line options. Increasing command line options goes against the design philosophy of this language.
 
+## Future Goals
+
+A list of future goals of the compiler
+* making cross compiling work better
+* making the language features work well with DLLs and libraries
+* making macros better
+* robustness of the compiler and making the features as good as they can be
+* making inline assembly better. there are overhead instructions in `#asm` blocks, and those overhead instructions negate the purpose of doing inline assembly.
+* making it more of an optimizing compiler
+* more program visualization
+
 ## Temperance
 
 One of the biggest problems is software right now is that there is far too much code in existence, and the code does too little compared to what it should actually do. A lot of this leads to low productivity, unreliable code, massive security vulnerabilities, and unmaintainable code. Just in order to run programs on a computer, we decided that a bloated tens of millions of lines of code is required.
