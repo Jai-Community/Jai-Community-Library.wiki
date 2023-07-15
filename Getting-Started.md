@@ -915,6 +915,14 @@ a, b := function(); // get the first and second value in the function
 a, b, c := function(); // get all the return values.
 ```
 
+It is sometimes useful to ignore some of the return values from a function. The `_` can be used to ignore a particular return value. If you want to ignore `a` and `b` and use `c` only, you can do:
+```
+// ignore a, b.
+_, _, c := function();
+```
+
+
+
 ### Named and default return values
 A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. The named return values serve as comments for the programmer to remind the programmer of what the return values mean. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
 ```
