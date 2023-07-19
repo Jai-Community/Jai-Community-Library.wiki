@@ -723,6 +723,8 @@ f(3);
 
 `#no_context` tells the compiler that the function does not use the context.
 
+`#no_debug` prevents the compiler from generating any debug line info for a particular macro or macro call. Used to avoid stepping into macros during debugging.
+
 `#no_padding` tells the compiler to do no padding when it comes to structs.
 
 `#no_reset` lets one store data in the executable's global data, without having to write it out as text.
