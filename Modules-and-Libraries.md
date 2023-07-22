@@ -31,7 +31,7 @@ memset :: (dest: *void, value: u8, count: s64);
 ```
 
 ### OS
-This constant is set depending on which OS you are on. Useful when you need to write platform specific code.
+This constant is set depending on which OS you are on. Useful when you need to write platform specific OS code.
 ```
 #if OS == .WINDOWS {
   // do code for windows
@@ -42,6 +42,16 @@ This constant is set depending on which OS you are on. Useful when you need to w
 }
 ```
 
+### CPU
+This constant is set depending on which CPU architecture you are running. Useful when writing hardware specific code.
+
+```
+#if CPU == .X64 {
+  // do code for x86-64
+} else #if CPU == .ARM64 {
+  // do code for ARM.
+}
+```
 
 ## Basic
 This module contains the "basic" things you probably want in a program. This module is a bit arbitrary in what is put in here. This module will not contain heavyweight libraries such as graphics or GUIs. Here is a brief summary of what can be found in here:
