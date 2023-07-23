@@ -164,6 +164,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [Focus - A simple editor in Jai](https://github.com/focus-editor/focus)
  * [LLDB formatters for Jai types](https://github.com/puremourning/lldb-jai)
  * [Ctags](https://github.com/rluba/jai-ctags) - generate ctags for various editors
+ * [Jai LSP by Patrik Smělý](https://github.com/SogoCZE/Jails)
  * [jai-lsp by Pyromuffin](https://github.com/Pyromuffin/jai-lsp)
  * [jai-lsp by Sl3dge78](https://github.com/Sl3dge78/jai_lsp)
  * [JaiTools for Sublime Text 3](https://github.com/RobinWragg/JaiTools)
