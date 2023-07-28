@@ -140,6 +140,26 @@ print("[Date \"%1.%2.%3\"]\n", formatInt(year, minimum_digits=4), formatInt(mont
 
 Use `current_time_consensus` for getting calendar dates. Use `current_time_monotonic` for getting time when doing simulations.
 
+### S128 / U128
+
+`S128` and `U128` are structs used to support 128-bit integers as structs. Here are the definitions for `S128` and `U128`:
+```
+S128 :: struct {
+  low: u64;
+  high: s64;
+}
+
+U128 :: struct {
+  low: u64;
+  high: u64;
+}
+```
+
+Operations such as `+`, `-`, `*`, `/`, `<<`, `>>`, `<`, and `<=` are supported for both `U128` and `S128`.
+
+This feature is used in `Apollo_Time` for time related operations.
+
+
 ### Sleep
 `sleep_milliseconds` puts the computer to sleep for `x` milliseconds.
 ```
