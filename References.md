@@ -127,6 +127,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Wasm Compiler & WebGL](https://github.com/kujukuju/JaiWasmGL) - Helper functions, memory allocator, and bindings to run jai code in browser with webgl.  
    * [Jai WebAssembly](https://github.com/tsoding/jai-wasm) - Proof-of-Concept 
    * [jai_wasm](https://github.com/SogoCZE/jai_wasm) - Jai WASM Plugin
+   * [Raspberry Jai](https://github.com/TheGag96/raspberry-jai) - Cross-compiling Jai for the Raspberry Pi
 
 # Example code
  * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
