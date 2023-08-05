@@ -6,15 +6,9 @@ Benchmarks are code examples created by the Jai Community to stress test the Jai
 
 ## Functions / Macros
 
-### Swap macro
-Simple swap macro. The following code is equivalent to `#define SWAP(a, b) {auto t = a; a = b; b = t;}`, in C, except with much better typechecking and less error prone.
-```
-swap :: (a: Code, b: Code) #expand {
-  t := (#insert a);
-  (#insert a) = (#insert b);
-  (#insert b) = t;
-}
-```
+### Swap
+
+Swap can be done using `a, b = b, a;`. This also works for longer sequences with arbitrary permutations. All right hand side values are evaluated in the first pass, and then assignments are done to the left hand side values on the second pass.
 
 ### Blocking Console Input
 
