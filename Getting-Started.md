@@ -153,6 +153,10 @@ As in many programming languages, there are convenient variations on the assignm
 
 If the user does not explicitly initialize a variable, the variable is set to zero. You can have explicitly uninitialized variables by typing `a: int = ---`. Uninitialized variables have undefined behavior until a value is written to.
 
+### Compound Assignments
+
+`a, b = b, a` will swap elements. This also works for longer sequences with arbitrary permutations. All right hand side values are evaluated in the first pass, and then assignments are done to the left hand side values on the second pass.
+
 ### Boolean and bitwise operators
 
 In addition to a normal range of arithmetic operators, Jai has a number of boolean operators, namely:
@@ -921,7 +925,13 @@ It is sometimes useful to ignore some of the return values from a function. The 
 _, _, c := function();
 ```
 
+In the case where one wants to declare several variables, but one already exists, one can add a modifiers '=' or ':' to each comma-separated argument to indicate what should happen if one wants it to be different from the rest of the statement. If a statement is a declaration of multiple variables, you can add '=' if one variable already exists.
 
+```
+b := 5;
+a, b=, c := 1, 2, 3;
+```
+In this case, `b=` is just assign to 2, the `b` ignores the `:=` operator, and `b` is not being redeclared.
 
 ### Named and default return values
 A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. The named return values serve as comments for the programmer to remind the programmer of what the return values mean. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
