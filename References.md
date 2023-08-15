@@ -19,9 +19,8 @@ Libraries and Modules written by the Jai Beta Community.
    * [Jai-Shader-Transpiler](https://github.com/PixelRifts/Jai-Shader-Transpiler) - Jai metaprogram for converting Jai functions to GLSL shaders.
    * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
-   * [jaigl](https://github.com/CyanMARgh/jaigl) - some OpenGL stuff on jai.
    * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx-rs/wgpu-native).
-
+   * [raylib-jai-universal](https://github.com/CyanMARgh/raylib-jai-universal)
 ### **Audio**
    * [clap-jai](https://github.com/jatinchowdhury18/clap-jai) - CLAP [Audio plugin API](https://cleveraudio.org/) bindings for Jai
    * [clap-jai-plugin-base](https://github.com/jatinchowdhury18/clap-jai-plugin-base) - Framework for creating CLAP plugin, depends on clap-jai - [Example plugin](https://github.com/jatinchowdhury18/clap-jai-example-plugin).
