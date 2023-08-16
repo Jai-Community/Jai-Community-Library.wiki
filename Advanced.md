@@ -365,13 +365,29 @@ function4 :: (table: Table, key: table.K, value: table.V) {
 ```
 
 ### `$T/interface Object` syntax
-`$T/interface Object` indicates that the `$T` must have the fields that `Object` has. The changelog has this to say:
+`$T/interface Object` indicates that the `$T` must have the fields that `Object` has. $T/interface accepts only types that contain members declared in the target struct.
 
-> New experimental feature: keyword 'interface' for use with polymorphism. Accepts only types that
-> contain members declared in the target struct. Basically, this does duck typing in a straightforward
-> simple way. See uses of the keyword 'interface' in modules/Math/module.jai and modules/Math/matrix.jai.
+Here is a basic example of this:
+```
+Vec3 :: struct {
+  x, y, z: float;
+}
 
+Another :: struct {
+  x, y, z: float;
+}
 
+dot_product :: (a: $T/interface Vec3, b: T) -> float {
+  return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+main :: () {
+  another: Another;
+  c := dot (o,o);
+}
+```
+
+The interface type does not work on polymorphic structs. Only structs without polymorphic types can work at compile time.
 
 ### `#modify` directive
 
