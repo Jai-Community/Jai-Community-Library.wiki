@@ -978,18 +978,6 @@ Here is a link to the [code](https://github.com/danieltan1517/chess-jai)
 
 For regular, non-SIMD, serial code that adds two singular values together, `Jai` code generation is almost equivalent to C code. Any algorithm written in Jai that involves doing math on scalar values will have just as good code generation as doing it in C. When using SIMD instructions, `Jai` SIMD code can be just as fast as the `C` implementation, given that you optimize the SIMD instructions correctly.
 
-### Chinese Chess (Xiangqi) Perft Performance
-
-[Perft](https://www.chessprogramming.org/Perft) is a debugging technique used to find move generation bugs within a Xiangqi engine as well as test the performance of move generation. The move generation code is incredibly important to Minimax Alpha Beta algorithms since a slow move generator will drastically slow down the engine when trying to evaluate millions of nodes.
-
-Powerful Xiangqi Engines, such as [Pikafish](https://github.com/official-pikafish/Pikafish), rely heavily on 128-bit bitboards to do rapid move generation. However, computers use 64-bit integers. In order to get a 128-bit integer, the computer must emulate a 128-bit integer by combining two 64-bit integers together to make one 128-bit integer. Emulating a 128-bit integer is slow because computers are not 128-bit. Using each of the 64 bits to represent the 64 squares on a chess board is fast because one only needs to do a couple of bit manipulation instructions to get the correct result. However, emulating a 128-bit integer is incredibly slow.
-
-Instead of emulating a 128-bit integer, we used a slightly different approach towards modeling the Xiangqi data structures. Kings, Advisors, Elephants, Knights, and Pawns have simplistic movement, and because there is only 90 squares on the board, one can just make 90 byte lookup tables for those piece movements. 
-
-....To be continued....
-
-
-
 ## Troubleshooting
 
 This section discusses Jai installation problems, and ways to fix these problems.
