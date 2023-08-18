@@ -86,6 +86,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No reference types
 * No array programming
 * No UFCS (Uniform Function Call Syntax, dot calls, object member function)
+* No relative pointers
 
 ---
 
@@ -337,7 +338,7 @@ function :: (array: [$N] int) {
 
 [Demo: Relative Pointers](https://www.youtube.com/watch?v=Z0tsNFZLxSU&ab_channel=JonathanBlow)
 * Relative Pointers have been removed from the language
-* Relative Pointers had too many downsides to having them built in automatically
+* Relative Pointers had too many downsides to having them built in automatically. e.g. runtime checks for relative pointer safety are difficult to implement
 
 [Demo: LLVM Back-End, Speed Overview (part 1)](https://www.youtube.com/watch?v=HLk4eiGUic8)
 * There is no C backend anymore. There is a x64 backend, however.
