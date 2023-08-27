@@ -88,6 +88,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No array programming
 * No UFCS (Uniform Function Call Syntax, dot calls, object member function)
 * No relative pointers
+* No gotos
 
 ---
 
