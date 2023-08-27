@@ -69,6 +69,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Cast Bounds Checking
 * Math Bounds Checking
 * Null Pointer Checking
+* Cross Compiling (somewhat working. not fully working yet.)
 
 ### What will NOT be in Jai
 * No Makefiles
