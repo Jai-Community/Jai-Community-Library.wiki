@@ -272,10 +272,9 @@ Infix function calls were never used except in very few places (e.g. `c := a 'do
 
 No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through compiler directive feature(s).
 
+### How do I do `x >= 'a'`, like in C?
 
-### Will there be Mac support?
-
-Jon is hesitant about supporting Mac since Apple moved their hardware to the M1. If he were to support Mac, he would need to support both the old x86-64 computer architecture as well as the new M1 computer architecture. This is a lot of work to do, and he might consider supporting Mac at a later date, when M1 is more adopted. Internally, the Jai compiler somewhat supports Mac, but support is not complete.
+You can translate `x >= 'a'` into `x >= #char "a"`. Jon wants to save the single quotes for some special operation that would be interesting or useful later on. However, as of right now, the language does not use single quotes to do anything special.
 
 ### Why can't I pass multiple return values to multiple arguments in functions?
 
