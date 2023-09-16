@@ -963,4 +963,40 @@ pool(#code {
 print(x);
 ```
 
+## Hash Table
+
+A Hash Table data structure that stores a key value pair.
+
+```
+table_add :: (table: *Table, key: table.Key_Type, value: table.Value_Type) -> *table.Value_Type;
+```
+
+This function adds a key and value to a table.
+
+```
+table_set :: (table: *Table, key: table.Key_Type, value: table.Value_Type) -> *table.Value_Type;
+```
+
+This function adds or replaces a given key value pair.
+
+```
+table_contains :: (table: *Table, key: table.Key_Type) -> bool;
+```
+
+This function returns whether a table contains a given key.
+
+```
+table_find_pointer :: (table: *Table, key: table.Key_Type) -> *table.Value_Type;
+```
+
+This function looks up a given key and returns a pointer to the corresponding value. If multiple values are added with the same key, the first match is returned. If no element has been found, return null.
+
+You can iterate through a given hash table straightforwardly:
+```
+for key, value: table {
+   // go through all hash table elements.
+}
+```
+
+
 
