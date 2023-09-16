@@ -70,6 +70,7 @@
    11. [GetRect](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#getrect)
    12. [Threads](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#threads)
    13. [Pool](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#pool)
+   14. [Hash Table](https://github.com/Jai-Community/Jai-Community-Library/wiki/Modules-and-Libraries#hash-table)
 6. [Snippets / Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks)
    1. [Functions/Macros](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#functions--macros)
    2. [Debugging](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#debugging)
