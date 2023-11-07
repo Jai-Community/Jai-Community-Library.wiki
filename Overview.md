@@ -1,7 +1,7 @@
 This is a basic summary of the Jai Programming Language history, compiler internals, and language features. An in-depth look at the design decisions of Jai can be found in the article: [Philosophy of Jai](https://github.com/Jai-Community/Jai-Community-Library/wiki/Philosophy-of-Jai)
 
 ### History
-* Jonathan Blow started working on the compiler in 2014 as a C++ replacement
+* Jonathan Blow started this compiler project in 2014 as a C++ replacement for game development
 * Jonathan Blow is creating a 3D `Sokoban` commercial video game (still in development) to test the Jai Compiler
 * `Sokoban` is a 3D game around 250,000 lines of Jai code
 * The closed beta started around January 2020
