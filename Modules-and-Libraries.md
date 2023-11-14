@@ -317,6 +317,9 @@ array_reserve :: (array: *[..] $T, desired_items: s64);
 Reserves a certain amount of elements in an array.
 
 ## File
+
+This is a module for manipulating files. This module has functions for opening, closing, writing, and reading from a file.
+
 ### Open and write the entire file
 Elementary example to open and write the entire file.
 ```
@@ -491,6 +494,9 @@ main :: () {
 }
 ```
 ## SIMP
+
+SIMP is a simple rendering framework for programming simple 2D graphics. SIMP has a GL backend. Eventually, SIMP will have other backends.
+
 Bare minimum code to open and close a window in Simp
 ```
 #import "Window_Creation";
