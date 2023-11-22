@@ -933,6 +933,16 @@ a, b=, c := 1, 2, 3;
 ```
 In this case, `b=` is just assign to 2, the `b` ignores the `:=` operator, and `b` is not being redeclared.
 
+This syntax can be useful especially when writing parsing code. For example:
+```
+token: string = "1 2 3 4";
+num1, success := parse_int(*token);
+num2, success= := parse_int(*token);
+num3, success= := parse_int(*token);
+```
+
+In the following example above, we reuse the `success` boolean value for every `parse_int` function rather than having multiple success values (e.g. `success1`, `success2`, `success3`, etc.).
+
 ### Named and default return values
 A named return value is merely a comment for a programmer. The name of the return value is not a variable, and is **NOT** a variable declaration. In the example below, the `-> a: int, b: int {` part of the function signature does not declare a variable. The named return values serve as comments for the programmer to remind the programmer of what the return values mean. As one can see, you need to declare `a: int = 100;` and `b: int = 200;` later on in the function body.
 ```
