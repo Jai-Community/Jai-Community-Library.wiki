@@ -22,6 +22,8 @@ Jai is a programming language similar to C/C++ in that both languages provide as
 
 Jai is a strong statically typed programming language. A variable must be annotated with the exact number of bytes it will use up and the variable's properties are known at compile time. When you type `a: float = 0.0;`, you know that it is a 32-bit floating point number and that it will not magically transform into a string at runtime. When someone accidentally typos an identifier, the compiler will report an error, just like in C. You know exactly how much memory your program is using up because you annotated your program with that information.
 
+Just like C, Jai allows the programmer to do arbitrary casts and do pointers arithmetic in complex ways. A strongly typed programming language is necessary in creating robust, performant software, but sometimes, it is necessary to break the type system using some complicated casting in order to write the software the programmer wants. Unlike certain high level programming languages like Java or C# which abstract these details away and do not allow programmers to mess with pointers, Jai allows the programmer to do the special operations that people want to do.
+ 
 ## Thoughts of Jon
 
 ### Explicit vs Implicit Software Code
