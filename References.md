@@ -40,6 +40,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [Winsock 2](https://github.com/judah-caruso/jai-winsock2) - Bindings for Winsock 2. 
    * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.  
    * [enet-jai](https://github.com/rytc/enet-jai) - Native Jai port of the ENet Reliable UDP networking library.
+   * [jai-s3](https://github.com/smari/jai-s3) - Bindings for [libs3](https://github.com/ceph/libs3).
 
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
