@@ -1237,7 +1237,7 @@ a := Vector4.{1.0,2.0,3.0,4.0};
 b := Vector4.{5.0,6.0,7.0,8.0};
 
 #asm {
-  movups c: [*b];
+  movups c:, [*b];
   mulps a, c;
 }
 
