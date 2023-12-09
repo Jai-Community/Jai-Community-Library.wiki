@@ -1169,6 +1169,81 @@ print("Hello World!\n"); // prints "Hello World!\n".
 
 More assembly language example snippets can be found [here](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#assembly-language)
 
+### Assembly Language Reference/Value
+
+In an effort to reduce friction when using `#asm`, there is a by-reference / by-value distinction (like in high level code) as well as allowing by-value moves of structs into and out of vector registers. The intention of this is to let the compiler manage some moves such that they can be avoided during code generation. This allows you to drop single `#asm` instructions in small composable functions that will be properly collapsed by LLVM in release mode.
+
+Here is an example of the by-value semantics:
+```
+Vector4 :: struct {
+  x: float;
+  y: float;
+  z: float;
+  w: float;
+}
+
+mul :: (a: Vector4, b: Vector4) -> Vector4 {
+  result := a;
+  #asm {
+    mulps result, b;
+  }
+  return result;
+}
+
+add :: (a: Vector4, b: Vector4) -> Vector4 {
+  result := a;
+  #asm {
+    addps result, b;
+  }
+  return result;
+}
+
+mad :: (a: Vector4, b: Vector4, c: Vector4) -> Vector4 {
+  return add(mul(a, b), c);
+}
+
+main :: () {
+  a := Vector4.{ 1.0, 2.0, 3.0, 4.0 };
+  b := Vector4.{ 5.0, 6.0, 7.0, 8.0 };
+  c := Vector4.{ 9.0, 10.0, 11.0, 12.0 };
+  d := mad(a, b, c);
+  print("%\n", d);
+}
+```
+
+When compiled in LLVM release mode, the instruction stream for `main` looks like this:
+```
+movaps      xmm0,xmmword ptr [...]  // load `a` from a data segment
+movaps      xmm1,xmmword ptr [...]  // load `b` from a data segment
+mulps       xmm0,xmm1               // the instruction from `mul`
+movaps      xmm1,xmmword ptr [...]  // load `c` from a data segment
+addps       xmm0,xmm1               // the instruction from `add`
+```
+
+The functions all collapse into a few instructions.
+
+The Vector4 struct **must** be 16-bytes in order for the compiler to accept a by-value move into a `xmm` register. 
+
+Here is a simple example of the by-reference semantics:
+```
+Vector4 :: struct {
+  x: float;
+  y: float;
+  z: float;
+  w: float;
+}
+
+a := Vector4.{1.0,2.0,3.0,4.0};
+b := Vector4.{5.0,6.0,7.0,8.0};
+
+#asm {
+  movups c: [*b];
+  mulps a, c;
+}
+
+print("%\n", a);
+```
+
 ## `#bytes` and adding binary data to your program
 
 The `#bytes` directive puts individual bytes into your program as machine code. This could be used to write one's own assembler.
