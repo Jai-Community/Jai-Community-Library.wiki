@@ -1244,6 +1244,8 @@ b := Vector4.{5.0,6.0,7.0,8.0};
 print("%\n", a);
 ```
 
+Only 128-bit `xmm` registers are supported. Due to LLVM complexity issues, `ymm` registers (256-bit SIMD registers) and `zmm` registers (512-bit SIMD registers) are NOT supported.
+
 ## `#bytes` and adding binary data to your program
 
 The `#bytes` directive puts individual bytes into your program as machine code. This could be used to write one's own assembler.
