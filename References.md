@@ -97,6 +97,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [gltf_parser](https://github.com/kooparse/gltf_parser) - A glTF parser for Jai codebase.
    * [jai-sim86-bindings](https://github.com/tomasz-rozanski/jai-sim86-bindings) - Jai bindings for Casey Muratori's [8086 Simulator](https://github.com/cmuratori/computer_enhance/tree/main/perfaware/sim86)
    * [JaiCapture](https://github.com/kujukuju/JaiCapture) - Library for capturing variables in compile time lambda closure function equivalents in jai.
+   * [nanoid](https://github.com/cguess/nanoid-jai/tree/main) - A simple [NanoID](https://github.com/ai/nanoid) implementation.
 
 ### **Version Control Systems**
    * [ark-vcs](https://www.ark-vcs.com/) - A Versioning Control System with Games in mind, by Nuno Afonso.
