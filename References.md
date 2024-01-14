@@ -61,6 +61,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [JSON](https://github.com/rluba/jason) - JSON reader/writer.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
+   * [XML](https://github.com/smari/jai-xml) - XML parser and DOM interface library.
 
 ### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
