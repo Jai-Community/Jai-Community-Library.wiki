@@ -265,7 +265,7 @@ print("String_Builder output is: [%]\n", builder_to_string(*builder));
 ```
 
 ```
-builder_to_string :: (builder: *String_Builder, allocator := context.allocator, extra_bytes_to_prepend := 0) -> string
+builder_to_string :: (builder: *String_Builder, extra_bytes_to_prepend := 0) -> string
 ```
 Takes the `String_Builder` contents and returns a string.
 
