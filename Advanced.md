@@ -614,8 +614,8 @@ Node :: struct {
   name: string;
 }
 
-node  := New(Node, allocator=temp);
-array := NewArray(10, int, temp);
+node  := New(Node,, allocator=temp);
+array := NewArray(10, int,, allocator=temp);
 ```
 
 ### Resizable Array w/ Temporary Allocator
