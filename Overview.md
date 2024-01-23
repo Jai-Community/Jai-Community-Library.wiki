@@ -47,6 +47,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Statically, strongly typed
 * Supports x86 architecture only (limited Nintendo Switch support)
 * Platforms: Windows, Ubuntu Linux 18.04, MacOS, at least one gaming console
+* Basic WASM support, some Android support, iOS support
 * Compiled language as fast and optimized as C or C++ code
 * Arbitrary compile-time execution, with powerful metaprogramming features to modify your code in whatever way you want
 * Compiler gives you the compiler AST (Abstract Syntax Tree) for you to modify
