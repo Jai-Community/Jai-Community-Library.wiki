@@ -288,6 +288,8 @@ You can translate `x >= 'a'` into `x >= #char "a"`. Jon wants to save the single
 
 It sounds aesthetically pleasing to be able to pass multiple return values to multiple arguments, but this is actually a terrible idea. If the number of function parameters changes or number of return values change, then it becomes difficult to find the error in the code. Debugging a bug within such code becomes difficult because it is difficult to set a breakpoint, so one ends up reverting back to explicitly passing the return values to the parameters of the function.
 
+There is also the concern that as soon as one declares that multiple return values are actually tuple types, one has the compiler packing and unpacking all these values, and one is relying on some optimization to make it fast, but the optimization might not work. This jeopardizes stuff such as return value optimizations.
+
 ### How can Jai make parallel code easier?
 
 Jon is unsure about what mechanisms to create to make parallel code easier. Jai supports basic threading primitives (e.g. threads, mutexes, semaphores, etc.), but none of the other programming languages have any good ideas about handling multiple threads. All the other programming languages have terrible ideas about how to write code.
@@ -299,6 +301,16 @@ Go-style channels do not tackle the real difficult problems of concurrency and p
 ### Will Jai support closures?
 
 Jon is considering closure support, but closures are not an important feature that massively increase productivity in programming. Complicated functions can be best handled by a function with a descriptive function name that describes exactly what the function does, and there is not much place for a small anonymous lambda expression with closures.
+
+### Will Jai support function chaining?
+
+No. Here are several reasons why:
+* Function chaining is bad for debugging, both debugger debugging and print debugging. There is no place in the middle to stop and put a breakpoint or write out some information. 
+* It is bad for efficiency. You end up writing a lot of code that operates on one thing just so people can chain the function.
+* It is bad for program semantics because you find people returning things when they really want the function to mutate things or do side effects.
+* It reinforces the ideology of "objects owning functions", which leads to slow computer programs which are hard to understand
+* To continue supporting this style, people create strange stuff such as having state on the object that the functions look at since they do not want to pass extra parameters since those do not chain
+* It does not solve any actual programs. It is just syntactic sugar that is aesthetic pleasing in niche situations. Outside of those cases, it breaks down
 
 ### Can Simp include functions to draw lines?
 
