@@ -232,6 +232,10 @@ Metaprogramming is normally seen as a scary thing that is difficult to use. The 
 
 C++ encourages people to use abstraction layers to write good code. Unfortunately, these abstractions do not always work for reasons such as the compiler not optimizing the function correctly, the code is highly performant but takes forever to compile, the abstraction is too overly complicated to understand, etc. Measure carefully what you are doing, and measure the output produced by the abstraction. Abstraction is great, but there needs to be a cost-benefit analysis about what you are doing.
 
+> "Constantly saying don't do that feature existing systems don't handle it well is an extremely anti-progress attitude, and if I were to follow that on all fronts, it would kill the language because most new things could not happen." - Jonathan Blow
+
+Being backwards compatible is important, but the purpose of this compiler is to design a new language with a different philosophy than C++ or any existing language currently.
+
 > "I invented the term object oriented, and I can tell you that C++ wasn't what I had in mind." - Alan Kay
 
 Much of what is considered "object oriented" (C++, Java, etc.) is a terrible implementation of Alan Kay's original ideas. Object oriented ideas may contain some interesting engineering modeling techniques, but the current design patterns and inheritance hierarchies found in many C++, Java, and other languages fall far short of the original design.
@@ -239,6 +243,8 @@ Much of what is considered "object oriented" (C++, Java, etc.) is a terrible imp
 > "The question is always, if something can be implemented at user-level, how much better is it to put it into the compiler, and what is the added complexity, and is that benefit/cost ratio worth it?" - Jonathan Blow
 
 People do not consider the complexity costs of implementing something in a compiler, so compilers become increasingly complex nightmares because of it. Removing the bad ideas that cause tons of problems is good for making a clean language/compiler design.
+
+
 
 ## Questions and Answers
 
