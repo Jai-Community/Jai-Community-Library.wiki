@@ -618,6 +618,8 @@ node  := New(Node,, allocator=temp);
 array := NewArray(10, int,, allocator=temp);
 ```
 
+The `,,` double commas syntax is used to indicate to push the `Context` with the temporary allocator.
+
 ### Resizable Array w/ Temporary Allocator
 You can set the resizable array to use the temporary allocator by setting the `.allocator` field to `__temporary_allocator`.
 ```
