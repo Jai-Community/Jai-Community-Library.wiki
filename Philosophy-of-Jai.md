@@ -224,6 +224,11 @@ When being taught to program, one is told to write small functions, and every fu
 
 Writing large functions has the benefit of all the implementation details being encapsulated within the large function. The implementation details are not spread out across all the different systems in different states that one is unaware of. Rather, all of the code is written in a straight, understandable linear block that reads from top to bottom, left to right. 
 
+> "The problem is that Rust does not have respect for the kinds of things you need to do in a game engine and so it makes them a lot harder than they should be and/or those things are directly counter to the vision of Rust...both the Braid and the Witness, if they were 10% harder to make, the projects would have failed. They were on the edge of what we could do." - Jonathan Blow
+
+Rust runs contrary to everything game engine developers want for a programming language for games. Fighting with the borrow checker would slow the production of the engine, and Jon imagines if he programmed his games in Rust, those projects would have failed.
+
+
 > "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
 
 Metaprogramming is normally seen as a scary thing that is difficult to use. The thesis of the Jai Programming Language is that "metaprogramming" is actually simple. Metaprogramming is just normal programming, just that it happens to execute at compile time. 
