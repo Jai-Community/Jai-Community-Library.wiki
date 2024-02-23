@@ -63,6 +63,10 @@ Libraries and Modules written by the Jai Beta Community.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
    * [XML](https://github.com/smari/jai-xml) - XML parser and DOM interface library.
 
+### Compression
+
+   * [ZFP](https://github.com/smari/jai-zfp) - bindings for the [LLNL ZFP library](https://computing.llnl.gov/projects/zfp).
+
 ### **Utilities**
    * [Metaprogram](https://github.com/onelivesleft/Metaprogram) - automatically download jai-modules from github via `#import`
    * [C](https://github.com/judah-caruso/C) - Interop library for writing C bindings. 
