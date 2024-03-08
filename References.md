@@ -152,6 +152,9 @@ Libraries and Modules written by the Jai Beta Community.
     Raylib (v3.7.0).
  * [Jai-Mines](https://github.com/baileysostek/Jai-Mines) - A Minesweeper Game made in Jai.
  * [sokoban](https://github.com/daafu/sokoban) - A [published](https://badcastle.itch.io/piotr-pushowski) Sokoban game made in Jai.
+ * [TIS-99](https://github.com/CyanMARgh/tis-99)
+ * [Checkers for 4 players](https://github.com/CyanMARgh/jai-checkers)
+
 
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
