@@ -975,6 +975,26 @@ Here are some valid assembly language syntax declaration examples:
 }
 ```
 
+### Assembly Registers
+
+In `#asm`, registers declared in inline assembly in one `#asm` block are available in other `#asm` blocks. This is useful especially if `#asm` needs to be done in a multiple loops.
+
+```
+#asm {
+  mov var: gpr, 0;
+}
+
+success: bool = true;
+if success == true {
+  // can access the 'var' register in the `#asm` block.
+  #asm {
+    mov var, 100;
+  }
+}
+```
+
+
+
 ### Register Allocation
 In inline assembly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
 
