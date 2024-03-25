@@ -332,6 +332,10 @@ No. 32-bit programs will add significant complexity to the compiler, and support
 
 Self hosting a compiler is not a good proof of concept of a programming language. Being able to ship an extremely complex 3D game in a programming language (like the Sokoban game Jon is making) is far better at testing the language than a simplistic compiler. There are no plans to rewrite the compiler into Jai until much, much later.
 
+### Why can I not run a build at runtime?
+
+Running a build at runtime goes against the philosophy of this programming language. Runtime compilation requires distribution of the compiler, which is a bad thing for a software product one wants to build. To do that, one would have to create, distribute, and maintain the compiler as a library, including figuring out how to integrate and give your native program access to the metaprogram information, which is difficult.
+
 ### Are there plans for making builds less dependent on metaprograms?
 
 No. For small programs, using some generic settings to build a program would be okay. However, when you reach large projects with many complicated settings that need to be built in a complicated way, you want to be able to handle those builds using a powerful metaprogram. Nowadays, building a program is a nightmare: it only works on your machine, but when you distribute your program elsewhere, it fails. Build systems are a massive point of friction in most programming languages, and much of this is wasteful. Your own program defines how it is built across different platforms. The only thing you need in order to compile your program should be the compiler itself. There should not be a Make system on Linux, Visual Studio build settings on Windows, something else on Mac, etc. **Your program should be a mathematical object that is self defining. It should have an unambiguous meaning.**
