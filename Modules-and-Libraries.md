@@ -198,13 +198,13 @@ array_free(c); // frees dynamically allocated array "c"
 
 ### Get Time
 ```
-get_time :: () -> float
+seconds_since_init :: () -> float
 ```
-Gets the time in seconds. `get_time` can be used to measure the performance of a piece of code.
+Gets the time in seconds. `seconds_since_init` can be used to measure the performance of a piece of code.
 ```
-secs := get_time();
+secs := seconds_since_init();
 funct(); // do some work.
-secs = get_time() - secs;
+secs = seconds_since_init() - secs;
 print("funct :: () took % seconds\n", secs);
 ```
 
@@ -212,9 +212,9 @@ print("funct :: () took % seconds\n", secs);
 You can take the small example that measures the performances of a piece of code, and place it into a macro.
 ```
 performance_test :: (code: Code) #expand {
-  secs := get_time();
+  secs := seconds_since_init();
   #insert code; // do some work.
-  secs = get_time() - secs;
+  secs = seconds_since_init() - secs;
   print("Piece of code took % seconds\n", secs);
 }
 ```
@@ -653,7 +653,7 @@ main :: () {
       getrect_handle_event(event);
     }
 
-    current_time := get_time();
+    current_time := seconds_since_init();
     render(win, current_time);
     sleep_milliseconds(10);
     reset_temporary_storage();
