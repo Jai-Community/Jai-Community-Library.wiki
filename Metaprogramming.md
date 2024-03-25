@@ -486,6 +486,8 @@ if message.kind == .COMPLETE {
 ## Notes
 Notes are a way to tag a `struct`, `function`, or `struct member`. Notes are represented as strings. This tag will show up in a metaprogram. In the metaprogram, you can use the note to do special metaprogramming such custom program typechecking and modifying the executable based on the metaprogram. Notes in Jai are represented as `strings`, and unlike Java or C#, are not structured (but structured notes may be added in the future).
 
+You cannot use notes to tag statements or parameters.
+
 Here is a simple metaprogram that finds all the functions tagged `@note` and creates a `main` function that calls all functions tagged `@note` in alphabetical order.
 
 Metaprogram `build.jai`:
