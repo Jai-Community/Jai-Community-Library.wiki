@@ -139,6 +139,9 @@ Libraries and Modules written by the Jai Beta Community.
    * [jai_wasm](https://github.com/SogoCZE/jai_wasm) - Jai WASM Plugin
    * [Raspberry Jai](https://github.com/TheGag96/raspberry-jai) - Cross-compiling Jai for the Raspberry Pi
 
+### **Other**
+   * [Jai-Win32](https://github.com/ostef/Jai-Win32) - Win32 bindings for the Jai programming language (includes Direct3D12 related bindings)
+
 # Example code
  * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
  * [jaidoku](https://github.com/mimhufford/jaidoku) - A Sudoku game.
@@ -154,7 +157,7 @@ Libraries and Modules written by the Jai Beta Community.
  * [sokoban](https://github.com/daafu/sokoban) - A [published](https://badcastle.itch.io/piotr-pushowski) Sokoban game made in Jai.
  * [TIS-99](https://github.com/CyanMARgh/tis-99)
  * [Checkers for 4 players](https://github.com/CyanMARgh/jai-checkers)
-
+ * [Skeletal Animation](https://github.com/ostef/skeletal-animation-example) - a 3d skeletal animation viewer
 
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
