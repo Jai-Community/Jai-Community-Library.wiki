@@ -544,6 +544,45 @@ IL_DeviceNotification :: enum s32 {
 }
 ```
 
+### Bindings Generator
+
+You can automatically generate bindings for a particular library using the `Bindings Generator` module. Here is a small script showing how to generate bindings.
+
+```
+generate_bindings :: () -> bool {
+    output_filename: string;
+    opts: Generate_Bindings_Options;
+    {
+        using opts;
+
+        #if OS == .WINDOWS {
+            output_filename          = "windows.jai";
+            strip_flags = 0;
+        } else #if OS == .LINUX {
+            output_filename          = "linux.jai";
+            strip_flags = .INLINED_FUNCTIONS; // Inlined constructor doesn't exist in the library
+        } else #if OS == .MACOS {
+            output_filename          = "macos.jai";
+            strip_flags = .INLINED_FUNCTIONS; // Inlined constructor doesn't exist in the library
+        } else {
+            assert(false);
+        }
+
+        array_add(*libpaths,       ".");
+        array_add(*libnames,      "your_cool_library");
+        array_add(*source_files,  "your_cool_library.h");
+        array_add(*extra_clang_arguments, "-x", "c++", "-DWIN32_LEAN_AND_MEAN");
+    }
+
+    return generate_bindings(opts, output_filename);
+}
+
+#import "Basic";
+#import "Bindings_Generator";
+
+#run generate_bindings();
+```
+
 ### Rolling your own
 
 A minimal example of how to build a dynamic library (`.dll`) and how to load it can be found in the [Snippets and Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#writing-and-loading-dynamic-libraries).
