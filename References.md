@@ -208,3 +208,4 @@ Libraries and Modules written by the Jai Beta Community.
  * [LLVM](https://llvm.org/)
  * [LLVM Documentation](https://llvm.org/doxygen/modules.html)
  * [Linear Algebra Done Right](https://linear.axler.net/)
+ * [Memory Allocation Strategies](https://www.gingerbill.org/series/memory-allocation-strategies/)
