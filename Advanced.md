@@ -746,6 +746,8 @@ f(3);
 
 `#dump` dumps out the bytecode and basic blocks used to construct the function. This is useful for viewing the disassembly of the bytecode.
 
+`#exists` is similar to the 'defined' part of #ifdef in C. This directive takes as an argument an identifier, or sequence of dot-dereferenced identifiers; #exists constant-evaluates as true or false depending on whether those variable declarations exist. (If #exists returns false, then trying to dereference that sequence in your actual program would be an error.)
+
 `#expand` marks the function as a macro.
 
 `#filepath` gets the current filepath of the program as a string
