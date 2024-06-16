@@ -121,6 +121,7 @@ Libraries and Modules written by the Jai Beta Community.
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
    * [JaiBullet](https://github.com/kujukuju/JaiBullet) - Bindings for Bullet Physics based on an incomplete C wrapper.
+   * [JaiPhysX](https://github.com/kujukuju/JaiPhysX) - PhysX 4.1 c-style bindings.
    * [KodaPhysics](https://github.com/kujukuju/KodaPhysics) - Static only physics engine.  
 
 ### **Artificial Intelligence and Machine Learning**
