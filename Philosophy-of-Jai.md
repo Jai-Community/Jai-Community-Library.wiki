@@ -228,10 +228,13 @@ Writing large functions has the benefit of all the implementation details being 
 
 Rust runs contrary to everything game engine developers want for a programming language for games. Fighting with the borrow checker would slow the production of the engine, and Jon imagines if he programmed his games in Rust, those projects would have failed.
 
-
 > "Metaprogramming, as you stereotypically think of it, is hard to think about...And the point here is that we are bringing the meta as close as to what you regularly do as possible. So it's just normal stuff that you are used to thinking about, that you are used to being effective in." - Jonathan Blow
 
 Metaprogramming is normally seen as a scary thing that is difficult to use. The thesis of the Jai Programming Language is that "metaprogramming" is actually simple. Metaprogramming is just normal programming, just that it happens to execute at compile time. 
+
+> "Your program should be a mathematical object that is self defining. It should have an unambiguous meaning." - Jonathan Blow
+
+A program should be self defining. A programming language should specify how it builds itself. It is not defined using Makefiles, CMake, etc. There is no third party build system tool used to compile the program.
 
 > "There are no zero cost abstractions. And imaging there are is causing serious problems." - Chandler Carruth, "There Are No Zero-Cost Abstractions"
 
