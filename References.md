@@ -101,7 +101,6 @@ Libraries and Modules written by the Jai Beta Community.
    * [kscurses](https://github.com/CyanMARgh/kscurses) - A Jai port of curses (a terminal control library (TUI) for Unix-like systems). 
    * [gltf_parser](https://github.com/kooparse/gltf_parser) - A glTF parser for Jai codebase.
    * [jai-sim86-bindings](https://github.com/tomasz-rozanski/jai-sim86-bindings) - Jai bindings for Casey Muratori's [8086 Simulator](https://github.com/cmuratori/computer_enhance/tree/main/perfaware/sim86)
-   * [JaiCapture](https://github.com/kujukuju/JaiCapture) - Library for capturing variables in compile time lambda closure function equivalents in jai.
    * [nanoid](https://github.com/cguess/nanoid-jai/tree/main) - A simple [NanoID](https://github.com/ai/nanoid) implementation.
    * [MetaThreadSafe](https://github.com/kujukuju/metathreadsafe) - A metaprogram plugin to verify safe thread access and help prevent multithreading issues.
    * [jai-modules](https://github.com/gudinoff/jai-modules) - Various modules: **Saturation** provides integer saturation arithmetic procedures: `add`, `sub`, `mul`, and `div`; **TUI** provides functionalities similar to the ncurses library; **UTF8** provides basic operations over UTF8 encoded strings.
@@ -117,6 +116,7 @@ Libraries and Modules written by the Jai Beta Community.
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
    * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
    * [Jai-OpenSimplex](https://github.com/shiMusa/Jai-OpenSimplex) - Jai port of the OpenSimplex algorithm.
+   * [Parallel Merge Sort](https://github.com/kujukuju/ParallelMergeSort) - Simple & efficient jai parallel merge sort.
 
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
