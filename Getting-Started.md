@@ -1218,10 +1218,6 @@ function :: () -> string {
 Variables are not the only piece of code that can be backticked "\`". You can also backtick return values and defer statements. You cannot backtick `continue`, `break`, or `remove` statements. Backticking return values means the macro returns from the outer scope. In this example, the backticked return from the macro return a string value from the outer `function`.
 ```
 function :: () -> string {
-  a := 0;
-  b := 100;
-  c := macro();
-  return "none";
 
   macro :: () -> int #expand {
     `defer print("Defer inside macro\n");
@@ -1230,6 +1226,11 @@ function :: () -> string {
     }
     return 1;
   }
+
+  a := 0;
+  b := 100;
+  c := macro();
+  return "none";
 }
 
 s := function();
