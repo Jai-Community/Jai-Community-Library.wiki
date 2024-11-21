@@ -525,13 +525,16 @@ myarray : [..]int;
 N :: 50;
 for 1..N array_add(*myarray, it);
 ```
-The above example works just fine, but involves 50 individual reallocations for no reason, since we already knew we were going to add 50 items. So it's better to do:
+The above example works just fine, but involves many additional allocations for no reason, since we already knew we were going to add 50 items. So it's better to do:
 ```
 myarray : [..]int;
 N :: 50;
 array_reserve(*myarray, N); // Reserve 50 items!
 for 1..N array_add(*myarray, it);
 ```
+
+This will only perform one allocation as opposed to guessing and adjusting every time `array_add` is called.
+
 Note that `array_reserve` wants the total number of items to reserve, not the number to additionally reserve. So you may want to use `myarray.count` or `myarray.allocated` to get the number of items currently in the array, or the number currently reserved in the array.
 Alternatively, you can write a small helper function as in [`NewResizableArray`](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets#resizable-array-with-initial-size).
 
