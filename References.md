@@ -1,5 +1,5 @@
 # Community Libraries
-Libraries and Modules written by the Jai Beta Community.
+Libraries, Modules, and Programs written by the Jai Beta Community.
 
 ### **GUI/UI**
    * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
