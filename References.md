@@ -41,6 +41,11 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [wsServer](https://github.com/kujukuju/wsServerJai) - Bindings for wsServer, a very simple not optimized websocket server.  
    * [enet-jai](https://github.com/rytc/enet-jai) - Native Jai port of the ENet Reliable UDP networking library.
    * [jai-s3](https://github.com/smari/jai-s3) - Bindings for [libs3](https://github.com/ceph/libs3).
+   * [yojimbo](https://github.com/dbechrd/jai-yojimbo) - Jai port of the [yojimbo](https://github.com/mas-bandwidth/yojimbo) network library for client/server games
+   * [jai-reliable](https://github.com/dbechrd/jai-reliable) - Reliable UDP Protocol
+   * [jai-netcode](https://github.com/dbechrd/jai-netcode) - UDP Connection Protocol
+   * [jai-serialize](https://github.com/dbechrd/jai-serialize) - Packet serialization
+   * [jai-ip-address](https://github.com/dbechrd/jai-ip-address) - Standalone IPv4/6 address parser with zero dependencies other than Jai's Basic module. Has much better error messages.
 
 ### **Databases**
    * [Postgresql](https://github.com/rluba/jai-postgres) - Postgres bindings.
@@ -143,6 +148,8 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
 
 ### **Other**
    * [Jai-Win32](https://github.com/ostef/Jai-Win32) - Win32 bindings for the Jai programming language (includes Direct3D12 related bindings)
+   * [Jai experiments](https://github.com/GufNZ/jai)
+   * [jai-assertive](https://github.com/dbechrd/jai-assertive) - Better asserts (can be used for unit testing, or to replace asserts in debug builds for better error messages).
 
 # Example code
  * [jaitro](https://github.com/kevinw/jaitro) - a libretro frontend.
