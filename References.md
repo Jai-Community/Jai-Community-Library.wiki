@@ -67,6 +67,9 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [QOI](https://github.com/mimhufford/jai-qoi) - QOI file reader.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
    * [XML](https://github.com/smari/jai-xml) - XML parser and DOM interface library.
+   * [TOML](https://github.com/sjorsdonkers/toml-jai) - A module for TOML v1.0.0 support.
+   * [FFmpeg](https://github.com/charlesastaylor/jai-ffmpeg) - FFmpeg bindings for jai and some examples decoding and play videos
+
 
 ### Compression
 
@@ -122,6 +125,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
    * [Jai-OpenSimplex](https://github.com/shiMusa/Jai-OpenSimplex) - Jai port of the OpenSimplex algorithm.
    * [Parallel Merge Sort](https://github.com/kujukuju/ParallelMergeSort) - Simple & efficient jai parallel merge sort.
+   * [Performance Monitoring Counters](https://github.com/charlesastaylor/Performance_Monitoring_Counters) - Jai module to enable collecting Performance-Monitoring Counters (PMCs) thread-safe, continuously on a running program
 
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
