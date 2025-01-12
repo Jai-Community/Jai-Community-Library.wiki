@@ -221,3 +221,6 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
  * [LLVM Documentation](https://llvm.org/doxygen/modules.html)
  * [Linear Algebra Done Right](https://linear.axler.net/)
  * [Memory Allocation Strategies](https://www.gingerbill.org/series/memory-allocation-strategies/)
+ * [A Digital Signal Processing Primer: With Applications to Digital Audio and Computer Music](https://www.amazon.com/Digital-Signal-Processing-Primer-Applications/dp/0805316841)
+ * [Hypercomplex Numbers: An Elementary Introduction to Algebras](https://www.amazon.com/Hypercomplex-Numbers-Elementary-Introduction-Algebras/dp/1461281911/ref=sr_1_1?crid=11CHIZ5HA8JEO&dib=eyJ2IjoiMSJ9.6pUWj-WUbLXp85E6brZlxw.UfXmZtPyqh60x4wV5D_NB7NuFM109Y0ILUVpYTsr9sI&dib_tag=se&keywords=hypercomplex+numbers+an+elementary+introduction+to+algebras&qid=1736674232&sprefix=hypercomplex+nu%2Caps%2C145&sr=8-1)
+
