@@ -24,6 +24,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
 ### **Audio**
    * [clap-jai](https://github.com/jatinchowdhury18/clap-jai) - CLAP [Audio plugin API](https://cleveraudio.org/) bindings for Jai
    * [clap-jai-plugin-base](https://github.com/jatinchowdhury18/clap-jai-plugin-base) - Framework for creating CLAP plugin, depends on clap-jai - [Example plugin](https://github.com/jatinchowdhury18/clap-jai-example-plugin).
+   * [Easing Collection in Jai](https://gist.github.com/xThuby/7bbbf0782ac52a08f05abab466ce469b) - A collection of very handy easing functions.
 
 ### **Cryptography**
    * [Crypto](https://github.com/smari/jai-crypto) - Cryptographic primitives library.
