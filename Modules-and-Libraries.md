@@ -469,30 +469,6 @@ acos :: (a: float) -> float;
 atan :: (a: float) -> float;
 ```
 
-
-## GLFW
-Here is basic setup code to open up a window in GLFW.
-```
-#import "glfw";
-#import "GL";
-
-main :: () {
-  if !glfwInit() then return;
-  defer glfwTerminate();
-
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
-  glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
-  window := glfwCreateWindow(640, 480, "GLFW Window", null, null);
-  if !window then return;
-  defer glfwDestroyWindow(window);
-
-  glfwMakeContextCurrent(window);
-  while !glfwWindowShouldClose(window) {
-    glfwSwapBuffers(window);
-    glfwPollEvents();
-  }
-}
-```
 ## SIMP
 
 SIMP is a simple rendering framework for programming simple 2D graphics. SIMP has a GL backend. Eventually, SIMP will have other backends.
