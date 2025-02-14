@@ -130,6 +130,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [Jai-OpenSimplex](https://github.com/shiMusa/Jai-OpenSimplex) - Jai port of the OpenSimplex algorithm.
    * [Parallel Merge Sort](https://github.com/kujukuju/ParallelMergeSort) - Simple & efficient jai parallel merge sort.
    * [Performance Monitoring Counters](https://github.com/charlesastaylor/Performance_Monitoring_Counters) - Jai module to enable collecting Performance-Monitoring Counters (PMCs) thread-safe, continuously on a running program
+   * [jdsp](https://github.com/mathaou/jdsp) - Jai Digital Signal Processing Utilities
 
 ### **Physics**
    * [JaiBox2D](https://github.com/kujukuju/JaiBox2D) - Bindings for Box2D.
