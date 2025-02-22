@@ -194,6 +194,29 @@ SIMD compiler intrinsics do not give as much control over the code as inline ass
 
 Jon does not believe there is any benefit to making intrinsics and hoping that the compiler might optimize the code. If you want your code to run faster, the programmer should be given explicit control over how that works. The only way to get good performance is to measure and test your own methods against reality.
 
+### What should be part of a Computer Science Curriculum
+
+Here is a list of useful and important deep computer science knowledge.
+
+* Time complexity of algorithms
+* The different programming paradigms (Functional, Declarative, Imperative Languages)
+* Recursion
+* Boolean Logic
+* Operating System Kernels, Filesystems
+* Data Structures (Binary Trees, Arrays, Hash Tables. etc.)
+* Sorting Algorithms
+* Floating Point Number Representation
+* Concurrency, what data races are and how to solve them
+* Databases
+* Discrete Math
+* Linear Algebra
+
+There should be much more serious programming practice embedded into the computer science curriculum. Industry requires building of giant complex software, and Computer Science courses do little to encourage students to practice.
+
+Things that are **NOT** useful
+* Grammars
+* Databases Relational Algebra
+
 ## Quotations and Interesting Excerpts
 
 This is a gathering of different quotations and excerpts from Jonathan Blow, as well as other peoples and materials which attempts to capture the essence of the kind of code philosophy Jai supports.
