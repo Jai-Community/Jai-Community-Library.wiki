@@ -213,9 +213,10 @@ Here is a list of useful and important deep computer science knowledge.
 
 There should be much more serious programming practice embedded into the computer science curriculum. Industry requires building of giant complex software, and Computer Science courses do little to encourage students to practice.
 
-Things that are **NOT** useful
+Things that are **NOT** useful because this is not deep knowledge
 * Grammars
 * Databases Relational Algebra
+* Particular knowledge of a trending library or framework
 
 ## Quotations and Interesting Excerpts
 
