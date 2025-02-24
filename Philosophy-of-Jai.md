@@ -352,6 +352,10 @@ No, to draw lines, just draw a rectangle. You want to be able to control line th
 
 Originally, relative pointers were in the language. However, relative pointers have been removed from the language. Relative pointers added a lot of complexity to the compiler, and there were too many drawbacks to having them built into the language. After a discussion about whether relative pointers were useful for Jai Beta members, they have been removed. Jai Beta members were not using relative pointers for serious important work.
 
+### What will Jai do regarding concurrency?
+
+Jon does not have much multi-thread experience, and he does not know how to deal with that situation. Concurrency is a complicated problem, and many high level languages deal with solving low hanging fruit rather than dealing with real, tough concurrency problems.
+
 ### Will 32-bit programs be supported in Jai?
 No. 32-bit programs will add significant complexity to the compiler, and supporting only 64-bit programs keeps the language massively simple.
 
