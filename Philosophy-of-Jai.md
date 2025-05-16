@@ -310,7 +310,7 @@ Infix function calls were never used except in very few places (e.g. `c := a 'do
 
 ### Are there any plans on marking variables as volatile, like in C?
 
-No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through compiler directive feature(s).
+No, the `volatile` keyword does not mean anything consistent in C. It is sketchy to solve a problem by marking a variable as volatile. These problems are probably best solved through compiler directive feature(s). Programmers think it does something, but it doesn't do what they think. Jon is taking an open attitude toward discovering what are the simplest constraints required to practically do threading stuff.
 
 ### How do I do `x >= 'a'`, like in C?
 
