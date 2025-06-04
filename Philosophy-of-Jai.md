@@ -391,6 +391,7 @@ A list of future goals of the compiler
 * making inline assembly better. there are overhead instructions in `#asm` blocks, and those overhead instructions negate the purpose of doing inline assembly.
 * making it more of an optimizing compiler
 * more program visualization
+* externalizing the assembler so that the assembler can support multiple platforms, not just x64.
 
 ## Temperance
 
