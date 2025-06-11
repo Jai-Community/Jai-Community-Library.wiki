@@ -346,3 +346,5 @@ function :: (array: [$N] int) {
 [Demo: LLVM Back-End, Speed Overview (part 1)](https://www.youtube.com/watch?v=HLk4eiGUic8)
 * There is no C backend anymore. There is a x64 backend, however.
 
+[Arguments and Return Values](https://www.youtube.com/watch?v=CttIYXCUeVY)
+* The `#must` directive has been removed from the language.
