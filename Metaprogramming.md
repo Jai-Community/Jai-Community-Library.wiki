@@ -57,9 +57,7 @@ bubble_sort :: (arr: [] $T, compare_code: Code) #expand {
       a := arr[i-1];
       b := arr[i];
       if !(#insert,scope() compare_code) {
-        t := arr[i];
-        arr[i] = arr[i-1];
-        arr[i-1] = t;
+        arr[i], arr[j] = arr[j], arr[i];
       }
     }
   }
