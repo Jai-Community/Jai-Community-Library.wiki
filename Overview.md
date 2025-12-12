@@ -3,8 +3,8 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### History
 * Jonathan Blow is the author of this project
 * Jonathan Blow started this compiler project in 2014 as a C++ replacement for game development
-* Jonathan Blow is creating a 3D `Sokoban` commercial video game (still in development) to test the Jai Compiler
-* `Sokoban` is a 3D game around 250,000 lines of Jai code
+* Jonathan Blow is creating a 3D commercial video game named **Order of the Sinking Star** to test the Jai Compiler
+* **Order of the Sinking Star** is a 3D puzzle game around 250,000 lines of Jai code with 1000+ puzzle levels
 * The closed beta started around January 2020
 * During the 1st year, the beta grew to over 100 members
 * During the 3rd year, the beta is over 500 members
