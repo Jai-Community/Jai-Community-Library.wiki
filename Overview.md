@@ -330,6 +330,15 @@ function :: (array: [$N] int) {
 ```
 * Array literals have been changed. Now the syntax is: `int.[1,2,3,4,5,6]`.
 
+* The `#place` directive has been removed from the language. Now there is the `#overlay` directive syntax used like this:
+```
+Object :: struct {
+    x: int;
+    #overlay (x) y: int;
+}
+```
+
+
 [Constructors, Destructors](https://www.youtube.com/watch?v=8C6zuDDGU2w)
 * Constructors and Destructors have been removed from the language
 
