@@ -276,7 +276,9 @@ Much of what is considered "object oriented" (C++, Java, etc.) is a terrible imp
 
 People do not consider the complexity costs of implementing something in a compiler, so compilers become increasingly complex nightmares because of it. Removing the bad ideas that cause tons of problems is good for making a clean language/compiler design.
 
+> "I actually err much more on the side of complexity in the core semantics than most language designers do, because in cases where this buys real ergonomic benefit for the programmer, I value that benefit at a very high rate." - Jonathan Blow
 
+The compiler will be more complex and the language design will be more complex to make the life of the programmer easier. Complexity in the compiler to achieve simplicity and ease of use for the user is the goal.
 
 ## Questions and Answers
 
