@@ -95,7 +95,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
    * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
    * [JaiBoy](https://github.com/Sl3dge78/JaiBoy) - A GameBoy Emulator in Jai   
-   * [3ds-hello-jai](https://github.com/TheGag96/3ds-hello-jai) - An example Jai program for the Nintendo 3DS!  
+   * [3ds-hello-jai](https://github.com/TheGag96/3ds-hello-jai) - An example Jai program for the Nintendo 3DS (archived)!
    * [Playdate](https://github.com/rezich/Playdate) - Playdate handheld bindings for Jai
    * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
    * [clipman](https://github.com/farzher/clipman) - A Clipboard manager for Windows, alternative to Ditto.
