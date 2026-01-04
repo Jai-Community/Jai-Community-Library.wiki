@@ -2,25 +2,21 @@
 Libraries, Modules, and Programs written by the Jai Beta Community.
 
 ### **GUI/UI**
-   * [ImGUI](https://github.com/kevinw/jai-imgui/) - IMGUI bindings for Jai.
+   * [ImGUI](https://github.com/overlord-systems/jai-imgui/tree/prod) - IMGUI bindings for Jai.
    * [XCB](https://github.com/Breush/lava-jai-bindings/tree/master/Xcb) - XCB bindings for linux windowing.
 
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
    * [JaiGLFW](https://github.com/kujukuju/JaiGLFW) - Original GLFW port before removal with a few added bindings.
-   * [Raylib-Jai](https://github.com/shiMusa/Raylib-Jai) - auto-generated bindings for Raylib 4
-   * [jai_raylib_module](https://git.koikoder.com/shared/jai_raylib_module) - Generate a Raylib module for Jai.
-   * [Raylib-Jai examples](https://github.com/kujukuju/raylib-jai) - with direct Jai ports of 
-                 the [raylib examples](https://www.raylib.com/examples.html).
    * [Sokol](https://github.com/judah-caruso/jai-sokol) - Bindings for Sokol.
    * [Vulkan](https://github.com/osor-io/Vulkan) - Vulkan tooling for Jai.
    * [OpenXR](https://github.com/Breush/lava-jai-bindings/tree/master/OpenXr) - OpenXR API for VR and AR.
    * [ShaderC](https://github.com/Breush/lava-jai-bindings/tree/master/Shaderc) - To compile GLSL shaders into SPIR-V at runtime.
    * [Jai-Shader-Transpiler](https://github.com/PixelRifts/Jai-Shader-Transpiler) - Jai metaprogram for converting Jai functions to GLSL shaders.
+   * [Raylib-Jai](https://github.com/ahmedqarmout2/raylib-jai) - Bindings for Raylib version 5.5
    * [KodaJai](https://github.com/kujukuju/KodaJai) - Graphics library.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
    * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx-rs/wgpu-native).
-   * [Raylib Jai Universal](https://github.com/CyanMARgh/raylib-jai-universal) - Universal Raylib port for jai
    * [Easing Collection in Jai](https://gist.github.com/xThuby/7bbbf0782ac52a08f05abab466ce469b) - A collection of very handy easing functions.
 
 ### **Audio**
@@ -98,7 +94,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [Symbols](https://github.com/shiMusa/Symbols) - A load macro that allows the use of non-ascii characters in `.jai` code files
    * [stb/truetype](https://github.com/Breush/lava-jai-bindings/tree/master/StbTrueType) - To load fonts.
    * [Arithmetic Coding](https://github.com/mcourteaux/jai-arithmetic-coding) - An arithmetic coder (encoding and decoding) with custom frequency tables.  
-   * [JaiBoy](https://github.com/Sl3dge78/) - A GameBoy Emulator in Jai   
+   * [JaiBoy](https://github.com/Sl3dge78/JaiBoy) - A GameBoy Emulator in Jai   
    * [3ds-hello-jai](https://github.com/TheGag96/3ds-hello-jai) - An example Jai program for the Nintendo 3DS!  
    * [Playdate](https://github.com/rezich/Playdate) - Playdate handheld bindings for Jai
    * [Jai Bunnymark - D3D11](https://github.com/farzher/Bunnymark-Jai-D3D11) - Just checking how fast computers can go  
