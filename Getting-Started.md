@@ -1167,7 +1167,7 @@ print("a=(%,%)\n", a.M, a.N); //prints out "a=(10,2)".
 ```
 ### Deferred calls
 
-Jai allows you to defer some execution until just before a function returns. For this, you use the `defer` keyword. Simply put it before a function call to make it execute right at the end of the scope. Defer statements in loops are executed at the end of the loop, not the end of the function. (This is different from what you may be used to in Go).
+Jai allows you to defer some execution of a piece of code until the end of a scope. Put a `defer` keyword before a block of code to make it execute right at the end of the scope. Defer statements in loops are executed at the end of the code scope, not the end of the function. This is significantly different from other languages such as Go where `defer` executes at the end of a function.
 
 ```
 print("1, ");
