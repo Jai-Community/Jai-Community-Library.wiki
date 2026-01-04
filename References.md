@@ -140,7 +140,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [MNIST in Jai](https://github.com/danieltan1517/mnist_in_jai) - Neural Networks in Jai to detect MNIST handwritten digits.
 
 ### **Operating Systems**
-   * [theos](https://github.com/dlandahl/theos) - The Operating System. An Operating System written in Jai
+   * [theos](https://github.com/dlandahl/theos-2) - The Operating System. An Operating System written in Jai
 
 ### **Scientific**
    * [Jai-Scientific-Units](https://github.com/shiMusa/Jai-Scientific-Units) - Use numbers with units!
