@@ -1033,8 +1033,20 @@ if success == true {
   }
 }
 ```
+### Assembly Grammar Syntax Notes
+There must be a semicolon after every assembly instruction. Putting `//` or `/* */` in an assembly block denotes a comment.
 
+```
+  #asm {
+    /*
+    This is a multi-line comment.
+    The quick brown fox jumped over
+    the lazy dog.
+    */
 
+    mov var, 100; // This is a comment.
+  }
+```
 
 ### Register Allocation
 In inline assembly, the compiler implements register allocation to replace variables with registers, allowing you to use variable names to convey data flow the same way as in high level code. The register allocator takes lifetimes into account. Register management is turned into a working set size problem rather than an annoying book-keeping one. There is no automatic spilling of registers, meaning if you ever exceed the maximum number of alive registers, you will get an error from the compiler.
