@@ -571,56 +571,6 @@ object.z = 3;
 do_something(*object);
 ```
 
-## Recover parent type of inner type
-
-```
-#import "Basic";
-
-cast_with_offset :: ($PARENT_TYPE : Type, s : *$INNER_TYPE) -> *PARENT_TYPE 
-    #modify {
-        offset_in_bytes := get_offset(cast(*Type_Info_Struct)PARENT_TYPE, cast(*Type_Info)INNER_TYPE);
-        if (cast(*Type_Info)PARENT_TYPE).type != .STRUCT || offset_in_bytes < 0 {
-            return false;
-        }
-        return true;
-    }
-{
-    offset_in_bytes := #run get_offset(cast(*Type_Info_Struct)PARENT_TYPE, cast(*Type_Info)INNER_TYPE);
-    return cast(*PARENT_TYPE)(cast(*u8)s-offset_in_bytes);
-}
-
-#scope_file
-
-get_offset :: (struct_ti : *Type_Info_Struct, child_type : *Type_Info) -> s64 {
-    for member : struct_ti.members {
-        if member.type == child_type && (member.flags & .USING) {
-            return member.offset_in_bytes;
-        }
-    }
-    return -1;
-}
-
-A :: struct {
-    a_value : s64 = 10;
-}
-
-B :: struct {
-    b_value : s64 = 20;
-    using a : A;
-}
-
-#scope_export
-
-main ::() {
-    b := New(B);
-    a := *b.a;
-
-    b_cast : *B = cast_with_offset(B, a);
-
-    print("b: %, %\nb_cast: %, %\n", b, <<b, b_cast, <<b_cast);
-}
-```
-
 ### Macro: Cast to derived function overload
 
 The `specialize` macro allows to automatically cast the pointer of a "general" struct to the specialized versions at runtime and call their overloaded functions, see the example below:
