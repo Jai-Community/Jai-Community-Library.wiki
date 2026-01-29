@@ -107,7 +107,7 @@ Here is an example of using `operator *=`.
 ```
 operator *= :: (obj: *Obj, scalar: int) {
   for *a : obj.array {
-    <<a *= scalar;
+    a.* *= scalar;
   }
 }
 
