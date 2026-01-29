@@ -359,10 +359,9 @@ b : *int;     // Here's a pointer to a integer.
 
 b = *a; // Point b at a.
 print("Value of a is %, address of a is %\n", a, *a);
-print("Value of b is %, but b points at address %\n", <<b, b);
 print("Value of b is %, but b points at address %\n", b.*, b);
 ```
-As you can see there, we use unary `*` to get the address of a variable, and unary `<<` to dereference a pointer. The `.*` can also be used to dereference a pointer.
+As you can see there, we use unary `*` to get the address of a variable. The `.*` can also be used to dereference a pointer.
 
 ### Pointer Arithmetic
 A pointer is a data address, which is a numeric value. You can perform arithmetic operations such as `+`, `-`, `*`, and `/` on a pointer just as you can on a numeric value. You can check pointers for equality using `==`, `!=`, `<`, `<=`, `>`, and `>=`.
@@ -386,7 +385,7 @@ a: int = 3;
 b: *int = *a;
 c: **int = *b;
 d: ***int = *c;
-print("%\n", << << << d); // prints out the value of a, which is 3
+print("%\n", d.*.*.*); // prints out the value of a, which is 3
 ```
 
 ### Function Pointers
@@ -809,8 +808,8 @@ To iterate an array by pointer, add a `*` in front of the `for` loop. Because yo
 ```
 array := int.[1, 2, 3, 4, 5];
 for * ele : array {
-  val := <<ele;
-  <<ele = val * val; // take all the values in an array and square the elements
+  val := ele.*;
+  ele.* = val * val; // take all the values in an array and square the elements
 }
 ```
 
@@ -1614,7 +1613,7 @@ add_a_char :: (array: [] string) {
   character := "0";
   for *identifier: array {
     // str = str + "0"
-    <<identifier = join(<<identifier, character);
+    identifier.* = join(identifier.*, character);
   }
 }
 
