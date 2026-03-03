@@ -975,7 +975,7 @@ This function looks up a given key and returns a pointer to the corresponding va
 
 You can iterate through a given hash table straightforwardly:
 ```
-for key, value: table {
+for value, key: table {
    // go through all hash table elements.
 }
 ```
