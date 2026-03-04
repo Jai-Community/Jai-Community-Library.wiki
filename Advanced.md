@@ -15,6 +15,8 @@ function :: () -> void {
 ```
 `void` can also be used as a polymorphic type in e.g. `f :: ($T: Type) -> T { x: T; return x; }` as `T`: `f(void)`
 
+Note that there is a difference between a function `f :: () -> void { ... }` and a procedure `f :: () { ... }`. Returning `void` is an explicit, if zero-byte, return, while the latter simply does not return anything.
+
 ### void as a struct member
 `void` can be used as struct members. This allows you to put notes on struct members that do not take up space, or serve as markers for a `#overlay` directive.
 
