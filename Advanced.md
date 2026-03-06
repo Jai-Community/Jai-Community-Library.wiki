@@ -774,8 +774,6 @@ f(3);
 
 `#module_parameters` specifies the variable as a module parameter.
 
-`#must` requires the caller to get the particular return value of the called function. Used primarily for malloc or opening file handles.
-
 `#no_abc` means that in this function, do not do array bounds checking
 
 `#no_aoc` means no arithmetic overflow check. This can be used in the same places as array bounds checking.
