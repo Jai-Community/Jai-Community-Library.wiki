@@ -909,7 +909,7 @@ function :: (arg1: int, arg2: int, arg3: int) -> ret1: int, ret2: int {
 ret1, ret2 := function(arg1=1, arg2=2, arg3=3);
 ```
 
-You can ignore some or all of the return values of a function with multiple return values, unless the return value is tagged with a `#must` directive. You can only get the return values in the order that you return the values, meaning in order to get the second returned value, you need to get the first value.
+You can ignore some or all of the return values of a function with multiple return values. You can only get the return values in the order that you return the values, meaning in order to get the second returned value, you need to get the first value.
 
 ```
 function :: () -> int, int, int {
@@ -1008,14 +1008,6 @@ function(1);    // prints "function overload 1"
 function(1, 2); // prints "function overload 2"
 ```
 In this example, the first overloaded function is called, printing out "function overload 1", then the second overloaded function is called, printing out "function overload 2".
-
-### `#must` directive
-You can tag a return value with a `#must` directive to require the caller of the function to receive the return values of the function.
-```
-funct :: (x: int) -> int #must {
-
-}
-```
 
 ### Default Arguments
 Just like C++, Jai functions can have default arguments. A default argument is a value provided in a function that is automatically assigned by the compiler if the caller of the function doesn’t provide a value.
