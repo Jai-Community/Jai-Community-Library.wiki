@@ -798,7 +798,7 @@ for a: arr {
 ### Reverse `for` loop
 To do a for loop in reverse, add a `<` in front of the `for` loop. The `for` loop will start at the beginning number and countdown to the ending number. In this example, the `for` loop will iterate from 5 down to 0 _inclusive_.
 ```
-for < i: 5..0 { // This for loop prints out 5 4 3 2 1 0 in that order
+for < i: 0..5 { // This for loop prints out 5 4 3 2 1 0 in that order
   print("%\n", i); 
 }
 ```
