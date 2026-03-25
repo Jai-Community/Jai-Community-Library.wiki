@@ -85,7 +85,6 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * No garbage collection
 * No coroutines (e.g. no Go-style channels)
 * No package managers
-* No sum types/tagged unions (this functionality can be covered by parameterized structs and unions)
 * No reference types
 * No array programming
 * No UFCS (Uniform Function Call Syntax, dot calls, object member function)
@@ -279,9 +278,6 @@ Functional programming languages have the powerful ability to curry arbitrary fu
 ## Differences
 ### Linked Lists
 In Functional Programming Languages, linked lists are the fundamental data structure. In Jai, arrays and looping over arrays is the most part of Jai. Linked lists are defined as a struct.
-
-### Algebraic Data Types
-Functional Programming Languages have algebraic data types and tagged unions built into the language. This feature is not supported by the compiler. One can simulate such functionality by using `unions`, `structs`, and `#place` directives.
 
 ### Pattern Matching
 Functional Programming Languages use pattern matching to pattern match statements to the correct control flow. This feature is not be in Jai. Jai is based on traditional imperative structured programming languages with while loops, if statements, and for loops. The closest thing to pattern matching would be `if case` statements.
