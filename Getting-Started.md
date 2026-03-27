@@ -1364,6 +1364,10 @@ z := 3.0;
 vec3 := Vec3.{x=x, y=y, z=z};
 ```
 
+Please see the following links for concrete examples on structs and operations on structs: 
+* [Encyclopedia of Jai Examples - Linked List and Binary Trees](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Linked-Lists-and-Binary-Trees)
+* [Encyclopedia of Jai Examples - Graph Algorithms](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Graph-Algorithms)
+
 ## Unions
 Unions are a data type that can only hold one of its non-static fields at a time. Unions have the same exactly functionality like in the C programming language.
 ```
