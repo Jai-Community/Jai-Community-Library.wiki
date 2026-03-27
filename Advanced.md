@@ -117,6 +117,8 @@ o : Obj;
 o *= 100;
 ```
 
+To see an extended set of operator overloading example, please see [Encyclopedia of Jai Examples - Using Operator Overloading for Math](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Using-Operator-Overloading-for-Math)
+
 ### Operators that you can NOT overload
 `operator =` can **not** be overloaded. Although you can overload `+=`, `-=`, `*=`, etc., you cannot overload `operator =`. Overloading `operator =` can cause a lot of confusion in which one may think one is just assigning a variable, but is accidentally calling `operator =`, causing a massive slowdown in the code.
 
@@ -212,6 +214,8 @@ The `Helper` struct can be used anywhere to define the type of a variable, e.g. 
 x : Helper(A,B).T;
 ```
 
+To see more examples of polymorphic algorithms, see [Encyclopedia of Jai - Polymorphic Algorithms](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Algorithms)
+
 ### Structs
 
 Similar to function, polymorphic structs are also possible! In this case, you need to introduce the polymorphic type `$T` after the `struct` keyword for compile-time constants:
@@ -276,6 +280,8 @@ bar_fun :: (b: Bar($T)) -> int {
   return 42;
 }
 ```
+
+To see more examples of polymorphic data structures, visit [Encyclopedia of Jai Examples - Polymorphic Data Structures](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Data-Structures).
 
 ### Arrays
 
@@ -355,6 +361,8 @@ function3 :: (table: $T, key: T.K, value: T.V) {
 
 ```
 All the following ways are correct ways to write functions with parameterized structs. `function1` is slightly more verbose and utilizes pattern matching to specify the type, while `function2` is less verbose but still specifies that the `$T` must be a Hash_Table. `function3` is the most generic, least verbose, but loses a lot of useful type information. Use whatever way fits ones own programming style.
+
+To see more examples of polymorphic data structures, visit [Encyclopedia of Jai Examples - Polymorphic Data Structures](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Polymorphic-Data-Structures).
 
 ### Implicit Polymorphism
 
@@ -1320,6 +1328,9 @@ print("%\n", a);
 ```
 
 Only 128-bit `xmm` registers are supported. Due to LLVM complexity issues, `ymm` registers (256-bit SIMD registers) and `zmm` registers (512-bit SIMD registers) are NOT supported.
+
+To see more concrete assembly language examples, visit [Encyclopedia of Jai Examples - Assembly Language Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki/Assembly-Language-Examples)
+
 
 ## `#bytes` and adding binary data to your program
 
