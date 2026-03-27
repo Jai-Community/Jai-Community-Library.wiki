@@ -192,77 +192,71 @@ This keyword is NOT inside the Jai Programming Language. Volatile is a confusing
 ---
 # Rust
 ## Similarities
-Jai and Rust are both statically typed, compiled languages with no garbage collection. Both are designed for performance critical applications, although Rust is not often used for designing games.
+Jai and Rust are both statically typed, compiled languages with no garbage collection. Both are designed for performance-critical applications, although Rust is not commonly used for game development.
 
-Both support generic programming, Jai does so with parameterized structs and Rust has generics.
+Both support generic programming: Jai does so with parameterized structs, and Rust has generics.
 
-Both support structs and enums in the same exact way.
+Both support structs in the same way.
 
 Both support operator overloading.
 
-Both support hygienic Lisp-like macros that execute at compile time and metaprogramming.
+Both support hygienic Lisp-like macros that execute at compile time, enabling metaprogramming.
 
-Both do not use exceptions.
+Neither language uses exceptions for error handling.
 
 ## Differences
 ### Mutable Variables
-Rust strongly encourages people to define variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `let x: i32 = 42` is constant by default, and you need to declare the variable `let mut x: i32 = 42;` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
+Rust variables are immutable by default. A variable declared as `let x: i32 = 42;` cannot be modified; you must explicitly opt into mutability with `let mut x: i32 = 42;`. Jai distinguishes between runtime mutable variables via `x : int = 42;` and compile-time constants via `x : int : 42;`. In general, variables in Jai are mutable by default.
 
 ### Borrow Checker
-Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Arena allocation, as done in many games, is terrible for the borrow checker. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
+Rust is a "big idea" language built around a static compile-time ownership and borrowing system. The borrow checker attempts to eliminate entire classes of memory-related bugs at compile time. While valuable in some domains, this system creates significant friction with the allocation patterns common in game development, such as arena allocation and temporary storage. These patterns tend to work poorly with the borrow checker's ownership rules.
 
-Because the Rust compiler uses static compile-time formal verification to prevent all memory-related bugs, compile times are massively slowed down because static analysis of pointer lifetimes can get incredibly complex. Extremely slow compile times goes against the Jai philosophy. The goal of Jai is to have incredibly fast compile times, e.g. 1,000,000 lines of code in 1 second.
-
-Jon appreciates the work of the Rust Programming Language, but believes the tool leads to too much friction. When building an extremely complex project and attempting to meet a stressful deadline, dealing with such a high friction tool might make it impossible to get the product done on time. Jon hopes to address concerns about memory management, but in ways that require much less friction.
+Because the borrow checker performs deep static analysis of pointer lifetimes, it also contributes to Rust's famously slow compile times. This runs counter to Jai's philosophy, which targets compiling one million lines of code per second. Jai does not have a built-in borrow checker. However, its metaprogramming features allow one to build arbitrary custom code analysis tools suited to whatever problem is at hand.
 
 ### References
 Rust has a concept of references carried over from C++. Jai does not have a references feature.
 
 ### Incremental Rebuilds
-Rust depends heavily on incremental rebuilds to deliver fast compile time performance. Jai has no incremental rebuilds whatsoever. Jai will always build everything fresh and from scratch.
+Rust supports incremental compilation to help manage its compile times, which are primarily driven by the cost of borrow checking and monomorphization. Jai performs full fresh rebuilds every time and has no incremental compilation step. The philosophy here is that the compiler itself should simply be fast enough that incremental builds are unnecessary.
 
 ### Unsafe
-Rust allows programmers to deliberately turn off some safety features to temporarily bend the rules in order to do what you want. To deliberately turn off some safety features, you need to mark up and liter the code with `unsafe` blocks. This method can be terrible when producing software such as video games, in which you may need to mark up large amounts of your program as unsafe and throw out a large portion of Rust safety features. Jai does not have this feature, since Jai encourages context-based allocation and temporary storage.
-
-In order to read and write to global variables, Rust requires you to wrap that code in an `unsafe` block. Video games often use truckloads of global variables in gameplay code, and regularly access global state in higher levels of the program. Because there is tons of video game gameplay code that regularly accesses global state, if a video game was programmed in Rust, it will end up with everything wrapped in an `unsafe` block. This essentially throws out all of the nice borrow checking safety features of Rust, and therefore makes Rust inappropriate for game development.
+Rust allows programmers to deliberately suspend certain safety guarantees using `unsafe` blocks, which is sometimes necessary for low-level work. In game development especially, large portions of a codebase may require `unsafe` — for example, any code that reads or writes to global mutable state must be wrapped in `unsafe`. When a significant portion of a codebase is marked `unsafe`, much of the benefit of Rust's safety model is lost. Jai addresses low-level concerns through its context-based allocation system and explicit memory management rather than through safety annotations.
 
 ### Pointers
-Rust allows raw pointers, but only in unsafe blocks or only when using smart pointers or reference counted pointers. Jai follows the C pointer model which allows pointers all the time.
+Rust permits raw pointers only inside `unsafe` blocks, or through smart pointer and reference-counted types. Jai follows the C pointer model, allowing raw pointers freely throughout the program.
 
 ### Package Manager
 Cargo is the package manager for Rust. Jai does not have a package manager.
 
 ### Iterators vs For Expansion Macros
-Rust implements [iterators](https://doc.rust-lang.org/stable/rust-by-example/trait/iter.html) using traits. When iterating through a collection, you need to implement a set of traits to make it work. Jai takes a completely different approach to iteration. There are no iterators whatsoever. Instead, just write a `for_expansion` macro that defines exactly what the loop looks like.
-
-### Algebraic Data Types
-Rust has an algebraic data type system. Jai does not have any such feature. You can build this type of feature in userspace using `unions`, but this is not built into the compiler.
+Rust implements [iterators](https://doc.rust-lang.org/stable/rust-by-example/trait/iter.html) through a trait system. To make a custom type iterable, you implement a set of traits including `Iterator`. Jai takes a different approach entirely: there are no iterator traits. Instead, you write a `for_expansion` macro that defines exactly how the loop body behaves for your data structure, which is simpler and more direct.
 
 ### Error Handling
-Rust uses `Option` and `Result` types to annotate the program so by reading a function signature, you can infer what it does just by reading the function signature. Jai does not and will not support these features at the compiler level. These items can be built in userspace quite easily, but they will not be supported at the compiler level. Error handling can be achieved through multiple return values.
+Rust uses `Option` and `Result` types to make fallibility explicit in function signatures, allowing callers to see at a glance whether a function can fail. Jai does not support these types at the compiler level, though they can be built in user code. Error handling in Jai is typically done through multiple return values.
 
 ### Metaprogramming
-Rust metaprogramming is much more powerful and easier to use than C/C++ metaprogramming, implementing hygienic macros that allow users to do any arbitrary compile time execution including creating their own programming language within Rust. Rust metaprogramming is a great step towards making metaprogramming much less scary and much more manageable, and macros act more like Lisp macros. However, the macros of Rust manipulates an obfuscated context free grammar of the language. It can be unintuitive and difficult for beginners and veterans to build exactly what you want. Metaprogramming, although much cleaner than C, still is considered a scary thing.
+Rust's macro system is significantly more structured than C's, using token-stream manipulation rather than raw text substitution. Rust macros can be powerful, but procedural macros in particular are widely considered complex and difficult to write correctly.
 
-In Jai, code can be represented as a type `string`, and then code can be inserted at compile time using `#insert code_string;`. Functions can be created at compile time through string manipulation routines, and then inserted as code. In Jai, macros are syntactically indistinguishable from regular functions. In Jai, metaprogramming has much easier syntax compared to Rust.
+In Jai, metaprogramming is designed to feel like ordinary programming. Code can be represented and manipulated as strings, then inserted at compile time with `#insert`. Functions can be generated through string manipulation routines. Macros are syntactically indistinguishable from regular function calls. The intention is that metaprogramming in Jai should not feel like a separate, intimidating system — it should feel like writing normal code that happens to run at compile time.
 
-Rust metaprogramming allows arbitrary syntax tree rewrites, to the extent that someone can embed their own programming language within Rust. Jai will not have such a feature because the out of order compilation model heavily conflicts with that kind of design.
+One area where Rust's macro system goes further is arbitrary syntax: procedural macros can process token streams flexibly enough that developers have embedded small domain-specific languages inside Rust. Jai's out-of-order compilation model makes this kind of arbitrary syntax extension incompatible with its design, so Jai does not support it.
 
 ---
 # Go
 ## Similarities
 Both Jai and Go are statically typed, compiled languages. Both do full rebuilds with no incremental compilation.
 
-Both languages have a `defer` keyword that defers execution of a piece of code until the end of a scope.
+Both languages have a `defer` keyword. However, there is an important difference in behavior: in Go, a deferred statement executes at the end of the enclosing function, whereas in Jai it executes at the end of the enclosing block. This means Jai's defer inside a loop fires at the end of each loop iteration, not at the end of the function containing the loop.
+
 ## Differences
 ### Garbage Collection
-Unlike Go, Jai does not have garbage collection. However, Jai takes a context-based allocation scheme in which the memory allocator is implicitly passed to all functions (unless otherwise specified with `#c_call`). The context can be overloaded with a custom allocator, and shifts the burden of memory management away from ambiguity towards being coordinated between the compiler and the user.
+Go uses a garbage collector to manage memory automatically. Jai does not. Instead, Jai uses a context-based allocation scheme in which the memory allocator is implicitly threaded through all function calls. The allocator stored in the context can be swapped out for a custom implementation, giving the programmer direct control over allocation strategy without requiring it to be passed explicitly to every function.
 
 ### Coroutines (Go Channels)
-Jai does not and will not support coroutines. These concurrency structures deal with trivial concurrency problems, but do not help in more complex situations. 
+Go's concurrency model is built around goroutines and channels, which are well-suited to certain classes of problems such as networked services. Jai does not and will not support coroutines or Go-style channels. Jon's view is that these constructs address relatively simple concurrency scenarios while doing little to help with the harder problems that arise in areas like game engine development, where fine-grained control over memory layout and thread synchronization matters most.
 
 ### Panic
-While Go supports exception handling through panic, Jai does not have exception handling at all.
+Go provides a `panic` and `recover` mechanism for handling unexpected runtime errors, which functions similarly to exceptions in other languages. Jai has no equivalent — there is no exception or panic system of any kind.
 
 ---
 
