@@ -175,7 +175,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
 
 # Other Guides and Documentation
  * [Jonathan Blow's language playlist on YouTube](https://www.youtube.com/watch?v=TH9VCN6UkyQ&list=PLmV5I2fxaiCKfxMBrNsU1kgKJXD3PkyxO&ab_channel=JonathanBlow)
- * [Jai Community - A Place to Learn about Jai Programming Language](https://jai.community/)
+ * [Encyclopedia of Jai Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples)
  * [The Way to Jai - A gradual guide to discover and learn the Jai programming language](https://github.com/Ivo-Balbaert/The_Way_to_Jai)
  * [Joy of Programming in Jai YouTube Series - Nuno Afonso](https://www.youtube.com/watch?v=i1vbvikDiI8&list=PLhEuCycbde-vyFoSBJbdKjw-AVTdQRE5g)
  * [Jai on Reddit](https://www.reddit.com/r/Jai/) 
