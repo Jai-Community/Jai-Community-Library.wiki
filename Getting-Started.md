@@ -2,6 +2,8 @@
 
 This is a guide to help you get started with Jai. It assumes that you've done at least some programming before, and will often state the differences between Jai and languages such as C or C++. This section covers basic things such as variables, types, flow control, and looping. More advanced topics such as polymorphism, inline assembly, and context are covered under the advanced section.
 
+If you prefer to learn by example as opposed to reading theoretical definitions consider: [Encyclopedia of Jai Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples/wiki)
+
 ## Running Jai
 
 1. Download and extract the Jai compiler to a custom directory.
