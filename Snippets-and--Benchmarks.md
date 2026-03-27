@@ -4,6 +4,8 @@ This is a miscellaneous collection of code-examples and snippets that might be u
 
 Benchmarks are code examples created by the Jai Community to stress test the Jai Compiler in terms of code generation quality. If a Jai Beta Community member feels their Jai Programming Language Project is a good stress test of the language, feel free to put up a benchmark of language. Benchmarks generally give a summary of the program, how the code generation is measured, and description of the program.
 
+To see a much more comprehensive collection of Jai examples, see [The Encyclopedia of Jai Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples).
+
 ## Functions / Macros
 
 ### Swap
