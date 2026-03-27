@@ -3,12 +3,12 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 ### History
 * Jonathan Blow is the author of this project
 * Jonathan Blow started this compiler project in 2014 as a C++ replacement for game development
-* Jonathan Blow is creating a 3D commercial video game named [Order of the Sinking Star](https://www.orderofthesinkingstar.com/en/) to test the Jai Compiler
+* Jonathan Blow is developing a 3D commercial Sokoban video game named [Order of the Sinking Star](https://www.orderofthesinkingstar.com/en/) to test the Jai Compiler
 * [Order of the Sinking Star](https://www.orderofthesinkingstar.com/en/) is a 3D puzzle game around 250,000 lines of Jai code with 1000+ puzzle levels
 * The closed beta started around January 2020
 * During the 1st year, the beta grew to over 100 members
 * During the 3rd year, the beta is over 500 members
-* The compiler was around 10,000 lines of code in the initial stages of 2014
+* The compiler was around 10,000 lines of code in its initial form in 2014
 * The compiler expanded to around 50,000 lines of code after adding the LLVM backend, macros, operator overloading, multiple return values, unions, etc.
 * The compiler jumped to around 75,000 lines of code after adding inline assembly support
 
@@ -19,19 +19,18 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 
 ### Current State
 * Possible language syntax rewrite in the future
-* Most of language features nailed down, adding minor improvements
+* Most language features are nailed down, adding minor improvements
 * Focused on language semantics, code optimization not implemented yet
-* Language will be ready when Jonathan Blow releases Sokoban
 
 ### Performance
 * The goal is to compile 1M lines of code in <1s (from scratch, without delta builds).
-* Official compilation speed of the compiler is 250,000 lines of code per second using the x64 backend, according to the CHANGELOG of beta 0.0.045 (using Sokoban as a benchmark)
-* Optimized Code generated is just as fast as C. Code that does arithmetic on scalar values is just as fast as C code. However, SIMD operations must be hand optimized rather than relying on the compiler to do magic SIMD intrinsics for you (see [Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#benchmarks) for more info).
+* According to the CHANGELOG of beta 0.0.045, the official compilation speed is 250,000 lines per second using the x64 backend, measured using Sokoban as a benchmark.
+* Optimized Code generated is just as fast as C. Code that does arithmetic on scalar values is just as fast as C code. However, SIMD operations must be hand optimized rather than relying on the compiler to do automatic SIMD intrinsics for you (see [Benchmarks](https://github.com/Jai-Community/Jai-Community-Library/wiki/Snippets-and--Benchmarks#benchmarks) for more info).
 
 ### Compiler Internals
-* Compiler code is proprietary, but Jonathan intends to open-source later
+* Compiler code is proprietary, but Jonathan intends to open-source it later
 * Compiler was programmed in 87,000 lines of C++ code
-* Jonathan Blow will not be self-hosting the compiler in the near future
+* Jonathan Blow has no plans to self-host the compiler in the near future
 * Multi-threaded Job System Compiler, Lexing and Parsing Parallelized
 * Hand-written recursive descent top-down parser
 * Compiler front-end is primarily written by Jonathan Blow
@@ -48,7 +47,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Statically, strongly typed
 * Supports x86 architecture only (limited Nintendo Switch support)
 * Platforms: Windows, Ubuntu Linux 18.04, MacOS, at least one gaming console
-* Basic WASM support, some Android support, iOS support
+* Basic WASM, Android, and iOS support
 * Compiled language as fast and optimized as C or C++ code
 * Arbitrary compile-time execution, with powerful metaprogramming features to modify your code in whatever way you want
 * Compiler gives you the compiler AST (Abstract Syntax Tree) for you to modify
@@ -59,7 +58,7 @@ This is a basic summary of the Jai Programming Language history, compiler intern
 * Operator Overloading
 * Hygienic macros
 * Stack Traces
-* Syntax is not final
+* The syntax is not yet finalized
 * Struct of Arrays supported through `#insert` directives.
 * Context based allocation and Temporary Storage
 * Basic multi-threading support (threads, mutexes)
@@ -207,7 +206,7 @@ Both do not use exceptions.
 
 ## Differences
 ### Mutable Variables
-Rust strongly encourages people to defined variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `x: int` is constant by default, and you need to declare the variable `mut x: int` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
+Rust strongly encourages people to define variables as constants: they can only be set once, and from there only read. In Rust, declaring a variable `let x: i32 = 42` is constant by default, and you need to declare the variable `let mut x: i32 = 42;` to be able to modify the variable. Jai distinguishes between runtime mutable variables via `x : int = 42;` from compile-time constant variables `x : int : 42;`. In general though, everything is mutable as a default.
 
 ### Borrow Checker
 Rust is a "big idea" language that uses static compile-time formal verification where the borrow checker attempts to prevent all memory-related bugs. While this can be useful in some fields of software, the borrow checker seriously conflicts with Jai arena allocation, context-based allocation and temporary storage schemes. Arena allocation, as done in many games, is terrible for the borrow checker. Jai does not have a built in borrow checker, however, the metaprogramming features allow one to create arbitrary code inspection and analysis tools appropriate for whatever problem one will personally face.
