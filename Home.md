@@ -9,6 +9,9 @@ If you are a Jai beta user and want to contribute, ask for an invite in the Jai 
 The [awesome-jai](https://github.com/smari/awesome-jai) repository collected resources regarding Jai up to now.
 This Wiki continues the effort: see page [References](https://github.com/Jai-Community/Jai-Community-Library/wiki/References).
 
+The [Encyclopedia of Jai Examples](https://github.com/Jai-Community/Encyclopedia-of-Jai-Examples) is a collection of Jai examples to explain Jai through diverse examples.
+
+
 # Table of Contents
 
 0. [Home](https://github.com/Jai-Community/Jai-Community-Library/wiki)
