@@ -111,7 +111,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [jai-sim86-bindings](https://github.com/tomasz-rozanski/jai-sim86-bindings) - Jai bindings for Casey Muratori's [8086 Simulator](https://github.com/cmuratori/computer_enhance/tree/main/perfaware/sim86)
    * [nanoid](https://github.com/cguess/nanoid-jai/tree/main) - A simple [NanoID](https://github.com/ai/nanoid) implementation.
    * [MetaThreadSafe](https://github.com/kujukuju/metathreadsafe) - A metaprogram plugin to verify safe thread access and help prevent multithreading issues.
-   * [jai-modules](https://github.com/gudinoff/jai-modules) - Various modules: **Saturation** provides integer saturation arithmetic procedures: `add`, `sub`, `mul`, and `div`; **TUI** provides functionalities similar to the ncurses library; **UTF8** provides basic operations over UTF8 encoded strings.
+   * [jai-modules](https://source.gudinoff.com/dam/jai-modules) - Various modules: **Saturation** provides integer saturation arithmetic procedures: `add`, `sub`, `mul`, and `div`; **TUI** provides functionalities similar to the ncurses library; **UTF8** provides basic operations over UTF8 encoded strings.
 
 ### **Version Control Systems**
    * [ark-vcs](https://www.ark-vcs.com/) - A Versioning Control System with Games in mind, by Nuno Afonso.
