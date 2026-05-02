@@ -67,7 +67,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [ZIP](https://github.com/mcourteaux/jai-zip) - ZIP read/write library. Wrapper around _kuba--/zip_.
    * [XML](https://github.com/smari/jai-xml) - XML parser and DOM interface library.
    * [LDTK Importer](https://github.com/CraigGiles/jai-ldtk-importer)
-   * [TOML](https://github.com/sjorsdonkers/toml-jai) - A module for TOML v1.0.0 support.
+   * [TOML](https://github.com/sjorsdonkers/toml-jai) - A module for TOML
    * [FFmpeg](https://github.com/charlesastaylor/jai-ffmpeg) - FFmpeg bindings for jai and some examples decoding and play videos
 
 
