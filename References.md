@@ -123,6 +123,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [Binary BVH Tree](https://github.com/kujukuju/JaiBoundingTree) - Jai Binary BVH Tree
    * [jai-ryu](https://github.com/ostef/jai-ryu) - Ryū: Fast float to string conversion and Ryū printf
    * [John Conway's Game of Life](https://github.com/danieltan1517/game_of_life) - Didactic implementation of John Conway's Game of Life
+   * [John Conway's Game of Life - Hash Life Algorithm](https://github.com/danieltan1517/game_of_life_hashlife) - HashLife implementation of John Conway's Game of Life
    * [Jai-OpenSimplex](https://github.com/shiMusa/Jai-OpenSimplex) - Jai port of the OpenSimplex algorithm.
    * [Parallel Merge Sort](https://github.com/kujukuju/ParallelMergeSort) - Simple & efficient jai parallel merge sort.
    * [Performance Monitoring Counters](https://github.com/charlesastaylor/Performance_Monitoring_Counters) - Jai module to enable collecting Performance-Monitoring Counters (PMCs) thread-safe, continuously on a running program
