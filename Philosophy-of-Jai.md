@@ -144,13 +144,9 @@ Incremental rebuilds cause a lot of compilation problems, bugs, and errors. Incr
 
 ### Open-Source Software
 
-Open-source software has been stagnant for years. They are not creative. They just copy existing proprietary software and try to make an open-source version of it.
+Jon has spent a long time trying to switch to Linux because "free software" is more ethical than the exploitative proprietary software made by corporations. However, every time Jon tries to switch over, he has always run into all sorts of problems.
 
-Windows is much better at backwards compatibility in comparison to Linux. Everytime Linux gets an update, everything breaks. Linux is terrible when it comes to backwards compatibility.
-
-Linux is terrible when it comes to sound (e.g., the mess that is pulse audio). Linux users have spent the last couple of decades announcing that this year will be the year of the Linux Desktop, but it has never come true. Jon has spent a long time trying to switch to Linux because "free software" is more ethical than the exploitative proprietary software made by corporations. However, every time Jon tries to switch over, he has always run into all sorts of problems.
-
-Jon wants to open source the compiler and give the source code out for free, but does not want to do open source community management. Taking pull requests from random people on the Internet is not a good way of advancing software.
+Jon wants to open source the compiler and give the source code out for free, but does not want to do open source community management. He does not view taking pull requests from random people on the Internet as a good way of advancing software.
 
 ### Pattern Matching
 
