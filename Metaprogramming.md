@@ -54,7 +54,8 @@ print("sorted array: %\n", arr);
 bubble_sort :: (arr: [] $T, compare_code: Code) #expand {
   for 0..arr.count-1 {
     for i: 1..arr.count-1 {
-      a := arr[i-1];
+      j := i - 1;
+      a := arr[j];
       b := arr[i];
       if !(#insert,scope() compare_code) {
         arr[i], arr[j] = arr[j], arr[i];
