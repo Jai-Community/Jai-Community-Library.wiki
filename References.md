@@ -4,6 +4,7 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
 ### **GUI/UI**
    * [ImGUI](https://github.com/overlord-systems/jai-imgui/tree/prod) - IMGUI bindings for Jai.
    * [XCB](https://github.com/Breush/lava-jai-bindings/tree/master/Xcb) - XCB bindings for linux windowing.
+   * [Forbear](https://github.com/gabrielmfern/forbear) - a high performance, immediate mode GUI library that looks like the web.
 
 ### **Graphics**
    * [bgfx](https://github.com/DrProfesor/jai-bgfx) - Bindings for bgfx.
@@ -18,7 +19,6 @@ Libraries, Modules, and Programs written by the Jai Beta Community.
    * [ofbx](https://github.com/DrProfesor/ofbx) - a port of [OpenFBX](https://github.com/nem0/OpenFBX).
    * [jai_wgpu_native](https://github.com/SogoCZE/jai_wgpu_native) - Jai Bindings for [wgpu_native](https://github.com/gfx-rs/wgpu-native).
    * [Easing Collection in Jai](https://gist.github.com/xThuby/7bbbf0782ac52a08f05abab466ce469b) - A collection of very handy easing functions.
-   * [Forbear](https://github.com/gabrielmfern/forbear) - a high performance, immediate mode GUI library that looks like the web.
 
 ### **Audio**
    * [clap-jai](https://github.com/jatinchowdhury18/clap-jai) - CLAP [Audio plugin API](https://cleveraudio.org/) bindings for Jai
